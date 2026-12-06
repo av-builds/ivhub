@@ -49,7 +49,8 @@ const r3b=await p.evaluate(async()=>{
   sb=mkSb((t,calls)=>{ const m=calls.map(c=>c[0]); if(t==='iv_events'&&m.includes('upsert')){ const rows=calls.find(c=>c[0]==='upsert')[1][0]; ups.push(rows); return {data:rows.map((r,i)=>Object.assign({id:700+i},r)),error:null}; }
     return {data:[],error:null}; });
   DB_MISSING=false; IS_EDIT=true; AUTO_SKIP=new Set(); CYCLES=buildCycles();
-  const far=CYCLES.find(c=>c.end>nzTodayISO());
+  const hasFri=c=>{ const d=new Date(c.start+'T12:00'); for(let i=0;i<45;i++){ const iso=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); if(d.getDay()===5&&iso>nzTodayISO()&&iso<c.end) return true; d.setDate(d.getDate()+1);} return false; };
+  const far=CYCLES.find(c=>c.end>nzTodayISO()&&hasFri(c))||CYCLES.find(c=>c.end>nzTodayISO());
   const fri=[]; { const d=new Date(far.start+'T12:00'); for(let i=0;i<30;i++){ const iso=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); if(d.getDay()===5&&iso>nzTodayISO()&&iso<far.end){ fri.push(iso); } d.setDate(d.getDate()+1);} }
   const f=fri[0]; const wed=new Date(f+'T12:00'); wed.setDate(wed.getDate()-2); const wi=wed.getFullYear()+'-'+pad2(wed.getMonth()+1)+'-'+pad2(wed.getDate());
   EVENTS=[{id:901,team:'A',date:wi,name:'Satada Prep Meeting',type:'custom',uniform:'Casual',youth:false,confirmed:false}];
@@ -148,8 +149,8 @@ chk(r4.noSbRenders===1,'no database: attendance does not re-render itself',JSON.
 // 8. boundary Friday held by the other team
 const r8=await p.evaluate(async()=>{
   const o={}; const toasts=[]; const rt=toast; toast=(m,t)=>toasts.push([m,t]); const ups=[];
-  CYCLES=buildCycles(); const far=CYCLES.find(c=>c.end>nzTodayISO()); const fr=[];
-  { const d=new Date(far.start+'T12:00'); for(let i=0;i<30;i++){ const iso=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); if(d.getDay()===5&&iso>nzTodayISO()&&iso<far.end) fr.push(iso); d.setDate(d.getDate()+1);} }
+  CYCLES=buildCycles(); const fridaysOf=c=>{ const a=[]; const d=new Date(c.start+'T12:00'); for(let i=0;i<45;i++){ const iso=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); if(d.getDay()===5&&iso>nzTodayISO()&&iso<c.end) a.push(iso); d.setDate(d.getDate()+1);} return a; };
+  const far=CYCLES.find(c=>c.end>nzTodayISO()&&fridaysOf(c).length)||CYCLES.find(c=>c.end>nzTodayISO()); const fr=fridaysOf(far);
   const held=fr[0]; EVENTS=[]; AUTO_SKIP=new Set(); DB_MISSING=false; IS_EDIT=true;
   sb=mkSb((t,calls)=>{ const m=calls.map(c=>c[0]); if(t!=='iv_events') return {data:[],error:null};
     if(m.includes('neq')) return {data:[{date:held,name:'Friday Majlis',team:'B'}],error:null};
