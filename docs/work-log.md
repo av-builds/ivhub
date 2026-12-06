@@ -269,3 +269,6 @@ The Team A and B roster pages have a calm, polished slanted design in the team c
 
 ## Update: AV Monthly Roster calendar matches the new roster design
 The AV Team Monthly Roster calendar now shares the Team A and B roster look: slanted headers and Monday to Sunday bars in the AV colour, calm plain day cells with slanted event-type markers, compact slanted name chips with clear states (filled, locked by hand, away, empty), and the same staggered reveal and change highlight (off for reduced motion). On a phone the month becomes a vertical list of slanted day cards. The Hi-Res JPG export matches the on-screen shapes. Two tests that failed whenever the current cycle had no Friday left were fixed to look ahead to the next cycle.
+
+## Update: AV ROSTER top banner
+The AV ROSTER banner now matches the rest of the site: a deep navy slanted panel with a soft AV-colour glow, a letter-spaced eyebrow line with a diamond and thin rule, a title with "ROSTER" in the AV accent colour (the rainbow gradient is gone), the month as a slanted tag, and the Staff Rotation badge as a slanted block with the logo in an AV-colour ring. It fades in, works on phones, and its motion switches off for reduced motion.

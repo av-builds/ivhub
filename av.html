@@ -709,6 +709,8 @@ tr:hover td{background:var(--ds2);}
   #page-calendar{display:block!important;}
   .roster-wrap{box-shadow:none!important;border-radius:0!important;border:none!important;}
   .r-hdr{background:#0D2461!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #page-calendar .r-hdr{background:#0D2461!important;animation:none!important;}
+  #page-calendar .r-title .big,#page-calendar .r-title .sub,#page-calendar .r-badge-txt .b2{color:#fff!important;}
   .cell{background:#fff!important;border-color:#dde!important;}
   .cell.ev-jk{background:#EEF3FF!important;}
   .cell.ev-training{background:#FFF8E1!important;}
@@ -1076,13 +1078,38 @@ html[data-theme="light"]{
 
 /* ── the AV ROSTER banner, month navigation, legend ── */
 #page-calendar .roster-wrap{background:none;border:0;box-shadow:none!important;clip-path:none;border-radius:0!important;overflow:visible;}
-#page-calendar .r-hdr{--s:30px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-hd);border:0!important;
-  box-shadow:inset 0 -5px 0 var(--iv-sec)!important;padding:20px calc(var(--s) + 22px) 24px;overflow:visible;}
+/* the banner: the Team hero and roster banner in AV cobalt. A deep panel (slanted by clip-path), a soft AV glow in the corner,
+   an eyebrow with a diamond and a thin rule, AV in neutral ink and ROSTER in the AV accent, the month as a slanted tag, the
+   staff rotation badge as a slanted block with the logo in an AV ring, and a foot line with a very slow shimmer. */
+#page-calendar .r-hdr{--s:30px;--bn:color-mix(in srgb,var(--iv-sec) 6%,var(--ds));--bn2:color-mix(in srgb,var(--iv-sec) 13%,var(--ds));
+  clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;box-shadow:none!important;overflow:hidden;position:relative;
+  background:radial-gradient(ellipse 60% 140% at 0% 0%,color-mix(in srgb,var(--iv-sec) 24%,transparent),transparent 70%),
+    radial-gradient(ellipse 40% 90% at 100% 100%,color-mix(in srgb,var(--iv-sec) 10%,transparent),transparent 70%),linear-gradient(135deg,var(--bn2),var(--bn) 60%);
+  padding:22px calc(var(--s) + 26px) 28px!important;animation:avBanIn .6s cubic-bezier(.16,1,.3,1) both;}
+html[data-theme="light"] #page-calendar .r-hdr{--bn:color-mix(in srgb,var(--iv-sec) 7%,#fff);--bn2:color-mix(in srgb,var(--iv-sec) 20%,#fff);
+  background:radial-gradient(ellipse 60% 140% at 0% 0%,color-mix(in srgb,var(--iv-sec) 26%,transparent),transparent 70%),linear-gradient(135deg,var(--bn2),var(--bn) 60%);}
 #page-calendar .r-hdr::before{display:none;}
-#page-calendar .r-title .big{background:none;-webkit-text-fill-color:currentColor;color:var(--rs-ink);font-size:clamp(34px,4.4vw,54px);font-weight:700!important;letter-spacing:.01em!important;line-height:1.1;}
-#page-calendar .r-title .sub{color:var(--dt);font-size:13px;font-weight:600;letter-spacing:.1em;margin-top:6px;}
-#page-calendar .r-badge-txt .b1,#page-calendar .r-badge-txt .b2{color:var(--dt);font-size:13px;font-weight:600;letter-spacing:.1em;}
-#page-calendar .r-badge-logo{box-shadow:0 0 0 3px var(--iv-sec);}
+#page-calendar .r-hdr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;pointer-events:none;
+  background:linear-gradient(90deg,var(--iv-sec) 0,var(--iv-sec) 38%,color-mix(in srgb,var(--iv-sec) 55%,#fff) 50%,var(--iv-sec) 62%,var(--iv-sec) 100%) 0 0/220% 100%;animation:avFoot 9s linear infinite;}
+#page-calendar .r-hdr-row{gap:18px;}
+#page-calendar .r-title{min-width:0;animation:avRise .6s .08s cubic-bezier(.16,1,.3,1) both;}
+#page-calendar .r-title .sub{display:flex;align-items:center;gap:10px;color:color-mix(in srgb,var(--dt) 80%,var(--ds));font-size:12px;font-weight:700;letter-spacing:.22em;margin:0 0 8px;}
+#page-calendar .r-dia{width:7px;height:7px;flex:none;transform:rotate(45deg);background:var(--rs-ink);}
+#page-calendar .r-rule{flex:1 1 40px;max-width:180px;height:1px;background:linear-gradient(90deg,var(--rs-ink),transparent);opacity:.7;}
+#page-calendar .r-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;}
+#page-calendar .r-title .big{background:none;-webkit-text-fill-color:currentColor;color:var(--dt);font-size:clamp(34px,4.4vw,54px);font-weight:800!important;letter-spacing:.03em!important;line-height:1.1;white-space:nowrap;}
+#page-calendar .r-title .big .r-ro{color:var(--rs-ink);}
+#page-calendar .r-tag{--s:12px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-bar);color:var(--rs-bart);
+  font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px calc(var(--s) + 12px);white-space:nowrap;}
+#page-calendar .r-badge{--s:16px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);flex:none;gap:16px;
+  background:color-mix(in srgb,var(--dt) 7%,transparent);padding:12px calc(var(--s) + 14px) 12px calc(var(--s) + 20px);
+  animation:avRise .6s .16s cubic-bezier(.16,1,.3,1) both;}
+#page-calendar .r-badge-txt .b1{color:var(--rs-ink);font-size:13px;font-weight:800;letter-spacing:.16em;}
+#page-calendar .r-badge-txt .b2{color:color-mix(in srgb,var(--dt) 80%,var(--ds));font-size:11px;font-weight:600;letter-spacing:.16em;}
+#page-calendar .r-badge-logo{box-shadow:0 0 0 3px var(--ds),0 0 0 5px var(--iv-sec),0 0 22px color-mix(in srgb,var(--iv-sec) 55%,transparent);}
+html[data-theme="light"] #page-calendar .r-badge-logo{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--iv-sec),0 0 18px color-mix(in srgb,var(--iv-sec) 35%,transparent);}
+@keyframes avBanIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes avFoot{from{background-position:110% 0}to{background-position:-110% 0}}
 #page-calendar .r-nav{background:none;border:0;padding:16px 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px 10px;}
 #page-calendar .r-nav-btn{--s:9px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);width:56px;height:44px;border:0!important;border-radius:0!important;
   background:var(--rs-chip)!important;color:var(--dt)!important;font-size:22px;font-weight:700;transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s;}
@@ -1185,6 +1212,7 @@ html[data-theme="light"] #page-calendar .av-chip.tr{background:color-mix(in srgb
 #page-calendar .cal-grid.av-enter .col-hdr{animation-delay:0ms;}
 #page-calendar .cell.av-saved{animation:avSaved 1.7s ease-out both;}
 
+@media(max-width:900px){#page-calendar .ph>div:first-child{flex:0 0 auto;}}
 /* ── phone: the month becomes a list of slanted day cards (the same cells, reflowed by CSS) ── */
 @media(max-width:760px){
   #page-calendar .ph>div:first-child{--s:18px;flex-basis:100%;padding:14px calc(var(--s) + 12px) 16px;}
@@ -1192,9 +1220,15 @@ html[data-theme="light"] #page-calendar .av-chip.tr{background:color-mix(in srgb
   #page-calendar .ha{width:100%;}
   #page-calendar .ha .btn,#screenshotBtn,#csvBtn{flex:1 1 calc(50% - 8px);justify-content:center;}
   #page-calendar .roster-wrap,#page-calendar .roster-wrap{overflow:visible;}
-  #page-calendar .r-hdr{--s:20px;padding:16px calc(var(--s) + 14px) 18px;}
+  #page-calendar .r-hdr{--s:20px;padding:16px calc(var(--s) + 12px) 20px!important;}
+  #page-calendar .r-hdr-row{gap:10px;}
+  #page-calendar .r-title .sub{font-size:10.5px;letter-spacing:.12em;gap:8px;margin-bottom:6px;}
+  #page-calendar .r-rule{display:none;}
+  #page-calendar .r-title .big{font-size:32px;}
+  #page-calendar .r-tag{--s:9px;font-size:12px;padding:5px calc(var(--s) + 9px);}
+  #page-calendar .r-badge{clip-path:none;background:none;padding:0;}
   #page-calendar .r-badge-txt{display:none;}
-  #page-calendar .r-badge-logo{width:44px;height:44px;}
+  #page-calendar .r-badge-logo{width:42px;height:42px;}
   #page-calendar .r-nav{flex-wrap:wrap;gap:8px;}
   #page-calendar .r-nav h2{flex:1 1 0;min-width:0;font-size:16px;padding:10px calc(var(--s) + 6px);}
   #page-calendar .r-nav-btn{width:52px;}
@@ -1571,8 +1605,11 @@ html[data-theme="light"] #mbox.daycard .dc-tile.tr{background:color-mix(in srgb,
         <div class="r-hdr">
           <div class="r-hdr-row">
             <div class="r-title">
-              <div class="big">AV ROSTER</div>
-              <div class="sub">OFFICIAL VOLUNTEER AV DEPARTMENT | <span id="rMonthSub"></span></div>
+              <div class="sub"><i class="r-dia" aria-hidden="true"></i><span>OFFICIAL VOLUNTEER AV DEPARTMENT</span><i class="r-rule" aria-hidden="true"></i></div>
+              <div class="r-line">
+                <div class="big"><span class="r-av">AV</span> <span class="r-ro">ROSTER</span></div>
+                <div class="r-tag"><span id="rMonthSub"></span></div>
+              </div>
             </div>
             <div class="r-badge">
               <div class="r-badge-txt"><div class="b1">STAFF ROTATION</div><div class="b2">BALANCED SHIFT EQUALIZER</div></div>
