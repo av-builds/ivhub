@@ -949,8 +949,8 @@ for(const file of ['teama.html','teamb.html']){
       rpc:async()=>({data:[],error:null}),channel:()=>({on(){return this;},subscribe(){return this;}}),removeChannel(){}};
     const today=nzTodayISO(); CYCLES=buildCycles();
     const cyc=CYCLES.filter(c=>c.status!=='historic'&&c.end>today);
-    const fri=[]; const c0=cyc[0];
-    for(let x=c0.start;x<c0.end;x=addDaysLocal(x,1)) if(dowIdx(x)===5&&x>today) fri.push(x);
+    const futFri=c=>{ const a=[]; for(let x=c.start;x<c.end;x=addDaysLocal(x,1)) if(dowIdx(x)===5&&x>today) a.push(x); return a; };
+    const c0=cyc.find(c=>futFri(c).length)||cyc[0]; const fri=futFri(c0);   // the first cycle that still has a Friday ahead (the current one may end before the next Friday)
     const F=fri[0], pbs=c=>addDaysLocal(c.start,8);
     const night=(sun,i)=>({id:700+i,team:i%2?OTHER_TEAM:PAGE_TEAM,date:addDaysLocal(sun,i),name:'Satada - '+SATADA_DAYS[i],type:'satada',uniform:'Casual',youth:i===5,confirmed:false});
     const week=sun=>[0,1,2,3,4,5,6].map(i=>night(sun,i));

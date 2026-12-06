@@ -1020,6 +1020,314 @@ input,select,textarea,button,optgroup{font-family:inherit;font-weight:inherit;fo
 <link rel="stylesheet" href="ivshape.css?v=20261119a">
 <link rel="stylesheet" href="ivtype.css?v=20261119a">
 <link rel="stylesheet" href="ivfix.css?v=20261119a">
+<style id="avRosterDesign">
+/* ═══ AV ROSTER DESIGN: clean and calm ════════════════════════════════
+   The Monthly Roster page, its day card and the exported image, drawn in the same language as the Team A and Team B roster pages
+   (see #rosterDesign in teama.html): bold slants on headers, bars and day-of-week labels, light slants on tags and name chips,
+   plain rectangles for the day cells so names stay easy to read. The AV colour is the page's own --iv-sec (cobalt).
+   Shapes use clip-path, so an outline is a second inset layer (see .av-chip.blank and the phone cards), never a border.
+   --s is each shape's slant in px. Written after ivtheme/ivshape/ivtype/ivfix, so the #page-calendar and #mbox prefixes win;
+   no generator pass is needed. All motion is CSS and is switched off by prefers-reduced-motion. */
+:root{
+  --rs-ink:color-mix(in srgb,var(--iv-sec) 66%,#fff);
+  --rs-hd:color-mix(in srgb,var(--iv-sec) 20%,var(--ds));
+  --rs-dn:color-mix(in srgb,var(--iv-sec) 11%,var(--ds));
+  --rs-bar:color-mix(in srgb,var(--iv-sec) 84%,var(--ds));--rs-bart:#08121F;
+  --rs-cell:color-mix(in srgb,var(--dt) 4.5%,var(--ds));
+  --rs-chip:color-mix(in srgb,var(--dt) 11%,var(--ds));
+  --rs-chip2:color-mix(in srgb,var(--dt) 18%,var(--ds));
+  --rs-edge:color-mix(in srgb,var(--dt) 36%,transparent);
+  --rs-warn-bg:color-mix(in srgb,#F59E0B 20%,var(--ds));--rs-warn:#F8CD73;
+  --rs-bad-bg:color-mix(in srgb,#EF4444 22%,var(--ds));--rs-bad:#FDB4B4;
+  --rs-saved:color-mix(in srgb,#34D399 30%,var(--ds));--rs-man:#E8B94F;
+  /* the day-type colour keys: Majalis green, Training yellow, Majalis + training pink, MPH orange */
+  --k-mj:#34D399;--k-tr:#FBBF24;--k-both:#FB7185;--k-mph:#FB923C;--k-on:#08121F;--k-mix:#fff;
+}
+html[data-theme="light"]{
+  --rs-ink:color-mix(in srgb,var(--iv-sec) 50%,#000);
+  --rs-hd:color-mix(in srgb,var(--iv-sec) 20%,#fff);
+  --rs-dn:color-mix(in srgb,var(--iv-sec) 9%,#fff);
+  --rs-bar:color-mix(in srgb,var(--iv-sec) 70%,#000);--rs-bart:#fff;
+  --rs-cell:color-mix(in srgb,var(--dt) 4%,#fff);
+  --rs-chip:color-mix(in srgb,var(--dt) 8%,#fff);
+  --rs-chip2:color-mix(in srgb,var(--dt) 14%,#fff);
+  --rs-edge:color-mix(in srgb,var(--dt) 40%,transparent);
+  --rs-warn-bg:#FBEBC8;--rs-warn:#6E4300;--rs-bad-bg:#FBE0DD;--rs-bad:#8F2220;
+  --rs-saved:color-mix(in srgb,#10B981 34%,#fff);--rs-man:#8A5A00;
+  --k-mj:#0A7A55;--k-tr:#B45309;--k-both:#BE123C;--k-mph:#C2410C;--k-on:#fff;--k-mix:#000;
+}
+
+/* ── page header, action buttons ── */
+#page-calendar .ph{align-items:stretch;gap:14px;margin-bottom:18px;}
+#page-calendar .ph>div:first-child{--s:26px;flex:1 1 380px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-hd);
+  box-shadow:inset 0 -4px 0 var(--iv-sec);padding:16px calc(var(--s) + 18px) 18px;}
+#page-calendar .ph h1{font-size:26px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:.02em;text-transform:none;color:var(--rs-ink);}
+#page-calendar .ph p{font-size:14px;font-weight:500;color:var(--dt);margin-top:4px;max-width:none;}
+#page-calendar .ha{align-items:center;align-content:center;gap:8px;}
+#page-calendar .ha .btn,#screenshotBtn,#csvBtn{--s:9px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;border-radius:0!important;box-shadow:none!important;
+  min-height:44px;height:auto!important;font-size:14px!important;font-weight:600!important;padding:0 calc(var(--s) + 14px)!important;text-shadow:none;
+  background:var(--rs-chip)!important;color:var(--dt)!important;transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s,color .18s;}
+#screenshotBtn{background:var(--rs-bar)!important;color:var(--rs-bart)!important;}
+@media(hover:hover){#page-calendar .ha .btn:hover,#screenshotBtn:hover,#csvBtn:hover{transform:translateY(-2px);}
+  #page-calendar .ha .btn:hover,#csvBtn:hover{background:var(--rs-chip2)!important;}#screenshotBtn:hover{filter:brightness(1.07);}}
+#page-calendar .ha .btn:active,#screenshotBtn:active,#csvBtn:active{transform:scale(.97);}
+#screenshotBtn:disabled{filter:none;opacity:.7;}
+#page-calendar .btn::after{display:none;}
+
+/* ── the AV ROSTER banner, month navigation, legend ── */
+#page-calendar .roster-wrap{background:none;border:0;box-shadow:none!important;clip-path:none;border-radius:0!important;overflow:visible;}
+#page-calendar .r-hdr{--s:30px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-hd);border:0!important;
+  box-shadow:inset 0 -5px 0 var(--iv-sec)!important;padding:20px calc(var(--s) + 22px) 24px;overflow:visible;}
+#page-calendar .r-hdr::before{display:none;}
+#page-calendar .r-title .big{background:none;-webkit-text-fill-color:currentColor;color:var(--rs-ink);font-size:clamp(34px,4.4vw,54px);font-weight:700!important;letter-spacing:.01em!important;line-height:1.1;}
+#page-calendar .r-title .sub{color:var(--dt);font-size:13px;font-weight:600;letter-spacing:.1em;margin-top:6px;}
+#page-calendar .r-badge-txt .b1,#page-calendar .r-badge-txt .b2{color:var(--dt);font-size:13px;font-weight:600;letter-spacing:.1em;}
+#page-calendar .r-badge-logo{box-shadow:0 0 0 3px var(--iv-sec);}
+#page-calendar .r-nav{background:none;border:0;padding:16px 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px 10px;}
+#page-calendar .r-nav-btn{--s:9px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);width:56px;height:44px;border:0!important;border-radius:0!important;
+  background:var(--rs-chip)!important;color:var(--dt)!important;font-size:22px;font-weight:700;transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s;}
+@media(hover:hover){#page-calendar .r-nav-btn:hover{background:var(--rs-chip2)!important;transform:translateY(-2px);}}
+#page-calendar .r-nav-btn:active{transform:scale(.95);}
+#page-calendar .r-nav h2{--s:16px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-bar);color:var(--rs-bart);
+  font-size:18px;font-weight:700;letter-spacing:.08em!important;text-align:center;min-width:240px;padding:10px calc(var(--s) + 22px);line-height:1.3;}
+html[data-theme="light"] #page-calendar .r-nav h2{color:var(--rs-bart)!important;}
+#page-calendar .r-legend{margin-left:auto;gap:6px;}
+#page-calendar .r-legend .lg{--s:6px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-chip);color:var(--dt);
+  font-size:13px!important;font-weight:600!important;padding:5px calc(var(--s) + 10px);gap:8px;}
+#page-calendar .r-legend .lg i{width:14px;height:11px;border-radius:0;border:0;clip-path:polygon(35% 0,100% 0,65% 100%,0 100%);background:var(--c);}
+#page-calendar .lg-mj{--c:var(--k-mj);}#page-calendar .lg-tr{--c:var(--k-tr);}#page-calendar .lg-both{--c:var(--k-both);}#page-calendar .lg-mph{--c:var(--k-mph);}
+#page-calendar .r-ftr{--s:14px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-dn);border:0;margin-top:12px;padding:11px calc(var(--s) + 18px);}
+#page-calendar .r-ftr-l,#page-calendar .r-ftr-r{color:var(--rs-ink);font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;}
+
+/* ── issues banner and rotation strip above the roster: quiet slanted tags ── */
+#rosterIssues>div{--s:16px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-bad-bg)!important;border:0!important;border-radius:0!important;
+  padding:12px calc(var(--s) + 16px)!important;}
+#rosterIssues>div *{color:var(--rs-bad)!important;}
+#rotationStrip>div{--s:12px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-dn)!important;border:0!important;border-radius:0!important;
+  padding-left:calc(var(--s) + 8px)!important;padding-right:calc(var(--s) + 8px)!important;}
+#rotationStrip>div *{color:var(--dt)!important;}
+#rotationStrip>div>:first-child,#rotationStrip>div>:first-child *{color:var(--rs-ink)!important;}
+
+/* ── weekday bars: bold slants in the AV colour ── */
+#page-calendar .cal-grid{gap:8px;padding:12px 0 4px;}
+#page-calendar .col-hdr{--s:16px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-bar);color:var(--rs-bart);border:0;border-radius:0;
+  font-size:13px!important;font-weight:700!important;letter-spacing:.08em!important;padding:10px calc(var(--s) + 6px)!important;line-height:1.3;}
+#page-calendar .col-hdr.fri{color:var(--rs-bart);box-shadow:inset 0 -4px 0 var(--k-mph)!important;}
+
+/* ── day cells: plain, quiet rectangles; the type colour lives on the date tag, the badges and a hairline across the top ── */
+#page-calendar .cell{--k:transparent;--strip:inset 0 0 0 0 transparent;--ring:inset 0 0 0 0 transparent;
+  clip-path:none;border:0!important;border-radius:0!important;box-shadow:var(--strip),var(--ring)!important;background:var(--rs-cell);
+  min-height:140px;margin:0;overflow:hidden;opacity:1;transform:none;transition:background-color .18s,transform .22s cubic-bezier(.16,1,.3,1);}
+#page-calendar .cell::before,#page-calendar .cell::after,#page-calendar .cell .dn::after,#page-calendar .cell.has-mph .cell-inner::before{display:none!important;content:none;}
+@media(hover:hover){#page-calendar .cell:hover{background:color-mix(in srgb,var(--dt) 7%,var(--ds));transform:translateY(-2px);}}
+#page-calendar .cell:focus-visible{outline:2px solid var(--iv-sec);outline-offset:2px;border-radius:0;}
+#page-calendar .cell.ev-jk{--k:var(--k-mj);}
+#page-calendar .cell.ev-training{--k:var(--k-tr);}
+#page-calendar .cell.ev-jk.ev-training{--k:var(--k-both);}
+#page-calendar .cell.ev-jk,#page-calendar .cell.ev-training{--strip:inset 0 3px 0 var(--k);background:color-mix(in srgb,var(--k) 8%,var(--rs-cell));}
+@media(hover:hover){#page-calendar .cell.ev-jk:hover,#page-calendar .cell.ev-training:hover{background:color-mix(in srgb,var(--k) 13%,var(--rs-cell));}}
+#page-calendar .cell.today{--ring:inset 0 0 0 2px var(--iv-sec);}
+#page-calendar .cell.other:not(.ev-jk):not(.ev-training){background:color-mix(in srgb,var(--dt) 2.5%,transparent);}
+#page-calendar .cell.other .dn{color:var(--dm);}
+#page-calendar .cell-inner{display:flex;flex-direction:column;gap:9px;padding:11px 12px 13px;position:relative;}
+#page-calendar .av-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:30px;}
+#page-calendar .av-dow{display:none;}
+#page-calendar .av-bdgs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:auto;justify-content:flex-end;}
+/* the date: a slanted tag, tinted by the day's type */
+#page-calendar .dn{--s:7px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);display:inline-block;margin:0;background:var(--rs-chip);color:var(--dt);
+  font-size:17px!important;font-weight:700!important;line-height:1.2;padding:3px calc(var(--s) + 9px);letter-spacing:0!important;text-shadow:none;}
+#page-calendar .cell.ev-jk .dn,#page-calendar .cell.ev-training .dn{background:color-mix(in srgb,var(--k) 22%,var(--ds));color:color-mix(in srgb,var(--k) 55%,var(--k-mix));font-size:17px!important;}
+html[data-theme="light"] #page-calendar .cell.ev-jk .dn,html[data-theme="light"] #page-calendar .cell.ev-training .dn{background:color-mix(in srgb,var(--k) 15%,#fff);}
+/* badges: Majalis, Training, Today */
+#page-calendar .av-bdg{--s:5px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;
+  padding:3px calc(var(--s) + 7px);background:var(--k-mj);color:var(--k-on);white-space:nowrap;}
+#page-calendar .av-bdg.tr{background:var(--k-tr);}
+#page-calendar .cell.ev-jk.ev-training .av-bdg.mj{background:var(--k-both);}
+#page-calendar .av-bdg.today{background:var(--rs-bar);color:var(--rs-bart);}
+/* sections and labels */
+#page-calendar .av-sec{display:flex;flex-direction:column;gap:5px;align-items:flex-start;}
+#page-calendar .av-chips{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;max-width:100%;}
+#page-calendar .av-lbl{--s:6px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-dn);color:var(--rs-ink);font-size:12px;font-weight:700;
+  letter-spacing:.07em;line-height:1.25;padding:2px calc(var(--s) + 8px);}
+#page-calendar .av-lbl.mph{background:color-mix(in srgb,var(--k-mph) 18%,var(--ds));color:color-mix(in srgb,var(--k-mph) 55%,var(--k-mix));}
+html[data-theme="light"] #page-calendar .av-lbl.mph{background:color-mix(in srgb,var(--k-mph) 14%,#fff);}
+/* name chips: compact slanted tags */
+#page-calendar .av-chip{--s:7px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;
+  max-width:100%;min-width:0;background:var(--rs-chip);color:var(--dt);font-size:14px;font-weight:600;line-height:1.25;min-height:30px;padding:4px calc(var(--s) + 9px);}
+#page-calendar .av-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#page-calendar .av-note{flex:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+#page-calendar .av-lock{flex:none;font-size:12px;line-height:1;}
+/* locked by hand: a quiet marker along the foot */
+#page-calendar .av-chip.man{background-image:linear-gradient(0deg,var(--rs-man) 0 3px,transparent 3px);}
+/* away or conflict: tinted, and says so in words */
+#page-calendar .av-chip.away{background-color:var(--rs-warn-bg);color:var(--rs-warn);background-image:linear-gradient(0deg,var(--rs-warn) 0 3px,transparent 3px);}
+/* roles */
+#page-calendar .av-chip.sup{background:var(--rs-dn);color:var(--rs-ink);}
+#page-calendar .av-chip.mph{background:color-mix(in srgb,var(--k-mph) 16%,var(--ds));color:var(--dt);}
+html[data-theme="light"] #page-calendar .av-chip.mph{background:color-mix(in srgb,var(--k-mph) 12%,#fff);}
+#page-calendar .av-chip.tr{background:color-mix(in srgb,var(--k-tr) 16%,var(--ds));color:var(--dt);}
+html[data-theme="light"] #page-calendar .av-chip.tr{background:color-mix(in srgb,var(--k-tr) 13%,#fff);}
+#page-calendar .av-chip.ev{background:var(--rs-hd);color:var(--rs-ink);}
+#page-calendar .av-chip.away.mph,#page-calendar .av-chip.away.tr{background-color:var(--rs-warn-bg);color:var(--rs-warn);}
+/* empty: outline-only, drawn as two clipped layers so the edge follows the slant */
+#page-calendar .av-chip.blank{background:transparent!important;color:var(--dm);font-weight:600;}
+#page-calendar .av-chip.blank::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--rs-edge);clip-path:inherit;}
+#page-calendar .av-chip.blank::after{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--rs-cell);
+  clip-path:polygon(calc(var(--s) - .7px) 0,100% 0,calc(100% - var(--s) + .7px) 100%,0 100%);}
+#page-calendar .cell.ev-jk .av-chip.blank::after,#page-calendar .cell.ev-training .av-chip.blank::after{background:color-mix(in srgb,var(--k) 8%,var(--rs-cell));}
+#page-calendar .cell.other:not(.ev-jk):not(.ev-training) .av-chip.blank::after{background:var(--ds);}
+
+/* ── motion: cells rise in staggered (18ms, capped), a changed day pulses once ── */
+@keyframes avRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes avSaved{0%,18%{background-color:var(--rs-saved);box-shadow:var(--strip),var(--ring),inset 0 0 0 2px var(--rs-saved)}100%{}}
+#page-calendar .cal-grid.slide-in-left,#page-calendar .cal-grid.slide-in-right{animation:none;}
+#page-calendar .cal-grid.av-enter .cell,#page-calendar .cal-grid.av-enter .col-hdr{animation:avRise .42s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--av-i,0) * 18ms);}
+#page-calendar .cal-grid.av-enter .col-hdr{animation-delay:0ms;}
+#page-calendar .cell.av-saved{animation:avSaved 1.7s ease-out both;}
+
+/* ── phone: the month becomes a list of slanted day cards (the same cells, reflowed by CSS) ── */
+@media(max-width:760px){
+  #page-calendar .ph>div:first-child{--s:18px;flex-basis:100%;padding:14px calc(var(--s) + 12px) 16px;}
+  #page-calendar .ph h1{font-size:22px!important;}
+  #page-calendar .ha{width:100%;}
+  #page-calendar .ha .btn,#screenshotBtn,#csvBtn{flex:1 1 calc(50% - 8px);justify-content:center;}
+  #page-calendar .roster-wrap,#page-calendar .roster-wrap{overflow:visible;}
+  #page-calendar .r-hdr{--s:20px;padding:16px calc(var(--s) + 14px) 18px;}
+  #page-calendar .r-badge-txt{display:none;}
+  #page-calendar .r-badge-logo{width:44px;height:44px;}
+  #page-calendar .r-nav{flex-wrap:wrap;gap:8px;}
+  #page-calendar .r-nav h2{flex:1 1 0;min-width:0;font-size:16px;padding:10px calc(var(--s) + 6px);}
+  #page-calendar .r-nav-btn{width:52px;}
+  #page-calendar .r-legend{flex:1 0 100%;order:5;margin:4px 0 0;width:100%;}
+  #page-calendar .cal-grid{display:block;min-width:0!important;padding:8px 0 4px;}
+  #page-calendar .col-hdr{display:none;}
+  #calBody{display:flex!important;flex-direction:column;gap:12px;}
+  #page-calendar .cell{--s:14px;position:relative;isolation:isolate;min-height:56px;margin:0;padding:0 0 2px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);
+    background:var(--rs-edge)!important;box-shadow:none!important;overflow:hidden;}
+  #page-calendar .cell::before{display:block!important;content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--rs-cell);
+    clip-path:polygon(calc(var(--s) - .7px) 0,100% 0,calc(100% - var(--s) + .7px) 100%,0 100%);}
+  #page-calendar .cell.ev-jk::before,#page-calendar .cell.ev-training::before{background:color-mix(in srgb,var(--k) 8%,var(--rs-cell));}
+  #page-calendar .cell.ev-jk,#page-calendar .cell.ev-training{background:color-mix(in srgb,var(--k) 70%,transparent)!important;}
+  #page-calendar .cell.today{background:var(--iv-sec)!important;}
+  #page-calendar .cell.other:not(.ev-jk):not(.ev-training){display:none;}
+  #page-calendar .cell.other::before{background:var(--ds);}
+  #page-calendar .cell-inner{padding:12px calc(var(--s) + 10px) 14px;gap:10px;}
+  #page-calendar .av-top{min-height:44px;gap:8px;flex-wrap:nowrap;}
+  #page-calendar .dn{font-size:20px!important;}
+  #page-calendar .av-dow{display:inline-block;--s:6px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-bar);color:var(--rs-bart);
+    font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px calc(var(--s) + 10px);}
+  #page-calendar .av-bdgs{flex-wrap:wrap;}
+  #page-calendar .av-sec{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;}
+  #page-calendar .av-chip{min-height:44px;font-size:15px;padding:6px calc(var(--s) + 12px);}
+  #page-calendar .av-lbl{min-height:0;}
+  #page-calendar .av-chips{flex-direction:row;flex-wrap:wrap;}
+  #page-calendar .r-ftr{flex-direction:column;gap:4px;text-align:center;}
+}
+
+/* ── the day card: the same slanted headers and chips ── */
+#mbox.daycard{background:var(--ds);}
+#mbox.daycard .dc-top{background:var(--rs-hd);border:0;box-shadow:inset 0 -4px 0 var(--iv-sec);backdrop-filter:none;padding:14px 28px 16px;}
+#mbox.daycard .dc-top::before{display:none;}
+#mbox.daycard .dc-dow{color:var(--rs-ink);font-size:13px;font-weight:700;letter-spacing:.14em;}
+#mbox.daycard .dc-date{color:var(--dt);font-size:34px;font-weight:700;letter-spacing:.01em;}
+#mbox.daycard .dc-date small{color:var(--dt);font-size:13px;font-weight:600;}
+#mbox.daycard .dc-today{--s:5px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0;border-radius:0;background:var(--rs-bar);color:var(--rs-bart);
+  font-size:12px;font-weight:700;padding:3px calc(var(--s) + 8px);}
+#mbox.daycard .dc-pill,#mbox.daycard .dc-x,#mbox.daycard .dc-nav,#mbox.daycard .dc-chip{--s:8px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;
+  border-radius:0!important;box-shadow:none!important;background:var(--rs-chip);color:var(--dt);font-weight:600;}
+#mbox.daycard .dc-pill{height:44px;padding:0 calc(var(--s) + 14px);font-size:14px;}
+#mbox.daycard .dc-x,#mbox.daycard .dc-nav{width:52px;height:44px;}
+#mbox.daycard .dc-pill:hover,#mbox.daycard .dc-x:hover,#mbox.daycard .dc-nav:hover{background:var(--rs-chip2);color:var(--dt);transform:none;}
+#mbox.daycard .dc-pill.on{background:var(--rs-bar);color:var(--rs-bart);}
+#mbox.daycard .dc-chip{font-size:13px;padding:5px calc(var(--s) + 10px);min-height:30px;}
+#mbox.daycard .dc-chip::before{border-radius:0;clip-path:polygon(35% 0,100% 0,65% 100%,0 100%);width:9px;}
+#mbox.daycard .dc-chip.busy{background:var(--rs-hd);color:var(--rs-ink);}
+#mbox.daycard .dc-chip.ok{background:var(--rs-saved);color:var(--dt);}
+#mbox.daycard .dc-chip.fail{background:var(--rs-bad-bg);color:var(--rs-bad);}
+#dc-body{padding:18px 24px 24px;}
+#mbox.daycard .dc-h{--s:10px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);display:flex;background:var(--rs-hd);color:var(--rs-ink);font-size:13px;font-weight:700;
+  letter-spacing:.08em;padding:8px calc(var(--s) + 14px);margin:20px 0 10px;}
+#mbox.daycard .dc-h::after{display:none;}
+#mbox.daycard .dc-h.gold{background:color-mix(in srgb,var(--k-mph) 18%,var(--ds));color:color-mix(in srgb,var(--k-mph) 55%,var(--k-mix));}
+html[data-theme="light"] #mbox.daycard .dc-h.gold{background:color-mix(in srgb,var(--k-mph) 14%,#fff);}
+#mbox.daycard .dc-tile{--s:14px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;border-radius:0!important;background:var(--rs-dn)!important;
+  padding:14px calc(var(--s) + 14px);margin-bottom:10px;box-shadow:none;}
+#mbox.daycard .dc-tile.mj{background:color-mix(in srgb,var(--k-mj) 14%,var(--ds))!important;}
+#mbox.daycard .dc-tile.tr{background:color-mix(in srgb,var(--k-tr) 14%,var(--ds))!important;}
+html[data-theme="light"] #mbox.daycard .dc-tile.mj{background:color-mix(in srgb,var(--k-mj) 12%,#fff)!important;}
+html[data-theme="light"] #mbox.daycard .dc-tile.tr{background:color-mix(in srgb,var(--k-tr) 12%,#fff)!important;}
+#mbox.daycard .dc-tile .dc-name{color:var(--dt);font-size:18px;font-weight:700;}
+#mbox.daycard .dc-tile.tr .dc-name,#mbox.daycard .dc-tile.ev .dc-name{color:var(--dt);}
+#mbox.daycard .dc-ic{border-radius:0;--s:6px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-chip);width:48px;height:44px;}
+/* the avatar disc becomes a slanted mark */
+#mbox.daycard .dc-av{border-radius:0!important;--s:7px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);box-shadow:none!important;width:52px;height:44px;background:var(--rs-bar);color:var(--rs-bart);
+  font-size:18px;font-weight:700;}
+#mbox.daycard .dc-av.gold{background:var(--k-mph);color:var(--k-on);}
+#mbox.daycard .dc-av.none{background:var(--rs-chip);border:0;color:var(--dm);}
+#mbox.daycard .dc-role{color:var(--dm);font-size:12px;font-weight:700;}
+#mbox.daycard .dc-tag{--s:5px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border-radius:0;background:var(--rs-chip);color:var(--dt);font-size:12px;font-weight:600;padding:3px calc(var(--s) + 8px);}
+#mbox.daycard .dc-tag.blue{background:var(--rs-hd);color:var(--rs-ink);}
+#mbox.daycard .dc-tag.gold{background:var(--rs-warn-bg);color:var(--rs-warn);}
+#mbox.daycard .dc-person .dc-name.none{color:var(--dm);font-size:15px;}
+#mbox.daycard .dc-sub2,#mbox.daycard .dc-sub2 b{color:var(--rs-warn);}
+/* edit mode: plain sections under a slanted heading bar */
+#mbox.daycard .dc-sec{border:0;border-radius:0;background:var(--rs-cell);padding:0 14px 16px;margin-bottom:14px;}
+#mbox.daycard .dc-sech{--s:12px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-hd);color:var(--rs-ink)!important;font-size:13px;font-weight:700;
+  letter-spacing:.08em;padding:9px calc(var(--s) + 14px);margin:0 -14px 6px;}
+#mbox.daycard .dc-lbl{color:var(--dm)!important;font-size:12px;font-weight:700;margin-top:14px;}
+#mbox.daycard .dc-hint{--s:8px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0;border-radius:0;background:var(--rs-warn-bg);color:var(--rs-warn);padding:8px calc(var(--s) + 12px);}
+#mbox.daycard .dc-ev{--s:9px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0;border-radius:0;background:var(--rs-hd);color:var(--rs-ink);padding:6px calc(var(--s) + 12px);}
+#mbox.daycard .dc-ev small{color:var(--rs-ink);}
+#mbox.daycard .dc-row .btn,#mbox.daycard .dc-row .btn-sm{--s:9px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;border-radius:0!important;min-height:44px;
+  padding:0 calc(var(--s) + 14px)!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important;}
+#mbox.daycard .btn-ol{background:var(--rs-chip)!important;color:var(--dt)!important;}
+#mbox.daycard .btn-bl{background:var(--rs-bar)!important;background-image:none!important;color:var(--rs-bart)!important;}
+#mbox.daycard .btn-da{background:var(--rs-bad-bg)!important;color:var(--rs-bad)!important;}
+#mbox.daycard .btn-bl::after{display:none;}
+/* quick-action menus */
+.ivp-pop[role=menu]{--s:12px;gap:5px;padding:8px calc(var(--s) + 6px);background:var(--ds);clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);}
+.ivp-pop[role=menu] .ivp-opt{--s:9px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-chip)!important;color:var(--dt);
+  font-size:14px;font-weight:600;padding:9px calc(var(--s) + 14px)!important;border:0!important;}
+.ivp-pop[role=menu] .ivp-opt:hover,.ivp-pop[role=menu] .ivp-opt:focus-visible{background:var(--rs-hd)!important;color:var(--rs-ink);}
+.ivp-pop[role=menu] .ivp-opt.danger{background:var(--rs-bad-bg)!important;color:var(--rs-bad);}
+@media(max-width:560px){#mbox.daycard .dc-top{padding:12px 22px 14px;}#dc-body{padding:14px 18px 22px;}}
+
+/* ── the exported image: slanted shapes built from SVG end caps (html2canvas cannot clip-path) ── */
+.avx{position:fixed;left:-9999px;top:0;width:1820px;box-sizing:border-box;background:#F4F7FC;color:#17263F;font-family:'Archivo',sans-serif;font-stretch:normal;font-weight:600;padding:34px 40px 26px;}
+.avx *{box-sizing:border-box;font-stretch:normal;}
+.avx-head{display:flex;align-items:center;gap:16px;padding:0 2px 16px;}
+.avx-logo{width:58px;height:58px;border-radius:50%;background:#fff;object-fit:contain;}
+.avx-org{font-size:16px;font-weight:700;color:#5A7FA6;line-height:1.3;}
+.avx-org b{display:block;font-size:22px;font-weight:900;color:#25345A;}
+.avx-sh{display:flex;align-items:stretch;max-width:100%;}
+.avx-sh>svg{flex:none;display:block;}
+.avx-sh>svg:first-child{margin-right:-1px;}.avx-sh>svg:last-child{margin-left:-1px;}
+.avx-sh-t{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.22;overflow-wrap:anywhere;}
+.avx-sh-t>span+span{margin-left:6px;}
+.avx-title{margin:0 0 10px;}
+.avx-title .avx-sh-t{padding:16px 10px;font-size:38px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;}
+.avx-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;}
+.avx-dh .avx-sh-t{padding:12px 6px;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+.avx-cell{min-height:200px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:10px;background:#EEF2F9;border-top:4px solid transparent;}
+.avx-cell.k-mj{background:#E3F4EC;border-top-color:#0A7A55;}
+.avx-cell.k-tr{background:#FBF0D6;border-top-color:#B45309;}
+.avx-cell.k-both{background:#FBE3E8;border-top-color:#BE123C;}
+.avx-cell.other{background:#F4F7FC;border:1px solid #D6DEEC;border-top-width:4px;}
+.avx-cell.other.k-mj,.avx-cell.other.k-tr,.avx-cell.other.k-both{border-color:transparent;border-top-color:inherit;}
+.avx-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}
+.avx-bdgs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+.avx-sec{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;max-width:100%;}
+.avx-sec .avx-sh{max-width:100%;}
+.avx-ft{display:flex;justify-content:space-between;align-items:center;padding:20px 4px 0;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#4A6580;}
+.avx-ft img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;}
+
+/* ── motion off ── */
+@media (prefers-reduced-motion:reduce){
+  #page-calendar *,#page-calendar *::before,#page-calendar *::after,#mbox.daycard *,.ivp-pop[role=menu] *{animation:none!important;transition:none!important;}
+  #page-calendar .cell:hover,#page-calendar .ha .btn:hover,#screenshotBtn:hover,#csvBtn:hover,#page-calendar .r-nav-btn:hover{transform:none!important;}
+  #page-calendar .page.active,#page-calendar.page.active{animation:none!important;}
+}
+</style>
 <script src="ivtheme.js?v=20261114a"></script>
 <script src="ivmenu.js?v=20261114a"></script>
 </head>
@@ -3023,160 +3331,66 @@ function getMjBadge(name){
   }
   return null;
 }
-/* ═══════════════════════════════════════════════════════════════════
-   THE CALENDAR CELL - ONE RENDERER, TWO SKINS
-
-   renderCal() and downloadRosterPNG() used to build this cell twice: the
-   export cloned the on-screen cells and then restyled about ten element
-   types by hand. Every bug in the exported sheet has lived in that seam - the names running together, the badges hanging off their row - because
-   nothing made the two agree. They now call one function and differ only
-   in the skin handed to it. Sizes and colours vary; structure cannot.
-
-   Layout is a band and a body. The band carries the date, the badges and
-   any additional events - what the day IS. The body carries JAMĀTKHANA and
-   MPH - who is ON it. A coloured rule under the band does the day-typing.
-   ═══════════════════════════════════════════════════════════════════ */
-const AV_SKINS={
-  site:{
-    pad:'8px 10px', padTop:8, ramp:130, badge:32, bpill:10, ruleH:2,
-    dn:22, lbl:11, nm:16, tnm:13, evSize:12, mphA:14, mphB:12,
-    bgPlain:'#060F1E',
-    tint:   {mj:'#0C3A1B', tr:'#33210A', both:'#3A0C12'},
-    tintEnd:{mj:'#060F1E', tr:'#060F1E', both:'#060F1E'},
-    dnC: {plain:'#4A7A98', mj:'#4ADE80', tr:'#FCD34D', both:'#FF6B6B'},
-    dnOther:'#3E6A88', bgOther:'#060F1E',
-    rule:{plain:'#2A5570', mj:'#16A34A', tr:'#C88A1E', both:'#DC2650'},
-    name:'#FFFFFF', nameSh:'0 1px 4px rgba(0,0,0,0.35)',
-    evFg:'#9FC4DA', jkFg:'#6A9AB0', jkRule:'#3A6A80',
-    mphFg:'#C88A1E', mphRule:'#7A4A00', mphAc:'#E8C060', mphBc:'#C8A040',
-    trFg:'#E0B060', unassigned:'#F87171', dash:'#5A7A90', supBg:'rgba(0,85,139,0.12)', supFg:'#6A9EC0',
-  },
-  /* The printed sheet is compressed, re-shared and often looked at on paper,
-     where a tint that reads on a bright screen disappears. So the export runs
-     the same ramp with deeper stops and lands on a faint residual tint rather
-     than pure white - that is what keeps a tall cell's day type legible all
-     the way to the bottom. */
-  export:{
-    pad:'11px 13px', padTop:9, ramp:175, badge:36, bpill:12, ruleH:3,
-    dn:31, lbl:12, nm:23, tnm:18, evSize:14, mphA:18, mphB:16,
-    bgPlain:'#FFFFFF',
-    tint:   {mj:'#8FD9B2', tr:'#FFD76B', both:'#FFAEB6'},
-    tintEnd:{mj:'#F2FBF6', tr:'#FFFCF2', both:'#FFF6F7'},
-    dnC: {plain:'#1E5A8A', mj:'#166534', tr:'#78350F', both:'#B91C1C'},
-    dnOther:'#90AECB', bgOther:'#F4F8FC',
-    rule:{plain:'#8FB6D4', mj:'#16A34A', tr:'#C88A1E', both:'#DC2626'},
-    name:'#0A1828', nameSh:'none',
-    evFg:'#243B52', jkFg:'#1A6090', jkRule:'#3A90C0',
-    mphFg:'#7A4A00', mphRule:'#B07010', mphAc:'#3A2800', mphBc:'#5A4A20',
-    trFg:'#5A3A00', unassigned:'#B91C1C', dash:'#A0B8CC', supBg:'rgba(0,85,139,0.10)', supFg:'#1258B0',
-  },
-};
-/* The site draws the roster in whichever theme the Hub is in. Backgrounds come
-   from the stylesheet; this skin carries the colours of the text and rules the
-   renderer writes inline, so the light site gets the printed palette at screen
-   sizes. The exported image always uses AV_SKINS.export, never this. */
-AV_SKINS.siteLight=Object.assign({},AV_SKINS.export,{
-  pad:'10px 12px', padTop:8, ramp:130, badge:32, bpill:10, ruleH:2,
-  dn:26, lbl:11, nm:16, tnm:13, evSize:12, mphA:14, mphB:12,
-  dnC:{plain:'#5B7189', mj:'#0B6B47', tr:'#8A5200', both:'#B3261E'}, dnOther:'#A3B6C9',
-  nameSh:'none', jkFg:'#2B6A97', jkRule:'#7DB2D6', mphFg:'#C2410C', mphRule:'#FDBA74', mphAc:'#7C2D12', mphBc:'#9A3412',
-});
-AV_SKINS.site.dn=26; AV_SKINS.site.pad='10px 12px';
-function avSiteSkin(){ return document.documentElement.getAttribute('data-theme')==='light' ? AV_SKINS.siteLight : AV_SKINS.site; }
+/* ════════════════════════════════════════════════════════════════
+   THE CALENDAR CELL - ONE SOURCE, TWO DRAWINGS
+   avDayCtx() reads a day out of the arrays once and avCellParts() turns it
+   into plain data: the badges, the event names and the sections (JAMATKHANA,
+   MPH) with their name chips and each chip's state (filled, locked by hand,
+   away, empty). The screen draws those parts as classed markup that the
+   #avRosterDesign style block shapes; the exported image draws the same parts
+   with html2canvas-safe slants (see avExportCell). Nothing about who is on a
+   day is decided in either drawing, so they cannot drift apart.
+   ════════════════════════════════════════════════════════════════ */
+function avCellKind(mj,tr){ return mj&&tr?'both':mj?'mj':tr?'tr':'plain'; }
+const DC_DOW_S=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function avDayCtx(ds,isOther){
+  const dt=new Date(ds+'T12:00');
+  return {ds:ds,day:dt.getDate(),dow:DC_DOW_S[dt.getDay()],mj:majalisEvs.find(e=>e.date===ds),tr:trainings.find(e=>e.date===ds),
+    evs:avEvents.filter(e=>e.date===ds),ro:roster[ds]||{},isFri:dt.getDay()===5,isOther:!!isOther};
+}
+function avCellParts(ctx){
+  const {ds,mj,tr,evs,ro,isFri}=ctx;
+  const P={kind:avCellKind(mj,tr),tags:[],evs:(evs||[]).map(e=>e.name),secs:[]};
+  if(tr) P.tags.push({k:'tr',t:'T',title:'Training day'});
+  if(mj){ const b=getMjBadge(mj.name); P.tags.push({k:'mj',t:b?b.abbr:trunc(mj.name,12),title:mj.name}); }
+  const who=(n,o)=>{ const v=vols.find(x=>x.name===n); return Object.assign({name:n,away:!!(v&&volBusyOn(v,ds))},o||{}); };
+  const jk=[];
+  if(tr){ jk.push(who(tr.trainer)); jk.push({name:'Trainee: '+tr.trainee,cls:'tr'}); }
+  else {
+    const p=getJKP(ro);
+    if(p){ jk.push(who(p,{lock:!!ro._manual})); if(ro._sup) jk.push(who(ro._sup,{cls:'sup',pre:'SUP'})); }
+    else jk.push({name:'Unassigned',blank:true});
+  }
+  P.secs.push({label:'JAMĀTKHANA',kind:'jk',chips:jk});
+  if((isFri||ro._mph_primary)&&!ro._mph_removed){
+    const m=[];
+    if(ro._mph_primary) m.push(who(ro._mph_primary,{cls:'mph'})); else m.push({name:'Unassigned',blank:true,cls:'mph'});
+    if(ro._mph_primary2) m.push(who(ro._mph_primary2,{cls:'mph',note:'training'}));
+    P.secs.push({label:'MPH',kind:'mph',chips:m});
+  }
+  return P;
+}
+function avChipHTML(c){
+  const cls='av-chip'+(c.cls?' '+c.cls:'')+(c.blank?' blank':'')+(c.lock?' man':'')+(c.away?' away':'');
+  return '<span class="'+cls+'" title="'+esc(c.name)+'">'+(c.pre?'<span class="av-note">'+esc(c.pre)+'</span>':'')+
+    '<span class="av-nm">'+esc(c.name)+'</span>'+
+    (c.lock?'<span class="av-lock" role="img" aria-label="Locked by hand" title="Manually assigned - the engine will not change this day">🔒</span>':'')+
+    (c.away?'<span class="av-note">away</span>':'')+(c.note?'<span class="av-note">'+esc(c.note)+'</span>':'')+'</span>';
+}
+function avCellHTML(ctx){
+  const P=avCellParts(ctx);
+  let h='<div class="cell-inner"><div class="av-top"><span class="dn">'+String(ctx.day).padStart(2,'0')+'</span>'+
+    '<span class="av-dow" aria-hidden="true">'+ctx.dow+'</span><span class="av-bdgs">'+
+    P.tags.map(t=>'<span class="av-bdg '+t.k+'" title="'+esc(t.title)+'">'+esc(t.t)+'</span>').join('')+
+    (ctx.isToday?'<span class="av-bdg today">Today</span>':'')+'</span></div>';
+  if(P.evs.length) h+='<div class="av-chips">'+P.evs.map(n=>avChipHTML({name:n,cls:'ev'})).join('')+'</div>';
+  P.secs.forEach(sc=>{
+    h+='<div class="av-sec"><div class="av-lbl'+(sc.kind==='mph'?' mph':'')+'">'+sc.label+'</div><div class="av-chips">'+sc.chips.map(avChipHTML).join('')+'</div></div>';
+  });
+  return h+'</div>';
+}
 /* The shared theme button announces a change; the grid is drawn by script, so it redraws. */
 document.addEventListener('ivthemechange',function(){ try{ if(typeof renderCal==='function'&&document.getElementById('calBody')) renderCal(); }catch(e){} });
-function avCellKind(mj,tr){ return mj&&tr?'both':mj?'mj':tr?'tr':'plain'; }
-/* The same smoothstep fade the site uses, between a skin's own two colours, so
-   the printed sheet dissolves instead of stepping. */
-function avEasedRamp(top,end,ramp){
-  const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
-  const a=rgb(top), z=rgb(end);
-  const stops=[0,.12,.25,.4,.55,.7,.85,1].map(t=>{
-    const w=1-(3*t*t-2*t*t*t);
-    const c=a.map((x,i)=>Math.round(x*w+z[i]*(1-w)));
-    return `rgb(${c[0]},${c[1]},${c[2]}) ${Math.round(t*ramp)}px`;
-  });
-  return `linear-gradient(180deg,${stops.join(',')})`;
-}
-function avCellBG(kind,S,isOther){
-  /* A day from the previous or next month is dimmed by its date colour and a
-     flatter ground, never by opacity - fading the whole cell was making the
-     names on those days hard to read on the printed sheet. A trailing day that
-     carries a majalis or a training still gets its full tint, because it is a
-     real duty day for whoever is on it. */
-  if(kind==='plain') return isOther ? S.bgOther : S.bgPlain;
-  const g={mj:'34,197,94',tr:'251,191,36',both:'244,63,94'}[kind];
-  return `radial-gradient(120% ${Math.round(S.ramp*.7)}px at 50% 0,rgba(${g},.22),transparent 75%),`+avEasedRamp(S.tint[kind],S.tintEnd[kind],S.ramp);
-}
-/* Badges sit inline in the band rather than floating in the corner, so they
-   can never overlap the content beneath them and the exporter has nothing to
-   strip out before it draws. */
-function avBadges(mj,tr,S){
-  let h='';
-  if(tr) h+=`<div style="background:linear-gradient(135deg,#7A3500,#B45309);border:2px solid #FFFFFF;border-radius:50%;width:${S.badge}px;height:${S.badge}px;min-width:${S.badge}px;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-size:${Math.round(S.badge*0.47)}px;font-weight:900;color:#FFFFFF;flex-shrink:0;line-height:1;">T</div>`;
-  if(mj){
-    const b=getMjBadge(mj.name);
-    const grad=(b&&b.isK)?'linear-gradient(135deg,#044A22,#0A7A38)':'linear-gradient(135deg,#063A1A,#0D6B2E)';
-    const label=b?b.abbr:esc(trunc(mj.name,12));
-    if(b && !b.isPill && b.abbr.length<=4){
-      h+=`<div style="background:${grad};border:2px solid #FFFFFF;border-radius:50%;width:${S.badge}px;height:${S.badge}px;min-width:${S.badge}px;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-size:${S.bpill+1}px;font-weight:900;text-transform:uppercase;color:#FFFFFF;flex-shrink:0;line-height:1;">${label}</div>`;
-    } else {
-      h+=`<div style="background:${grad};border:2px solid #FFFFFF;border-radius:999px;height:${S.badge}px;padding:0 ${Math.round(S.badge*0.32)}px;display:flex;align-items:center;font-family:'Archivo',sans-serif;font-size:${S.bpill}px;font-weight:900;text-transform:uppercase;letter-spacing:0.03em;color:#FFFFFF;white-space:nowrap;flex-shrink:0;line-height:1;">${label}</div>`;
-    }
-  }
-  return h;
-}
-/* ctx = {day, mj, tr, evs, ro, isFri} */
-function avCellHTML(ctx,S){
-  const {day,mj,tr,evs,ro,isFri,isOther}=ctx;
-  const k=avCellKind(mj,tr);
-  const dnCol=(isOther&&k==='plain')?S.dnOther:S.dnC[k];
-  const nmBase=`font-family:'Archivo',sans-serif;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%;`;
-  const lblBase=`font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1;font-size:${S.lbl}px;`;
-  let h='<div class="cell-inner">';
-  // ── Band: the date, the badges, and what else is on that day ──
-  /* The rule used to be a border-bottom on the band, which meant it ran the
-     full width of the cell and butted straight into the neighbouring day's.
-     Across a row that read as one continuous stripe rather than seven days,
-     and it competed with the date sitting just above it. Drawing it inside
-     the band's padding instead leaves a gap at each edge, so every day gets
-     its own rule and the columns separate. */
-  h+=`<div style="padding:${S.pad};padding-bottom:0;">`;
-  h+=`<div style="display:flex;align-items:center;gap:6px;min-height:${S.badge}px;">`;
-  h+=`<div class="dn" style="font-family:'Archivo',sans-serif;font-size:${S.dn}px;font-weight:900;line-height:1;letter-spacing:0;color:${dnCol};font-variant-numeric:tabular-nums;">${String(day).padStart(2,'0')}</div>`;
-  h+=`<div style="margin-left:auto;display:flex;gap:5px;align-items:center;">${avBadges(mj,tr,S)}</div>`;
-  h+=`</div>`;
-  for(const e of (evs||[]))
-    h+=`<div style="${nmBase}font-size:${S.evSize}px;color:${S.evFg};margin-top:3px;">${esc(e.name)}</div>`;
-  h+=`<div style="height:${S.ruleH}px;border-radius:${S.ruleH}px;background:${S.rule[k]};margin-top:${Math.round(S.padTop*0.85)}px;"></div>`;
-  h+=`</div>`;
-  // ── Body: who is on ──
-  h+=`<div style="padding:${S.pad};padding-top:${S.padTop}px;">`;
-  if(tr){
-    h+=`<div style="${lblBase}color:${S.jkFg};border-left:2px solid ${S.jkRule};padding-left:5px;margin-bottom:4px;">JAM&#256;TKHANA</div>`+
-       `<div style="${nmBase}font-size:${S.nm}px;color:${S.name};text-shadow:${S.nameSh};">${esc(tr.trainer)}</div>`+
-       `<div style="${nmBase}font-size:${S.tnm}px;color:${S.trFg};margin-top:3px;">Trainee: ${esc(tr.trainee)}</div>`;
-  } else {
-    const jkP=getJKP(ro);
-    const lock=ro._manual?`<span title="Manually assigned - the engine will not change this day" style="font-size:${S.lbl}px;margin-left:4px;opacity:.85;">🔒</span>`:'';
-    h+=`<div style="${lblBase}color:${S.jkFg};border-left:2px solid ${S.jkRule};padding-left:5px;margin-bottom:4px;">JAM&#256;TKHANA</div>`;
-    h+= jkP
-      ? `<div style="${nmBase}font-size:${S.nm}px;color:${S.name};text-shadow:${S.nameSh};">${esc(jkP)}${lock}</div>`+
-        (ro._sup?`<div style="display:inline-block;background:${S.supBg};color:${S.supFg};font-family:'Archivo',sans-serif;font-size:${S.lbl}px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;padding:2px 7px;border-radius:3px;margin-top:3px;">SUP: ${esc(ro._sup)}</div>`:'')
-      : `<div style="font-family:'Archivo',sans-serif;font-size:${S.tnm}px;font-weight:800;color:${S.unassigned};">UNASSIGNED</div>`;
-  }
-  const showMph=(isFri||ro._mph_primary)&&!ro._mph_removed;
-  if(showMph){
-    const mphP=ro._mph_primary||null, mphP2=ro._mph_primary2||null;
-    h+=`<div style="${lblBase}color:${S.mphFg};border-left:2px solid ${S.mphRule};padding-left:5px;margin:7px 0 3px;">MPH</div>`;
-    h+= mphP
-      ? `<div style="${nmBase}font-size:${S.mphA}px;color:${S.mphAc};">${esc(mphP)}</div>`+
-        (mphP2?`<div style="${nmBase}font-size:${S.mphB}px;color:${S.mphBc};">${esc(mphP2)}</div>`:'')
-      : `<div style="font-family:'Archivo',sans-serif;font-size:${S.tnm}px;font-weight:600;font-style:italic;color:${S.dash};">-</div>`;
-  }
-  h+='</div></div>';
-  return h;
-}
 function renderCal(){
   document.getElementById('calTitle').textContent=`${MO[calMo]} ${calYr}`;
   document.getElementById('rMonthSub').textContent=`${MO[calMo].toUpperCase()} ${calYr}`;
@@ -3213,13 +3427,15 @@ function renderCal(){
     const dt=new Date(calYr,calMo+1,i);
     cells.push({d:dt.getDate(),m:dt.getMonth(),yr:dt.getFullYear(),pad:true});
   }
-  cells.forEach(c=>{
+  const monthKey=calYr+'-'+calMo, newMonth=monthKey!==_avKey, firstDraw=!_avKey;
+  _avKey=monthKey;
+  const sigs={}, now2=Date.now(), reduce=dcReduce();
+  cells.forEach((c,idx)=>{
     const ds=`${c.yr}-${String(c.m+1).padStart(2,'0')}-${String(c.d).padStart(2,'0')}`;
-    const mj  = majalisEvs.find(e=>e.date===ds);
-    const tr  = trainings.find(e=>e.date===ds);
-    const ro  = roster[ds]||{};
-    const isFri = new Date(ds+'T12:00').getDay()===5;
+    const ctx=avDayCtx(ds,c.pad);
+    const {mj,tr,ro,isFri}=ctx;
     const isToday = !c.pad && c.yr===td.getFullYear() && c.m===td.getMonth() && c.d===td.getDate();
+    ctx.isToday=isToday;
     const div=document.createElement('div');
     let cls='cell';
     if(c.pad) cls+=' other';
@@ -3229,28 +3445,35 @@ function renderCal(){
     else if(tr)   cls+=' ev-training';
     else if(mj)   cls+=' ev-jk';
     if(isToday) cls+=' today';
-    if((isFri||ro._mph_primary)&&!ro._mph_removed) cls+=' has-mph';   /* days that carry an MPH section get a violet fade at the bottom */   /* a quiet marker, so the current day can be found at a glance */
+    if((isFri||ro._mph_primary)&&!ro._mph_removed) cls+=' has-mph';
+    /* A day whose content changed since the last draw (a lock, a reassignment, a regenerate, another device's save) pulses once.
+       Kept for 1.8s so a second draw in the same action does not lose it. */
+    const sig=JSON.stringify([mj&&[mj.name,mj.uniform],tr&&[tr.trainer,tr.trainee],ctx.evs.map(e=>e.name),ro]);
+    sigs[ds]=sig;
+    if(!newMonth&&!firstDraw&&_avSig[ds]!==undefined&&_avSig[ds]!==sig) _avPulse[ds]=now2+1800;
+    if(!reduce&&_avPulse[ds]>now2) cls+=' av-saved';
     div.className=cls;
     div.dataset.ds=ds;
-    div.dataset.dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(ds+'T12:00').getDay()];
+    div.dataset.dow=ctx.dow;
+    div.style.setProperty('--av-i',Math.min(idx,24));
+    div.setAttribute('role','button'); div.tabIndex=0;
     div.onclick=()=>openDayModal(ds,c.d,div);
-    /* The cell itself is drawn by the shared renderer - see avCellHTML().
-       Everything that used to be built inline here is now built once and
-       handed a skin, so the exported sheet cannot drift away from it. */
-    const evs=avEvents.filter(e=>e.date===ds);
-    div.innerHTML=avCellHTML({day:c.d,mj:mj,tr:tr,evs:evs,ro:ro,isFri:isFri,isOther:!!c.pad},avSiteSkin());
+    div.onkeydown=e=>{ if((e.key==='Enter'||e.key===' ')&&e.target===div){ e.preventDefault(); openDayModal(ds,c.d,div); } };
+    div.innerHTML=avCellHTML(ctx);
     body.appendChild(div);
   });
-  // Month-slide animation (set by chMo). Class lives on the grid only - // the JPG export builds its own container, so exports stay clean.
-  if(window._slideDir){
-    const grid=document.querySelector('#page-calendar .cal-grid');
-    if(grid){
-      grid.classList.remove('slide-in-left','slide-in-right');
-      void grid.offsetWidth; // restart animation
-      grid.classList.add(window._slideDir==='left'?'slide-in-left':'slide-in-right');
-    }
-    window._slideDir=null;
-  }
+  _avSig=sigs;
+  if(newMonth||firstDraw) avReveal();
+  // The old whole-grid month slide is retired: the cells rise in (avReveal) so the two never fight.
+  window._slideDir=null;
+}
+/* Reveal: the cells rise and fade in, staggered 18ms and capped at 24 steps. CSS only, so nothing here can delay a click. */
+let _avKey='', _avSig={}, _avPulse={}, _avRevT=0;
+function avReveal(){
+  if(dcReduce()) return;
+  const grid=document.querySelector('#page-calendar .cal-grid'); if(!grid) return;
+  grid.classList.remove('av-enter'); void grid.offsetWidth; grid.classList.add('av-enter');
+  clearTimeout(_avRevT); _avRevT=setTimeout(()=>grid.classList.remove('av-enter'),1400);
 }
 // The JK slot lives only in _primary. The old fallback scanned for any string
 // field and could return the MPH trainee (_mph_primary2) as the JK person.
@@ -4698,6 +4921,51 @@ function avDownscale(src, targetW){
   while(cur.width > targetW * 2) cur = step(cur, Math.round(cur.width / 2));
   return cur.width === targetW ? cur : step(cur, targetW);
 }
+/* Export palette: the AV colour in its light form (the page's cobalt, --iv-sec #4A68B5 on light): bar, title, then the day-type tints. */
+const AVX_PAL={bar:'#34497F',title:'#25345A',ink:'#25345A',chip:'#DFE6F3',chipInk:'#17263F',lbl:'#DBE1F0',lblInk:'#25345A',dateBg:'#DDE5F3',dateInk:'#17263F',
+  mj:{solid:'#0A7A55',dateBg:'#CDEBDD',dateInk:'#0B5239'},tr:{solid:'#B45309',dateBg:'#F7E0A8',dateInk:'#6B3A07'},both:{solid:'#BE123C',dateBg:'#F8CBD5',dateInk:'#8F1233'},
+  mph:{lbl:'#FBD9C0',lblInk:'#7C2D12',chip:'#FCE6D4',chipInk:'#4A1D09'},tr2:{chip:'#F7E0A8',chipInk:'#4A2A00'},sup:{chip:'#D3DBF0',chipInk:'#25345A'},ev:{chip:'#DBE1F0',chipInk:'#25345A'},
+  away:{chip:'#FBEBC8',chipInk:'#6E4300'},blank:{chip:'#E8ECF4',chipInk:'#4F6178'},today:{solid:'#34497F'}};
+/* One day of the exported sheet, from the same parts the screen draws. Chips wrap long names rather than cut them. */
+function avExportCell(ctx,shape){
+  const P=AVX_PAL, parts=avCellParts(ctx), kind=parts.kind;
+  const K=kind==='both'?P.both:kind==='mj'?P.mj:kind==='tr'?P.tr:null;
+  let h='<div class="avx-cell'+(kind==='plain'?'':' k-'+kind)+(ctx.isOther?' other':'')+'"><div class="avx-top">'+
+    shape('avx-dn',String(ctx.day).padStart(2,'0'),8,K?K.dateBg:P.dateBg,K?K.dateInk:P.dateInk,'padding:3px 4px;font-size:22px;font-weight:800;')+
+    '<div class="avx-bdgs">'+parts.tags.map(t=>shape('avx-bdg',esc(t.t),6,(t.k==='mj'&&kind==='both')?P.both.solid:(t.k==='tr'?P.tr.solid:P.mj.solid),'#fff','padding:3px 3px;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;')).join('')+'</div></div>';
+  const chip=c=>{
+    let f=P.chip, ink=P.chipInk;
+    if(c.blank){ f=P.blank.chip; ink=P.blank.chipInk; }
+    else if(c.away){ f=P.away.chip; ink=P.away.chipInk; }
+    else if(c.cls==='mph'){ f=P.mph.chip; ink=P.mph.chipInk; }
+    else if(c.cls==='tr'){ f=P.tr2.chip; ink=P.tr2.chipInk; }
+    else if(c.cls==='sup'){ f=P.sup.chip; ink=P.sup.chipInk; }
+    else if(c.cls==='ev'){ f=P.ev.chip; ink=P.ev.chipInk; }
+    const txt=(c.pre?'<span style="font-size:13px;font-weight:800;letter-spacing:.05em;">'+esc(c.pre)+'</span>':'')+'<span>'+esc(c.name)+'</span>'+
+      (c.lock?'<span>🔒</span>':'')+(c.away?'<span style="font-size:13px;font-weight:800;text-transform:uppercase;">away</span>':'')+
+      (c.note?'<span style="font-size:13px;font-weight:800;text-transform:uppercase;">'+esc(c.note)+'</span>':'');
+    return shape('avx-chip',txt,8,f,ink,'padding:5px 4px;font-size:17px;font-weight:700;justify-content:flex-start;text-align:left;');
+  };
+  if(parts.evs.length) h+='<div class="avx-sec">'+parts.evs.map(n=>chip({name:n,cls:'ev'})).join('')+'</div>';
+  parts.secs.forEach(sc=>{
+    const mph=sc.kind==='mph';
+    h+='<div class="avx-sec">'+shape('avx-lbl',sc.label,6,mph?P.mph.lbl:P.lbl,mph?P.mph.lblInk:P.lblInk,'padding:2px 3px;font-size:13px;font-weight:800;letter-spacing:.07em;')+sc.chips.map(chip).join('')+'</div>';
+  });
+  return h+'</div>';
+}
+/* Gives each shape's end caps its measured pixel height and real polygon coordinates, because html2canvas draws a stretched SVG at the
+   wrong height. The slant stays a fixed number of pixels, exactly like the clip-path on screen. */
+function avxFit(root){
+  [].forEach.call(root.querySelectorAll('.avx-sh'),sh=>{
+    const sl=+sh.getAttribute('data-slant'), hgt=sh.getBoundingClientRect().height; if(!hgt||!sl) return;
+    [].forEach.call(sh.children,svg=>{
+      if(svg.tagName.toLowerCase()!=='svg') return;
+      const left=svg===sh.firstElementChild;
+      svg.setAttribute('viewBox','0 0 '+(sl+1)+' '+hgt); svg.setAttribute('height',hgt); svg.style.height=hgt+'px'; svg.style.width=(sl+1)+'px';
+      svg.querySelector('polygon').setAttribute('points',left?sl+',0 '+(sl+1)+',0 '+(sl+1)+','+hgt+' 0,'+hgt:'0,0 '+(sl+1)+',0 1,'+hgt+' 0,'+hgt);
+    });
+  });
+}
 async function downloadRosterPNG(){
   const btn = document.getElementById('screenshotBtn');
   const orig = btn.innerHTML;
@@ -4708,128 +4976,45 @@ async function downloadRosterPNG(){
   try {
     const monthTitle = document.getElementById('calTitle').textContent;
     const [monthPart, yearPart] = monthTitle.split(' ');
-    // ── Container ──
-    /* font-stretch:normal is load-bearing, not cosmetic. The page sets
-       font-stretch:85% on body and this container inherits it, but
-       html2canvas builds its canvas font from style/variant/weight/size/family
-       only - font-stretch never reaches the canvas. So the browser laid every
-       name out at 85% width while the canvas drew it at 100%, and each word
-       was painted starting where the condensed layout said the next one began.
-       Words overran their neighbours and the spaces vanished: "Noora Sayani"
-       came out as "NooraSayani". Only elements with a non-zero letter-spacing
-       escaped it, because html2canvas positions those glyph-by-glyph from its
-       own measurements instead of from the DOM's. Laying out at normal width
-       changes nothing about the glyphs - they were always drawn that way - it
-       just makes the positions true. */
-    const container = document.createElement('div');
-    container.style.cssText = `position:fixed;left:-9999px;top:0;width:1820px;background:linear-gradient(160deg,#f8fbff 0%,#eaf3ff 50%,#dceeff 100%);font-family:'Archivo',sans-serif;font-stretch:normal;padding:0;margin:0;`;
-    // ── Title bar ──
-    const titleEl = document.createElement('div');
-    titleEl.style.cssText = `position:relative;background:linear-gradient(135deg,#071E5A 0%,#0D3A9E 40%,#00558B 70%,#1E88E5 100%);text-align:center;padding:32px 40px 28px;overflow:hidden;`;
-    [
-      {w:'380px',h:'380px',top:'-120px',left:'-70px',op:'0.06'},
-      {w:'260px',h:'260px',top:'auto',bot:'-90px',right:'60px',op:'0.07'},
-      {w:'180px',h:'180px',top:'5px',right:'220px',op:'0.05'},
-    ].forEach(d=>{
-      const c=document.createElement('div');
-      c.style.cssText=`position:absolute;width:${d.w};height:${d.h};border-radius:50%;background:rgba(255,255,255,${d.op});top:${d.top||'auto'};left:${d.left||'auto'};right:${d.right||'auto'};${d.bot?'bottom:'+d.bot:''}`;
-      titleEl.appendChild(c);
-    });
-    const subEl=document.createElement('div');
-    subEl.style.cssText=`font-family:'Archivo',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:rgba(180,215,255,0.7);margin-bottom:12px;position:relative;z-index:1;`;
-    subEl.textContent='Auckland Jamatkhana · AV Roster';
-    titleEl.appendChild(subEl);
-    const titleInner=document.createElement('div');
-    titleInner.style.cssText=`position:relative;z-index:1;line-height:1;display:flex;align-items:baseline;justify-content:center;gap:18px;`;
-    titleInner.innerHTML=`<span style="font-family:'Archivo',sans-serif;font-size:70px;font-weight:900;text-transform:uppercase;letter-spacing:0.04em;color:#FFFFFF;text-shadow:0 3px 24px rgba(0,0,0,0.3);">${monthPart}</span><span style="font-family:'Archivo',sans-serif;font-size:70px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:rgba(180,215,255,0.75);">${yearPart}</span>`;
-    titleEl.appendChild(titleInner);
-    const accent=document.createElement('div');
-    accent.style.cssText=`position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);`;
-    titleEl.appendChild(accent);
-    // Ismaili Volunteers roundel on both sides of the export title.
-    // Uses the inlined IV_LOGO data URI so the export never depends on a
-    // network fetch (and never taints the canvas).
-    try{
-      const mkLogo=side=>{
-        const im=document.createElement('img');
-        im.src=window.IV_LOGO||'logo.png';
-        im.style.cssText=`position:absolute;${side}:52px;top:50%;transform:translateY(-50%);width:92px;height:92px;border-radius:50%;background:#fff;z-index:2;box-shadow:0 6px 26px rgba(0,0,0,0.35);`;
-        titleEl.appendChild(im);
-        return im;
-      };
-      const l1=mkLogo('left'), l2=mkLogo('right');
-      await new Promise(res=>{
-        if(l1.complete) return res();
-        l1.onload=res; l1.onerror=()=>{ l1.remove(); l2.remove(); res(); };
-        setTimeout(res, 1500); // never block the export on a slow logo
-      });
-    }catch(e){ /* logo optional */ }
-    container.appendChild(titleEl);
-    // ── Day headers ──
-    const gridWrap=document.createElement('div');
-    gridWrap.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:10px;width:100%;padding:24px 36px 0;box-sizing:border-box;';
+    /* The sheet is drawn from the same day data as the screen (avCellParts) but as html2canvas-safe markup. html2canvas cannot
+       clip-path, so every slanted shape is a flat block between two inline SVG end caps (fixed slant in px, stretched to the shape's
+       measured height by avxFit). The text sits in the flat block, so it never touches a slant. Colours are the light-theme AV
+       colours (cobalt), because the image is always on a pale ground. font-stretch:normal on .avx is load-bearing: html2canvas
+       builds its canvas font without font-stretch, so a condensed layout would put every word where the next one begins. */
+    const P=AVX_PAL;
+    const shape=(cls,txt,sl,fill,ink,sty)=>'<div class="avx-sh '+cls+'" data-slant="'+sl+'">'+
+      '<svg viewBox="0 0 '+sl+' 100" preserveAspectRatio="none" style="width:'+sl+'px;height:1px" aria-hidden="true"><polygon points="'+sl+',0 '+sl+',100 0,100" fill="'+fill+'"/></svg>'+
+      '<div class="avx-sh-t" style="background:'+fill+';color:'+ink+';'+(sty||'')+'">'+txt+'</div>'+
+      '<svg viewBox="0 0 '+sl+' 100" preserveAspectRatio="none" style="width:'+sl+'px;height:1px" aria-hidden="true"><polygon points="0,0 '+sl+',0 0,100" fill="'+fill+'"/></svg></div>';
     const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-    days.forEach((d,i)=>{
-      const hdr=document.createElement('div');
-      const isFri=d==='Friday';
-      hdr.style.cssText=`background:linear-gradient(180deg,#1258B0,#0E4A9A);padding:13px 8px 12px;text-align:center;font-family:'Archivo',sans-serif;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:${isFri?'#BFE0FF':'rgba(222,236,255,0.9)'};border-radius:12px;box-sizing:border-box;${isFri?'box-shadow:0 0 0 2px rgba(100,180,255,0.75);':''}`;
-      hdr.textContent=d;
-      gridWrap.appendChild(hdr);
-    });
-    // ── Cells ──
-    /* The exported cell is the SAME cell, drawn with the export skin.
-       This used to clone the on-screen cells and restyle about ten element
-       types by hand, which is how the two drifted apart: the badges ended up
-       overlapping the content and every name lost its spaces. Reading the
-       day's data straight out of the arrays and calling the shared renderer
-       removes the whole class of problem - there is nothing left to keep in
-       sync by hand. */
+    let h='<div class="avx" id="avxCard"><div class="avx-head"><img class="avx-logo" src="'+(window.IV_LOGO||'logo.png')+'" alt="">'+
+      '<div class="avx-org">Ismaili Volunteers<b>Auckland Jamatkhana · AV Team</b></div></div>'+
+      '<div class="avx-title">'+shape('avx-ttl','AV Roster · '+esc(monthPart)+' '+esc(yearPart),34,P.title,'#fff')+'</div>'+
+      '<div class="avx-grid">'+days.map(d=>'<div class="avx-dh">'+shape('avx-hd',d,18,P.bar,'#fff')+'</div>').join('');
     document.querySelectorAll('#calBody > div').forEach(cell=>{
-      const ds   = cell.dataset.ds || '';
-      const day  = Number((ds.split('-')[2]||'0'));
-      const mjEv = ds ? majalisEvs.find(e=>e.date===ds) : null;
-      const trEv = ds ? trainings.find(e=>e.date===ds)  : null;
-      const evs  = ds ? avEvents.filter(e=>e.date===ds) : [];
-      const ro   = roster[ds] || {};
-      const isFri= ds ? new Date(ds+'T12:00').getDay()===5 : false;
-      const isOther = cell.classList.contains('other');
-      const S    = AV_SKINS.export;
-      const kind = avCellKind(mjEv,trEv);
-      const out=document.createElement('div');
-      /* Tinted days carry no border - the colour is the edge; plain days get a crisp hairline. */
-      const inner=avCellHTML({day:day,mj:mjEv,tr:trEv,evs:evs,ro:ro,isFri:isFri,isOther:isOther},S);
-      const mphFade=((isFri||ro._mph_primary)&&!ro._mph_removed)?'linear-gradient(0deg,#EA580C 0,#EA580C 6px,rgba(234,88,12,0.28) 6px,rgba(234,88,12,0) 24px),':'';
-      if(kind==='plain' && !isOther){
-        /* A plain day's edge fades from the top, like the tint on an event day: a 1px
-           gradient frame with the fill drawn inside it. */
-        out.style.cssText=`background:linear-gradient(180deg,rgba(0,85,139,0.5),rgba(0,85,139,0.06) 78%);padding:1px;border-radius:14px;min-height:195px;box-sizing:border-box;display:flex;`;
-        out.innerHTML=`<div style="background:${mphFade}${S.bgPlain};border-radius:13px;flex:1;min-width:0;box-sizing:border-box;overflow:hidden;">${inner}</div>`;
-      } else {
-        out.style.cssText=`background:${mphFade}${avCellBG(kind,S,isOther)};border:0;border-radius:14px;min-height:195px;box-sizing:border-box;overflow:hidden;`;
-        out.innerHTML=inner;
-      }
-      gridWrap.appendChild(out);
+      const ds=cell.dataset.ds||'';
+      if(!ds) return;
+      h+=avExportCell(avDayCtx(ds,cell.classList.contains('other')),shape);
     });
-    container.appendChild(gridWrap);
-    /* The sheet closes with the same two lines the site shows under the grid. */
-    const ftr=document.createElement('div');
-    ftr.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:22px 44px 30px;font-family:'Archivo',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#4A6580;";
-    ftr.innerHTML='<span>'+esc(document.getElementById('rFtrL').textContent)+'</span><img src="logo.png" alt="" style="width:38px;height:38px;border-radius:50%;background:#fff;object-fit:contain;"><span>'+esc(document.getElementById('rFtrR').textContent)+'</span>';
-    container.appendChild(ftr);
+    h+='</div><div class="avx-ft"><span>'+esc(document.getElementById('rFtrL').textContent)+'</span><img src="logo.png" alt="">'+
+       '<span>'+esc(document.getElementById('rFtrR').textContent)+'</span></div></div>';
+    const holder=document.createElement('div'); holder.innerHTML=h;
+    const container=holder.firstChild;
     document.body.appendChild(container);
     await fontsSettled();
+    avxFit(container);
     const canvas = await html2canvas(container,{
       scale:2,
       useCORS:true,
       allowTaint:true,
-      backgroundColor:'#eaf3ff',
+      backgroundColor:'#F4F7FC',
       logging:false,
       width:1820,
     });
     document.body.removeChild(container);
     // Trim blank rows
     const ctx=canvas.getContext('2d');
-    const bgC=[234,243,255];
+    const bgC=[244,247,252];
     let cropH=canvas.height;
     outer: for(let y=canvas.height-1;y>=canvas.height*0.4;y--){
       const row=ctx.getImageData(0,y,canvas.width,1).data;
@@ -4854,7 +5039,7 @@ async function downloadRosterPNG(){
   } catch(e){
     console.error(e);
     toast('Screenshot failed: '+e.message,'err');
-    const c=document.querySelector('div[style*="left:-9999px"]');
+    const c=document.querySelector('.avx');
     if(c) document.body.removeChild(c);
   } finally {
     btn.innerHTML=orig;
@@ -5517,6 +5702,7 @@ function nav(el){
   const _pg=document.getElementById('page-'+el.dataset.page);
   if(!_pg) return;
   _pg.classList.add('active');
+  if(el.dataset.page==='calendar'&&typeof avReveal==='function') avReveal();
   // ep-only pages need ep-visible to override the CSS lock
   if(_pg.classList.contains('ep-only')) _pg.classList.add('ep-visible');
   el.classList.add('active');
