@@ -272,3 +272,9 @@ The AV Team Monthly Roster calendar now shares the Team A and B roster look: sla
 
 ## Update: AV ROSTER top banner
 The AV ROSTER banner now matches the rest of the site: a deep navy slanted panel with a soft AV-colour glow, a letter-spaced eyebrow line with a diamond and thin rule, a title with "ROSTER" in the AV accent colour (the rainbow gradient is gone), the month as a slanted tag, and the Staff Rotation badge as a slanted block with the logo in an AV-colour ring. It fades in, works on phones, and its motion switches off for reduced motion.
+
+## Update: new roster pages and WhatsApp image
+- **No "Adults & Youth" bar on a normal day.** Adults and youth are listed together. Only on a day with the MPH Youth Congregation (REC) switched on does the roster split into two plain labelled sections: ADULTS, then YOUTH CONGREGATION (REC). This applies on screen, in the saved image and in "Copy (WhatsApp)".
+- **Plain roster pages.** On the Team A and B roster pages everything is a plain rectangle with larger, easier text (names 18px, duty names 17px bold). The only slanted shapes are the top banner (team, event, date, uniform) and the Volunteer Huddle frame.
+- **New top banner.** IV Hub blue with a navy badge patch, the real IV logo in a team-colour ring, "IV - AUCKLAND CENTRE", the team and event, and date and uniform tags. A large faint team letter sits behind the logo. The team colour is the accent (green for Team A, coral for Team B).
+- **New WhatsApp image.** One wide image about 2400 px across (sharp, 3600 px or more in the file), one row per duty, large semi-bold names joined with a blue slash, rows alternating team tint and white, a blue border around the table and blue duty bars on the left. The footer reads "Generated using IV Hub Roster Development System on" and the day it was made. On a very long roster the image drops its sharpness a little so iPhones can still open it.

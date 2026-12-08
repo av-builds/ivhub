@@ -3,16 +3,54 @@ html body{font-size:15px;line-height:1.5;font-weight:450;text-rendering:optimize
 p,li,td,.sub,.ph p{line-height:1.5;}
 h1,h2,h3,h4{line-height:1.15;letter-spacing:-.01em;font-weight:700;}
 #awayPick{font-size:14px!important}
-#csvBtn{font-size:14px!important}
+#csvBtn{font-size:14px!important;font-weight:500!important}
 #ivVeil .iv-logo b{font-weight:700!important}
 #ivVeil .iv-s{font-size:13px!important;font-weight:700!important;letter-spacing:.06em!important}
 #ivVeil .iv-t{font-weight:700!important;letter-spacing:.06em!important}
 #loginErr{font-size:14px!important}
-#page-calendar .ha .btn{font-size:14px!important}
+#mbox.daycard .dc-av{font-weight:600!important}
+#mbox.daycard .dc-chip{font-weight:500!important;font-size:14px!important}
+#mbox.daycard .dc-date{font-weight:600!important}
+#mbox.daycard .dc-date small{font-size:14px!important;font-weight:500!important}
+#mbox.daycard .dc-dow{font-size:14px!important;font-weight:600!important;letter-spacing:.06em!important}
+#mbox.daycard .dc-h{font-size:14px!important;font-weight:600!important;letter-spacing:.06em!important}
+#mbox.daycard .dc-lbl{font-size:13px!important;font-weight:600!important}
+#mbox.daycard .dc-nav{font-weight:500!important}
+#mbox.daycard .dc-pill{font-weight:500!important;font-size:15px!important}
+#mbox.daycard .dc-role{font-size:13px!important;font-weight:600!important}
+#mbox.daycard .dc-row .btn{font-size:15px!important;font-weight:500!important}
+#mbox.daycard .dc-row .btn-sm{font-size:15px!important;font-weight:500!important}
+#mbox.daycard .dc-sech{font-size:14px!important;font-weight:600!important;letter-spacing:.06em!important}
+#mbox.daycard .dc-tag{font-size:13px!important;font-weight:500!important}
+#mbox.daycard .dc-tile .dc-name{font-weight:600!important}
+#mbox.daycard .dc-today{font-size:13px!important;font-weight:600!important}
+#mbox.daycard .dc-x{font-weight:500!important}
+#page-calendar .av-bdg{font-size:13px!important;font-weight:600!important;line-height:1.4!important}
+#page-calendar .av-chip{font-size:15px!important;font-weight:500!important;line-height:1.4!important}
+#page-calendar .av-chip.blank{font-weight:500!important}
+#page-calendar .av-dow{font-size:14px!important;font-weight:600!important;letter-spacing:.06em!important}
+#page-calendar .av-lbl{font-size:13px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:.06em!important}
+#page-calendar .av-lock{font-size:13px!important;line-height:1.4!important}
+#page-calendar .av-note{font-size:13px!important;font-weight:600!important}
+#page-calendar .col-hdr{font-size:14px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:.06em!important}
+#page-calendar .dn{font-weight:600!important;line-height:1.4!important}
+#page-calendar .ha .btn{font-size:14px!important;font-weight:500!important}
+#page-calendar .ph h1{font-weight:600!important}
+#page-calendar .ph p{font-size:15px!important}
+#page-calendar .r-badge-txt .b1{font-size:14px!important;font-weight:700!important;letter-spacing:.06em!important}
+#page-calendar .r-badge-txt .b2{font-size:12px!important;font-weight:500!important;letter-spacing:.06em!important}
+#page-calendar .r-ftr-l{font-size:13px!important;font-weight:600!important;letter-spacing:.06em!important}
+#page-calendar .r-ftr-r{font-size:13px!important;font-weight:600!important;letter-spacing:.06em!important}
+#page-calendar .r-legend .lg{font-size:14px!important;font-weight:500!important}
+#page-calendar .r-nav h2{font-weight:600!important;line-height:1.4!important;letter-spacing:.06em!important}
+#page-calendar .r-nav-btn{font-weight:600!important}
+#page-calendar .r-tag{font-size:13px!important;font-weight:700!important;letter-spacing:.06em!important}
+#page-calendar .r-title .big{font-weight:700!important;line-height:1.4!important}
+#page-calendar .r-title .sub{font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important}
 #page-dashboard .hero-greet{line-height:1.4!important}
 #page-dashboard .hero-sub{font-size:13px!important;letter-spacing:.06em!important}
 #sbCollapse{font-size:15px!important}
-#screenshotBtn{font-size:14px!important}
+#screenshotBtn{font-size:14px!important;font-weight:500!important}
 .add-ev-btn{font-size:14px!important;font-weight:700!important}
 .ae-hint{font-size:13px!important;font-weight:600!important}
 .ai-opt h4{font-size:14px!important;font-weight:600!important}
@@ -47,6 +85,13 @@ h1,h2,h3,h4{line-height:1.15;letter-spacing:-.01em;font-weight:700;}
 .av th{font-size:13px!important}
 .av th:first-child{font-size:15px!important}
 .avlbl{font-size:12px!important;font-weight:700!important}
+.avx{font-weight:500!important}
+.avx-dh .avx-sh-t{font-weight:700!important;letter-spacing:.06em!important}
+.avx-ft{font-size:15px!important;font-weight:700!important;letter-spacing:.06em!important}
+.avx-org{font-weight:600!important;line-height:1.4!important}
+.avx-org b{font-weight:700!important}
+.avx-sh-t{line-height:1.4!important}
+.avx-title .avx-sh-t{font-weight:700!important}
 .away-chip{font-size:13px!important;font-weight:600!important}
 .away-chip button{font-size:14px!important;line-height:1.4!important}
 .badge{font-size:13px!important;font-weight:700!important;letter-spacing:.06em!important}
@@ -444,15 +489,6 @@ h1,h2,h3,h4{line-height:1.15;letter-spacing:-.01em;font-weight:700;}
 .rp-role{font-size:13px!important}
 .rules{font-size:13px!important}
 .rules-line{font-size:13px!important}
-.rx-d .rx-sh-t{font-weight:700!important}
-.rx-ft{font-size:14px!important;font-weight:600!important}
-.rx-org{font-size:15px!important;font-weight:600!important}
-.rx-org b{font-weight:700!important}
-.rx-sec .rx-sh-t{font-weight:700!important}
-.rx-t td.rx-n{font-weight:600!important}
-.rx-t thead th .rx-sh-t{font-weight:700!important}
-.rx-title .rx-sh-t{font-weight:700!important}
-.rx-vb .vh-recx-t{font-size:13px!important;font-weight:700!important;letter-spacing:.06em!important}
 .sa-dd{font-weight:700!important;font-size:14px!important}
 .sa-dn{font-size:13px!important;font-weight:700!important;letter-spacing:.06em!important}
 .sa-hint{font-size:14px!important;font-weight:700!important}
