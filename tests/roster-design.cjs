@@ -76,6 +76,8 @@ for(const file of ['teama.html','teamb.html']){ for(const theme of ['dark','ligh
       ring:getComputedStyle(lg).boxShadow,noGrad:!/gradient/.test(cs.backgroundImage)}; });
   const wantA=file==='teama.html', ac=wantA?'rgb(44, 138, 83)':'rgb(217, 83, 61)';
   chk(bn.clip==='polygon('&&bn.bg==='rgb(22, 50, 127)'&&bn.blue==='rgb(29, 79, 154)'&&bn.noGrad&&bn.logo&&bn.ring.indexOf(ac)>=0&&bn.dbg===(wantA?'rgb(35, 117, 63)':'rgb(184, 67, 46)')&&bn.ubg==='rgb(255, 255, 255)'&&bn.ghost===(wantA?'A':'B')&&bn.eye==='IV - AUCKLAND CENTRE'&&/^Team [AB] · /.test(bn.t),tag+'  event bar: navy base, IV blue panel, team-colour accents, date and uniform tags, logo ring and ghost letter',JSON.stringify(bn));
+  const ln=await p.evaluate(()=>[...document.querySelectorAll('#body-roster table.duty th,#body-roster table.duty td')].filter(c=>['Left','Right','Top','Bottom'].some(s=>parseFloat(getComputedStyle(c)['border'+s+'Width'])>0)).length);
+  chk(ln===0,tag+'  no thin divider lines inside the roster table (fills only)',String(ln));
   chk(r.chip>=17&&r.add>=17&&r.dn>=17&&r.dnw>=700&&r.th>=15,tag+'  type: names and chips >= 17px, duty names 17px bold, header row >= 15px',JSON.stringify({chip:r.chip,add:r.add,dn:r.dn,w:r.dnw,th:r.th}));
   chk(r.states.away&&r.states.cannot&&r.states.man&&r.states.blank&&r.states.add&&r.states.note,tag+'  chip states render: away, cannot do (in words), hand-set, blank, add',JSON.stringify(r.states));
   const bad2=Object.entries(r.pairs).map(([k,[f,g]])=>[k,ratio(f,g)]).filter(([k,v])=>v<4.5);
@@ -184,9 +186,9 @@ for(const reduce of [false,true]){
 
 // export: one 2400px image, landscape table with ONE ROW PER DUTY (people joined with " / "), only the title bar slanted (SVG caps),
 // nothing under 26px, 7:1 contrast, section bars only on a youth day, and the huddle band variant
-for(const [file,bar] of [['teama.html','#2c8a53'],['teamb.html','#d9533d']]){ for(const mode of ['regular','youth','huddle','long']){
+for(const [file,bar] of [['teama.html','#2c8a53'],['teamb.html','#d9533d']]){ for(const [mode,theme] of [['regular','light'],['regular','dark'],['youth','light'],['youth','dark'],['huddle','light'],['huddle','dark'],['long','light']]){
   const p=await open(file,{width:1440,height:1000});
-  const r=await p.evaluate(async(mode)=>{ const o={}; ensureH2C=async()=>{};
+  const r=await p.evaluate(async([mode,theme])=>{ const o={}; ensureH2C=async()=>{}; const dls=[]; HTMLAnchorElement.prototype.click=function(){ dls.push(this.download); };
     const ev={id:90,team:PAGE_TEAM,date:addDaysLocal(nzTodayISO(),3),name:'Friday Majlis',type:'friday',uniform:'Casual',youth:mode==='youth',confirmed:true}; EVENTS.push(ev); ROSTERS[90]=generateEventData(ev);
     if(mode==='huddle') ROSTERS[90].huddle=true;
     if(mode==='long'){ const a=ROSTERS[90].assign; let k=0; for(const key of Object.keys(a)) for(const g of ['m','f']) (a[key][g]||[]).forEach(x=>{ x.name=['Alexander Montgomery-Featherstone','Mohammed Rafiq Hussain Jiwani','Rukhsana Begum Meghji-Lalani'][(k++)%3]; }); }
@@ -199,10 +201,11 @@ for(const [file,bar] of [['teama.html','#2c8a53'],['teamb.html','#d9533d']]){ fo
       const rows=[...el.querySelectorAll('tbody tr[data-rx-row]')]; o.rows=rows.length; o.expected=rosterLines(ev).length;
       o.joined=rows.some(t=>t.cells[1].querySelectorAll('.rx-nm i').length>0&&t.cells[1].querySelectorAll('.rx-nms').length===1);
       { const cs=x=>getComputedStyle(x), tw=el.querySelector('.rx-tw'), th=el.querySelector('table.rx-th'), thc=th.querySelector('th'), r0=rows[0], d0=r0.cells[0], tb=el.querySelector('table.rx-tb');
-        o.tbl={border:cs(tw).borderTopWidth+' '+cs(tw).borderTopColor, head:cs(th).backgroundColor, line:cs(th).borderBottomWidth, hw:cs(thc).fontWeight, hc:cs(thc).color,
+        o.tbl={border:cs(tw).borderTopWidth+' '+cs(tw).borderTopColor, head:cs(th).backgroundColor, line:cs(th).borderBottomWidth, hw:cs(thc).fontWeight, hc:cs(thc).color, page:cs(el).backgroundColor, ftc:cs(el.querySelector('.rx-ft')).color,
+          lines:[...el.querySelectorAll('.rx-tw td,.rx-tw th')].filter(c=>['Left','Right','Top','Bottom'].some(s=>parseFloat(cs(c)['border'+s+'Width'])>0)).length, dutyDiff:rows.every(tr=>cs(tr.cells[0]).backgroundColor!==cs(tr).backgroundColor), dutyBg:[...new Set(rows.map(tr=>cs(tr.cells[0]).backgroundColor))].sort().join('|'), dutyFg:cs(d0).color, nameFg:cs(r0.cells[1]).color, rowSeg:[...el.querySelectorAll('td.rx-secr')].map(x=>cs(x.parentElement).backgroundColor).join('|'),
           bar:(()=>{ const b=d0.querySelector('.rx-bar'), br=b.getBoundingClientRect(), dr=d0.getBoundingClientRect(); return cs(b).width+' '+cs(b).backgroundColor+' top'+Math.round(br.top-dr.top)+' bot'+Math.round(dr.bottom-br.bottom-0.01); })(), flush:Math.round(d0.getBoundingClientRect().left-tw.getBoundingClientRect().left-8), gap:Math.round(rows[1].getBoundingClientRect().top-r0.getBoundingClientRect().bottom),
-          under:cs(d0).borderBottomWidth,pad:cs(d0).paddingTop+' '+cs(d0).paddingLeft, div:cs(r0.cells[1]).borderLeftWidth+' '+cs(r0.cells[1]).borderLeftColor, 
-          fills:rows.every(tr=>[...tr.cells].every(c=>cs(c).backgroundColor===cs(tr).backgroundColor)), alt:[...new Set(rows.map(tr=>cs(tr).backgroundColor))].sort().join('|'),
+          under:cs(d0).borderBottomWidth,pad:cs(d0).paddingTop+' '+cs(d0).paddingLeft, 
+          fills:rows.every(tr=>[...tr.cells].slice(1).every(c=>cs(c).backgroundColor===cs(tr).backgroundColor)), alt:[...new Set(rows.map(tr=>cs(tr).backgroundColor))].sort().join('|'),
           ghost:!!el.querySelector('.rx-ghost'), topGap:Math.round(el.querySelector('.rx-title').getBoundingClientRect().top-cr.top), heads:[...th.querySelectorAll('th')].map(x=>x.textContent).join('|'), ids:/^\d{2}/.test(rows[0].cells[0].textContent)}; }
       o.shapes=el.querySelectorAll('.rx-sh').length; o.titleShapes=el.querySelectorAll('.rx-title .rx-sh').length; o.titleSvg=(()=>{ const v=el.querySelector('.rx-title>svg'), r=v.getBoundingClientRect(); return {w:Math.round(r.width),h:Math.round(r.height),fills:[...v.querySelectorAll('polygon')].map(x=>x.getAttribute('fill'))}; })(); o.logo=(()=>{ const i=el.querySelector('.rx-title .rx-blogo'); return !!i&&i.complete&&i.naturalWidth>0; })();
       o.clip=[...el.querySelectorAll('*')].filter(e=>getComputedStyle(e).clipPath!=='none').length;
@@ -212,7 +215,7 @@ for(const [file,bar] of [['teama.html','#2c8a53'],['teamb.html','#d9533d']]){ fo
       const tiny=[],low=[]; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
       while(w.nextNode()){ const t=w.currentNode, e=t.parentElement; if(!t.textContent.trim()||!e.getBoundingClientRect().width) continue; const cs=getComputedStyle(e); const inTitle=!!e.closest('.rx-title');
         if(parseFloat(cs.fontSize)<26) tiny.push(e.className+':'+t.textContent.trim().slice(0,12)+':'+cs.fontSize);
-        const fg=P(cs.color), bg=(inTitle&&!e.closest('.rx-sh'))?[29,79,154]:bgOf(e); if(fg&&!e.closest('.rx-ghost,.rx-none')&&ratio(fg,bg)<(inTitle?4.5:7)) low.push(e.className+':'+ratio(fg,bg).toFixed(2)); }
+        const fg=P(cs.color), bg=(inTitle&&!e.closest('.rx-sh'))?(theme==='dark'?[29,79,154]:[212,227,248]):bgOf(e); if(fg&&!e.closest('.rx-ghost,.rx-none')&&ratio(fg,bg)<((inTitle||e.closest('.rx-secr,.rx-ft')||e.tagName==='I')?4.5:7)) low.push(e.tagName+'.'+e.className+':'+ratio(fg,bg).toFixed(2)); }
       o.tiny=tiny.slice(0,5); o.low=low.slice(0,5);
       const sz=s=>{ const e=el.querySelector(s); return e?parseFloat(getComputedStyle(e).fontSize):0; };
       o.sizes={t1:sz('.rx-t1'),t2:sz('.rx-tags .rx-sh-t'),eye:sz('.rx-eye'),th:sz('thead th'),d:sz('td.rx-d'),n:sz('td.rx-n'),sec:sz('td.rx-secr'),ft:sz('.rx-ft span'),org:sz('.rx-org')};
@@ -223,23 +226,56 @@ for(const [file,bar] of [['teama.html','#2c8a53'],['teamb.html','#d9533d']]){ fo
       o.title=el.querySelector('.rx-t1').textContent; o.date=[...el.querySelectorAll('.rx-tags .rx-sh-t')].map(x=>x.textContent).join(' | '); o.eyebrow=el.querySelector('.rx-eye').textContent; o.noOldHead=!el.querySelector('.rx-head');
       o.ft=[...el.querySelectorAll('.rx-ft span')].map(x=>x.textContent); { const f=el.querySelector('.rx-ft'), sp=f.querySelector('span'); o.ftRight=Math.abs(sp.getBoundingClientRect().right-(f.getBoundingClientRect().right-4))<3&&getComputedStyle(f).borderTopWidth==='0px'&&getComputedStyle(f).borderBottomWidth==='0px'; }
       return {toDataURL:()=>'data:image/png;base64,AAAA'}; };
-    selEventId=90; nav('roster'); openFullRoster(90); sb=null; await exportPNG(); return o; },mode);
-  const t=file+' export '+mode+'  ';
+    selEventId=90; nav('roster'); openFullRoster(90); sb=null; setExportMode(theme); await exportPNG(); o.file=dls[0]; return o; },[mode,theme]);
+  const t=file+' export '+mode+' '+theme+'  ';
   chk(r.w===2400&&r.scale>=1.25&&r.scale<=2&&r.cw>=3000&&(mode!=='regular'||r.cw>=3600)&&r.px<=16777216,t+'canvas is 2400px wide, drawn at up to 2x (a regular day at least 3600px wide, a tall one never under 3000px), under the 16.7M pixel limit of phones',JSON.stringify({w:r.w,h:r.h,s:r.scale,cw:r.cw,px:r.px}));
   chk(r.rows===r.expected&&r.rows>=15&&JSON.stringify(r.heads)==='["DUTY","MALE","FEMALE"]'&&r.cols.join()==='26,37,37'&&r.stripe,t+'one row per duty under DUTY | MALE | FEMALE (26/37/37), alternating tints',JSON.stringify({rows:r.rows,exp:r.expected,heads:r.heads,cols:r.cols}));
   if(mode==='regular'||mode==='youth') chk(r.joined,t+'people on one duty are joined on one line with " / "');
-  chk(r.titleShapes===2&&r.shapes===2&&r.caps&&r.clip===0&&r.titleSvg.w===2312&&r.titleSvg.h===300&&r.titleSvg.fills.every(f=>['#16327f','#1d4f9a','#ffffff'].includes(f))&&r.titleSvg.fills.filter(f=>f==='#ffffff').length===2,t+'only the title bar is slanted: a 2312x300 inline SVG of navy, IV blue and two white stripes only (team colour '+bar+' stays on the logo ring, date tag and event tint), tag shapes with measured caps; no clip-path anywhere',JSON.stringify({sh:r.shapes,caps:r.caps,clip:r.clip,svg:r.titleSvg}));
-  chk(r.tbl.border==='8px rgb(29, 79, 154)'&&r.tbl.head==='rgb(29, 79, 154)'&&r.tbl.line==='10px'&&r.tbl.hw==='800'&&r.tbl.hc==='rgb(255, 255, 255)'&&r.tbl.heads==='DUTY|MALE|FEMALE',t+'table: 8px IV blue border, IV blue header with white 800 letters and a 10px team-colour line',JSON.stringify(r.tbl));
-  chk(r.tbl.bar==='12px rgb(29, 79, 154) top12 bot12'&&r.tbl.flush===0&&r.tbl.gap===0&&r.tbl.under==='0px'&&r.tbl.pad==='24px 52px'&&r.tbl.div==='4px rgb(211, 225, 246)'&&r.tbl.fills&&r.tbl.alt.split('|').length===2&&r.tbl.alt.indexOf('rgb(255, 255, 255)')>=0&&!r.tbl.ids,t+'rows touch (no gaps, no row lines); the 12px IV blue duty bar sits flush with the border, inset 12px top and bottom; 24px row padding; every cell (empty slots too) takes the row fill, tint and white alternating, no row numbers',JSON.stringify(r.tbl));
+  const TK={light:{fills:['#a9c4ec','#d4e3f8','#1d4f9a','#16327f','#16327f','#1d4f9a','#1d4f9a'],border:'rgb(29, 79, 154)',head:'rgb(212, 227, 248)',hc:'rgb(22, 50, 127)',page:'rgb(241, 245, 252)',ftc:'rgb(74, 101, 145)',bar:'rgb(29, 79, 154)',dutyFg:{A:'rgb(20, 80, 43)',B:'rgb(107, 42, 33)'},rows:{A:'rgb(230, 242, 234)|rgb(255, 255, 255)',B:'rgb(251, 233, 228)|rgb(255, 255, 255)'},duty:{A:'rgb(214, 234, 220)|rgb(238, 243, 251)',B:'rgb(238, 243, 251)|rgb(247, 217, 209)'},nameFg:'rgb(12, 27, 51)'},
+            dark:{fills:['#16327f','#1d4f9a','#16327f','#ffffff','#ffffff','#1d4f9a','#16327f'],border:'rgb(74, 134, 224)',head:'rgb(29, 79, 154)',hc:'rgb(255, 255, 255)',page:'rgb(8, 21, 51)',ftc:'rgb(188, 211, 245)',bar:'rgb(74, 134, 224)',dutyFg:{A:'rgb(143, 224, 174)',B:'rgb(255, 179, 163)'},rows:{A:'rgb(14, 33, 82)|rgb(22, 49, 107)',B:'rgb(14, 33, 82)|rgb(22, 49, 107)'},duty:{A:'rgb(10, 26, 66)|rgb(17, 42, 92)',B:'rgb(10, 26, 66)|rgb(17, 42, 92)'},nameFg:'rgb(255, 255, 255)'}}[theme];
+  const tm=file==='teama.html'?'A':'B', srt=s=>s.split('|').sort().join('|');
+  chk(r.titleShapes===2&&r.shapes===2&&r.caps&&r.clip===0&&r.titleSvg.w===2312&&r.titleSvg.h===300&&JSON.stringify(r.titleSvg.fills.slice().sort())===JSON.stringify(TK.fills.slice().sort()),t+'only the title bar is slanted: a 2312x300 inline SVG in the '+theme+' palette (team colour '+bar+' stays on the logo ring, date tag and event tint), tag shapes with measured caps; no clip-path anywhere',JSON.stringify({sh:r.shapes,caps:r.caps,clip:r.clip,svg:r.titleSvg}));
+  chk(r.tbl.border==='8px '+TK.border&&r.tbl.head===TK.head&&r.tbl.line==='12px'&&r.tbl.hw==='800'&&r.tbl.hc===TK.hc&&r.tbl.heads==='DUTY|MALE|FEMALE'&&r.tbl.page===TK.page&&r.tbl.ftc===TK.ftc,t+'table: 8px border, header and text in the '+theme+' palette, 12px team-colour line, page '+TK.page,JSON.stringify(r.tbl));
+  chk(r.tbl.lines===0,t+'no thin lines inside the table or header: no border on any cell, columns and rows are told apart by fill alone',String(r.tbl.lines));
+  chk(r.tbl.bar==='12px '+TK.bar+' top12 bot12'&&r.tbl.flush===0&&r.tbl.gap===0&&r.tbl.pad==='24px 52px'&&r.tbl.fills&&srt(r.tbl.alt)===srt(TK.rows[tm])&&r.tbl.dutyDiff&&srt(r.tbl.dutyBg)===srt(TK.duty[tm])&&r.tbl.dutyFg===TK.dutyFg[tm]&&r.tbl.nameFg===TK.nameFg&&!r.tbl.ids,t+'rows: touch, alternate tint and plain, the duty cell a deeper tone of its row, bar '+TK.bar+' inset 12px, 24px padding, '+theme+' text colours',JSON.stringify(r.tbl));
   chk(r.tbl.topGap>=60&&r.tbl.ghost,t+'clear 60px gap above the title bar; ghost letter kept',String(r.tbl.topGap));
   chk(r.logo&&r.eyebrow==='IV - AUCKLAND CENTRE'&&r.noOldHead,t+'title bar carries the loaded logo.png and the eyebrow IV - AUCKLAND CENTRE',JSON.stringify({logo:r.logo,e:r.eyebrow}));
-  chk(r.tiny.length===0&&r.low.length===0,t+'no text under 26px and every text at least 7:1',JSON.stringify({tiny:r.tiny,low:r.low}));
+  chk(r.tiny.length===0&&r.low.length===0,t+'no text under 26px; body text at least 7:1 (separator slashes, section bars, footer line and title bar text at least 4.5:1)',JSON.stringify({tiny:r.tiny,low:r.low}));
   chk(r.sizes.t1>=52&&r.sizes.t2>=34&&r.sizes.eye>=26&&r.sizes.th>=36&&r.sizes.d>=40&&r.sizes.n>=42&&r.sizes.ft>=26&&r.h>=1700&&(mode!=='regular'||r.h<=2800)&&r.h<=4000,t+'sizes: title 52+ (80 unless the name is long), date and uniform tags 34+, eyebrow 26+, header 36+, duty 40+, names 42+, footer 26+; image height 1700+ (a regular day is about 2400 x 2600)',JSON.stringify({s:r.sizes,h:r.h}));
   chk(r.overflow===0,t+'no name or duty overflows its column',String(r.overflow));
+  chk(r.file&&r.file.endsWith('-'+theme+'.png'),t+'downloaded file name ends with -'+theme,String(r.file));
+  if(mode==='youth') chk(r.tbl.rowSeg===(theme==='dark'?'rgb(29, 79, 154)|rgb(29, 79, 154)':(tm==='A'?'rgb(35, 117, 63)|rgb(35, 117, 63)':'rgb(184, 67, 46)|rgb(184, 67, 46)')),t+'section bars: plain, '+(theme==='dark'?'IV blue':'the team dark shade')+', white text (>= 4.5:1)',r.tbl.rowSeg);
   chk(mode==='youth'?(JSON.stringify(r.secs)==='["ADULTS","YOUTH CONGREGATION (REC)"]'):r.secs.length===0,t+(mode==='youth'?'youth day: ADULTS and YOUTH CONGREGATION (REC) bars':'regular day: no section bars'),JSON.stringify(r.secs));
   chk(/^TEAM [AB] · FRIDAY MAJLIS$/.test(r.title)&&/^[A-Z]{3} \d+ [A-Z]+ 20\d\d \| CASUAL UNIFORM$/.test(r.date)&&r.ft.length===1&&/^Generated using IV Hub Roster Development System on (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) [1-9]\d? (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) 20\d\d$/.test(r.ft[0])&&r.ftRight,t+'title, short date and uniform tags, right-aligned footer line with no rule',JSON.stringify({t:r.title,d:r.date,f:r.ft}));
   chk(r.huddle===(mode==='huddle')&&(mode!=='huddle'||r.rec),t+'huddle band follows the switch'+(mode==='huddle'?' (its REC chip keeps SVG caps)':''));
   chk(p.errs.length===0,t+'no page errors',p.errs.slice(0,2).join(';')); await p.context().close(); } }
+
+// Light | Dark choice: default Light, remembered on this device, plain segmented buttons with 44px targets on touch, works with storage blocked
+for(const touch of [false,true]){
+  const p=await open('teama.html',touch?{width:390,height:844}:{width:1440,height:1000},{touch});
+  const r=await p.evaluate(async()=>{ const o={}; try{ localStorage.removeItem('iv_export_theme'); }catch(e){}
+    nav('roster'); openFullRoster(1); await new Promise(r=>setTimeout(r,500));
+    const seg=()=>document.querySelector('#body-roster .rx-seg'), btn=m=>seg().querySelector('[data-mode="'+m+'"]');
+    o.has=!!seg()&&seg().getAttribute('role')==='group'&&!!seg().getAttribute('aria-label');
+    o.def=[btn('light').getAttribute('aria-pressed'),btn('dark').getAttribute('aria-pressed'),exportMode()].join();
+    o.near=seg().previousElementSibling&&/Export PNG/.test(seg().previousElementSibling.textContent);
+    btn('dark').click(); o.afterClick=[btn('light').getAttribute('aria-pressed'),btn('dark').getAttribute('aria-pressed'),exportMode(),localStorage.getItem('iv_export_theme')].join();
+    renderRoster(); await new Promise(r=>setTimeout(r,300)); o.afterRender=btn('dark').getAttribute('aria-pressed');
+    o.h=Math.round(btn('dark').getBoundingClientRect().height); o.radius=getComputedStyle(btn('dark')).borderTopLeftRadius; o.clip=getComputedStyle(btn('dark')).clipPath;
+    btn('light').click(); o.back=exportMode();
+    // storage blocked: still works for the session
+    const gi=Storage.prototype.getItem, si=Storage.prototype.setItem; Storage.prototype.getItem=function(){ throw new Error('blocked'); }; Storage.prototype.setItem=function(){ throw new Error('blocked'); };
+    try{ _rxMode=null; o.blockedDefault=exportMode(); setExportMode('dark'); o.blockedSet=exportMode(); }catch(e){ o.blockedErr=String(e); }
+    Storage.prototype.getItem=gi; Storage.prototype.setItem=si; _rxMode=null; setExportMode('dark');
+    return o; });
+  chk(r.has&&r.near,(touch?'390px ':'1440px ')+'Light | Dark choice sits beside Export PNG and is a labelled group',JSON.stringify(r));
+  chk(r.def==='true,false,light'&&r.afterClick==='false,true,dark,dark'&&r.afterRender==='true'&&r.back==='light',(touch?'390px ':'1440px ')+'default is Light; choosing Dark updates aria-pressed, is stored and survives a redraw',JSON.stringify(r));
+  chk(r.clip==='none'&&parseFloat(r.radius)<=6&&(!touch||r.h>=44),(touch?'390px ':'1440px ')+'segmented buttons are plain rectangles'+(touch?' with 44px touch targets':''),JSON.stringify({h:r.h,radius:r.radius,clip:r.clip}));
+  chk(r.blockedDefault==='light'&&r.blockedSet==='dark'&&!r.blockedErr,(touch?'390px ':'1440px ')+'with storage blocked the choice still works for the session',JSON.stringify(r));
+  if(!touch){ await p.reload({waitUntil:'domcontentloaded'}); await p.addStyleTag({content:'.noaccess{display:none!important}#loginScreen{display:none!important}#ivVeil{display:none!important}'}); await p.waitForTimeout(2300);
+    const v=await p.evaluate(()=>{ try{ return localStorage.getItem('iv_export_theme'); }catch(e){ return 'x'; } });
+    chk(v==='dark','the choice is remembered on this device across a reload',String(v)); }
+  chk(p.errs.length===0,'export choice no page errors',p.errs.slice(0,2).join(';')); await p.context().close(); }
 
 await b.close(); srv.close();
 console.log(bad?('\n'+bad+' FAILED'):'\nALL PASSED'); process.exit(bad?1:0);

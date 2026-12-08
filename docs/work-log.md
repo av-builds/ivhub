@@ -278,3 +278,9 @@ The AV ROSTER banner now matches the rest of the site: a deep navy slanted panel
 - **Plain roster pages.** On the Team A and B roster pages everything is a plain rectangle with larger, easier text (names 18px, duty names 17px bold). The only slanted shapes are the top banner (team, event, date, uniform) and the Volunteer Huddle frame.
 - **New top banner.** IV Hub blue with a navy badge patch, the real IV logo in a team-colour ring, "IV - AUCKLAND CENTRE", the team and event, and date and uniform tags. A large faint team letter sits behind the logo. The team colour is the accent (green for Team A, coral for Team B).
 - **New WhatsApp image.** One wide image about 2400 px across (sharp, 3600 px or more in the file), one row per duty, large semi-bold names joined with a blue slash, rows alternating team tint and white, a blue border around the table and blue duty bars on the left. The footer reads "Generated using IV Hub Roster Development System on" and the day it was made. On a very long roster the image drops its sharpness a little so iPhones can still open it.
+
+## Update: Light and Dark roster image
+- **Light | Dark choice.** Next to Export PNG on the roster page there is now an "Image: Light | Dark" choice. Light is the default, and the choice is remembered on each device. The downloaded file ends in -light or -dark.
+- **Light image.** A pale blue page, a light blue top banner with navy text and team-colour tags, a light header row, and rows alternating the team tint and white.
+- **Dark image.** A deep navy page and table, the IV-blue banner, white names and the team's light colour on the duty names, with a brighter blue border and bars.
+- **No thin lines inside the table.** Columns and rows are separated by fill only. The DUTY column is a slightly deeper tone. The only lines are the thick table border, the team-colour line under the header and the blue bars on the left of each duty. The on-screen roster table follows the same rule.

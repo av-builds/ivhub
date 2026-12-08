@@ -694,18 +694,17 @@ table.sheet-t td.none{color:#3F627A;}
 .rx-tags{display:flex;gap:18px;margin-top:16px;}
 .rx-tags .rx-sh-t{padding:9px 28px;font-size:34px;font-weight:800;line-height:1.2;}
 .rx-blogo{position:absolute;width:104px;height:104px;border-radius:50%;background:#fff;object-fit:cover;border:8px solid #2c8a53;box-sizing:content-box;}
-/* the table: an 8px IV blue border round header and rows only; rows touch and just alternate fills, each duty cell carries a 12px IV blue bar inset 12px top and bottom */
+/* the table: an 8px border round header and rows only; no lines inside, rows and columns are told apart by fill alone; each duty cell carries a 12px bar inset 12px top and bottom. Colours come from the light or dark theme (RX_THEMES) */
 .rx-tw{border:8px solid #1d4f9a;background:#fff;}
 .rx-t{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;}
-.rx-th{background:#1d4f9a;border-bottom:10px solid #2c8a53;}
-.rx-th th{padding:22px 0;font-size:38px!important;font-weight:800!important;color:#fff;text-align:center;letter-spacing:.14em!important;}
+.rx-th{background:#d4e3f8;border-bottom:12px solid #2c8a53;}
+.rx-th th{border:0;padding:26px 0;font-size:38px!important;font-weight:800!important;color:#16327f;text-align:center;letter-spacing:.14em!important;}
 .rx-th th:first-child{text-align:left;padding-left:48px;}
-.rx-th th+th{border-left:4px solid #4a78bf;}
 .rx-tb{border-spacing:0;}
 .rx-tb td{padding:0;vertical-align:middle;border:0;}
 .rx-tb td.rx-d{position:relative;padding:24px 40px 24px 52px!important;font-size:44px!important;font-weight:800!important;line-height:1.1;}
 .rx-bar{position:absolute;left:0;top:12px;bottom:12px;width:12px;background:#1d4f9a;}
-.rx-tb td.rx-n{border-left:4px solid #D3E1F6;padding:24px 20px;font-size:46px!important;font-weight:600!important;line-height:1.28;text-align:center;color:#0C1B33;}
+.rx-tb td.rx-n{padding:24px 20px;font-size:46px!important;font-weight:600!important;line-height:1.28;text-align:center;color:#0C1B33;}
 .rx-tb td.rx-secr{border:0;padding:16px 48px;font-size:40px!important;font-weight:700!important;color:#fff;text-align:left;}
 .rx-nms{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .32em;}
 .rx-nm{display:inline-block;max-width:100%;}
@@ -1383,16 +1382,19 @@ html[data-theme="light"]{
 #body-roster table.duty :is(th,td){border:0!important;border-radius:0!important;}
 #body-roster table.duty thead th{background:#1d4f9a;color:#fff;box-shadow:inset 0 -5px 0 var(--iv-sec)!important;
   font-size:15px!important;font-weight:800!important;letter-spacing:.14em!important;text-transform:uppercase;padding:14px 16px 17px!important;text-align:left;}
-#body-roster table.duty thead th+th{text-align:center;border-left:2px solid #4a78bf!important;}
+#body-roster table.duty thead th+th{text-align:center;}
 #body-roster table.duty tr.sec td{background:var(--rs-bar);color:var(--rs-bart);font-size:16px!important;font-weight:700!important;letter-spacing:.06em!important;
   padding:12px 16px!important;}
 #body-roster table.duty td.dn2{position:relative;color:var(--rs-ink);font-size:17px!important;font-weight:700!important;line-height:1.3;width:270px;vertical-align:middle;
   padding:14px 16px 14px 26px!important;}
 #body-roster table.duty td.dn2::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:6px;background:#1d4f9a;}
-#body-roster table.duty td[data-col]{padding:10px 12px!important;vertical-align:middle;border-left:2px solid var(--rs-div)!important;}
+#body-roster table.duty td[data-col]{padding:10px 12px!important;vertical-align:middle;}
 /* every cell in a row takes the row fill: team tint on odd rows, plain on even rows */
 #body-roster table.duty tbody tr:not(.sec)>td{background:var(--rs-dn);}
 #body-roster table.duty tbody tr:not(.sec):nth-child(even)>td{background:var(--rs-cell);}
+/* the duty cell is a slightly deeper tone of its row, so the columns read without a divider line */
+#body-roster table.duty tbody tr:not(.sec)>td.dn2{background:color-mix(in srgb,var(--iv-sec) 20%,var(--rs-dn));}
+#body-roster table.duty tbody tr:not(.sec):nth-child(even)>td.dn2{background:var(--rs-dn);}
 #body-roster table.duty tbody tr:not(.sec):hover>td{background:color-mix(in srgb,var(--dt) 9%,var(--ds));}
 #body-roster .cellwrap{gap:8px;min-height:44px;}
 #body-roster td.dn2 .warns{margin-top:6px;gap:4px;}
@@ -1468,6 +1470,11 @@ html[data-theme="light"]{
 @media(hover:none){#body-roster .btn,#body-roster .pill{min-height:44px;}}
 #body-roster .btn-ol,#body-roster .pill{background:var(--rs-chip)!important;color:var(--dt)!important;}
 #body-roster .btn-ol:hover,#body-roster .pill:hover{background:var(--rs-chip2)!important;color:var(--dt)!important;}
+#body-roster .rx-seg{display:inline-flex;align-items:stretch;gap:0;border:2px solid #1d4f9a;border-radius:3px;overflow:hidden;}
+#body-roster .rx-seg-l{display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:700;color:var(--dm);background:var(--rs-chip);}
+#body-roster .rx-seg button{clip-path:none!important;border:0!important;border-radius:0!important;background:var(--rs-chip)!important;color:var(--dt)!important;font-size:15px!important;font-weight:600!important;min-height:38px;padding:0 16px;cursor:pointer;}
+#body-roster .rx-seg button.on{background:#1d4f9a!important;color:#fff!important;}
+@media(hover:none){#body-roster .rx-seg button,#body-roster .rx-seg-l{min-height:44px;}}
 #body-roster .btn-bl{background:var(--rs-bar)!important;background-image:none!important;color:var(--rs-bart)!important;}
 #body-roster .btn-bl:hover{filter:brightness(1.07);}
 #body-roster .btn-da{background:var(--rs-bad-bg)!important;color:var(--rs-bad)!important;}
@@ -4453,7 +4460,7 @@ function renderEventView(ev){
     h+='<button class="btn btn-ol" onclick="askRegenerateDay('+ev.id+')">↻ Regenerate</button>';
     h+='<button class="btn btn-gd'+(ev.confirmed?' on':'')+'" onclick="toggleConfirm()">'+(ev.confirmed?'On the calendar ✓ (Hide)':'Put on the calendar')+'</button>';
   }
-  h+='<button class="btn btn-ol" onclick="exportPNG()">📷 Export PNG</button>'+(CAN_ASSIGN_COVER()&&ev&&!ro?'<button class="btn btn-ol btn-sm" onclick="openCoverDialog('+ev.id+')" title="Hand this event to someone else">\u{1F91D} '+(ev.cover_name?('Cover: '+esc(ev.cover_name)):'Assign cover')+'</button>':'')+'';
+  h+='<button class="btn btn-ol" onclick="exportPNG()">📷 Export PNG</button>'+exportModeHTML()+(CAN_ASSIGN_COVER()&&ev&&!ro?'<button class="btn btn-ol btn-sm" onclick="openCoverDialog('+ev.id+')" title="Hand this event to someone else">\u{1F91D} '+(ev.cover_name?('Cover: '+esc(ev.cover_name)):'Assign cover')+'</button>':'')+'';
   h+='<button class="btn btn-ol" onclick="copyRoster()">⧉ Copy (WhatsApp)</button>';
   if(IS_EDIT) h+='<button class="btn btn-ol btn-sm" title="Chandraat overrides" onclick="openCycleSettings()">⚙</button>';
   if(IS_EDIT&&!hist&&!isSatada(ev)) h+='<button class="btn btn-da btn-sm" title="Delete event" onclick="confirmDeleteEvent()">🗑</button>';
@@ -6771,9 +6778,33 @@ function sheetTitle(prefix,ev){
 }
 /* A satada night carries its owner's name, which is not always this page's team. */
 const evTeamName=ev=>ev&&ev.team?'Team '+ev.team:TEAM_NAME;
-/* The exported image is always on white, so these are the light-theme team colours: hd (header), dn (duty name), bar (title and
-   section bars), ink (text on hd and dn). Mint is Team A, coral Team B, as on screen. */
-const RX_PAL={A:{bar:'#17603A',sec:'#124928',ink:'#124928',tint:'#E9F4EE'},B:{bar:'#8C3527',sec:'#6A2A20',ink:'#6A2A20',tint:'#FBEEEC'}};
+/* The exported image comes in a Light and a Dark style (the Light | Dark choice beside Export PNG; default Light). Tokens are per style and
+   per team; mint is Team A, coral Team B, as on screen. */
+const RX_NAVY='#16327f', RX_IV='#1d4f9a';
+const RX_THEMES={
+  light:{PG:'#f1f5fc',B0:'#a9c4ec',B1:'#d4e3f8',B2:RX_IV,B3:RX_NAVY,B4:RX_IV,B5:RX_IV,GH:RX_NAVY,GHO:.07,EY:RX_NAVY,TT:RX_NAVY,UF:'#ffffff',UB:RX_NAVY,
+    TB:RX_IV,TBG:'#ffffff',HBG:'#d4e3f8',HFG:RX_NAVY,NM:'#0c1b33',SL:RX_IV,FT:'#4a6591',DASH:'#8aa0c8',BAR:RX_IV,SEC:null,
+    t:{A:{EV:'#1b6e40',DU:'#14502b',RT:'#e6f2ea',RW:'#ffffff',DTn:'#d6eadc',DW:'#eef3fb'},B:{EV:'#a93b27',DU:'#6b2a21',RT:'#fbe9e4',RW:'#ffffff',DTn:'#f7d9d1',DW:'#eef3fb'}}},
+  dark:{PG:'#081533',B0:RX_NAVY,B1:RX_IV,B2:RX_NAVY,B3:'#ffffff',B4:RX_IV,B5:RX_NAVY,GH:'#ffffff',GHO:.08,EY:'#ffffff',TT:'#ffffff',UF:RX_NAVY,UB:'#ffffff',
+    TB:'#4a86e0',TBG:'#0e2152',HBG:RX_IV,HFG:'#ffffff',NM:'#ffffff',SL:'#8fb6f5',FT:'#bcd3f5',DASH:'#6f86b8',BAR:'#4a86e0',SEC:RX_IV,
+    t:{A:{EV:'#8fe0ae',DU:'#8fe0ae',RT:'#16316b',RW:'#0e2152',DTn:'#112a5c',DW:'#0a1a42'},B:{EV:'#ffb3a3',DU:'#ffb3a3',RT:'#16316b',RW:'#0e2152',DTn:'#112a5c',DW:'#0a1a42'}}}
+};
+/* The choice is remembered on this device; if storage is blocked it still holds for the session. */
+const RX_MODE_KEY='iv_export_theme'; let _rxMode=null;
+function exportMode(){
+  if(_rxMode) return _rxMode;
+  try{ const v=localStorage.getItem(RX_MODE_KEY); if(v==='dark'||v==='light') return v; }catch(e){}
+  return 'light';
+}
+function setExportMode(m){
+  m=(m==='dark')?'dark':'light'; _rxMode=m;
+  try{ localStorage.setItem(RX_MODE_KEY,m); }catch(e){}
+  [].forEach.call(document.querySelectorAll('.rx-seg button'),b=>{ const on=b.getAttribute('data-mode')===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+}
+function exportModeHTML(){
+  const m=exportMode(), b=(k,t)=>'<button type="button" class="'+(m===k?'on':'')+'" data-mode="'+k+'" aria-pressed="'+(m===k?'true':'false')+'" onclick="setExportMode(\''+k+'\')">'+t+'</button>';
+  return '<span class="rx-seg" role="group" aria-label="PNG export style"><span class="rx-seg-l" aria-hidden="true">Image</span>'+b('light','Light')+b('dark','Dark')+'</span>';
+}
 /* html2canvas draws a stretched SVG at the wrong height, so once the card is laid out each shape's end caps get its measured pixel
    height and real polygon coordinates. The slant stays a fixed number of pixels, exactly like the clip-path on screen. */
 function rxFitCaps(root){
@@ -6804,34 +6835,35 @@ async function exportPNG(){
     /* One image for WhatsApp, 2400px wide, in the old printed roster's format: one row per duty, the people on it on one line
        joined with " / ", an unfilled slot a dash. html2canvas cannot clip-path, so the title bar (the only slanted shape) is a flat block
        between two inline SVG end caps; everything else is a plain rectangle. Team colours are the light-theme ones: mint A, coral B. */
-    const P=RX_PAL[PAGE_TEAM]||RX_PAL.A;
+    const mode=exportMode(), TH=RX_THEMES[mode];
     const shape=(cls,txt,sl,fill,ink)=>'<div class="rx-sh '+cls+'" data-slant="'+sl+'">'+
       '<svg viewBox="0 0 '+sl+' 100" preserveAspectRatio="none" style="width:'+sl+'px;height:1px" aria-hidden="true"><polygon points="'+sl+',0 '+sl+',100 0,100" fill="'+fill+'"/></svg>'+
       '<div class="rx-sh-t" style="background:'+fill+';color:'+ink+'">'+txt+'</div>'+
       '<svg viewBox="0 0 '+sl+' 100" preserveAspectRatio="none" style="width:'+sl+'px;height:1px" aria-hidden="true"><polygon points="0,0 '+sl+',0 0,100" fill="'+fill+'"/></svg></div>';
-    const tm=bnTeam(ev), BP=BN_PAL[tm], NAVY='#16327f', BLUE='#1d4f9a';
+    const tm=bnTeam(ev), BP=BN_PAL[tm], K=Object.assign({},TH,TH.t[tm]);
     const poly=(pts,f)=>'<polygon points="'+pts+'" fill="'+f+'"/>';
     const barSvg='<svg width="2312" height="300" viewBox="0 0 2312 300" aria-hidden="true">'+
-      poly('60,0 2312,0 2252,300 0,300',NAVY)+poly('60,0 1820,0 1760,300 0,300',BLUE)+
-      poly('60,0 124,0 64,300 0,300',NAVY)+poly('150,0 162,0 102,300 90,300','#ffffff')+
-      poly('2128,0 2140,0 2080,300 2068,300','#ffffff')+poly('2260,0 2312,0 2252,300 2200,300',BLUE)+
-      poly('2.8,286 2254.8,286 2252,300 0,300',NAVY)+'</svg>';
+      poly('60,0 2312,0 2252,300 0,300',K.B0)+poly('60,0 1820,0 1760,300 0,300',K.B1)+
+      poly('60,0 124,0 64,300 0,300',K.B2)+poly('150,0 162,0 102,300 90,300',K.B3)+
+      poly('2128,0 2140,0 2080,300 2068,300',K.B3)+poly('2260,0 2312,0 2252,300 2200,300',K.B4)+
+      poly('2.8,286 2254.8,286 2252,300 0,300',K.B5)+'</svg>';
     /* letter-spacing makes html2canvas drop the spaces, so a spaced line is drawn word by word: inline blocks with a plain space between */
     const spaced=t=>'<div>'+String(t).split(' ').map(w=>'<span>'+esc(w)+'</span>').join(' ')+'</div>';
-    const secBar=t=>'<tr style="background:'+P.sec+'"><td class="rx-secr" colspan="3">'+esc(t)+'</td></tr>';
+    const secBg=K.SEC||BP.dark;   // dark: IV blue bar; light: the team's dark shade; white text on both
+    const secBar=t=>'<tr style="background:'+secBg+'"><td class="rx-secr" colspan="3">'+esc(t)+'</td></tr>';
     let n=0;
     const nms=arr=>arr.length?'<div class="rx-nms">'+arr.map((x,i)=>'<span class="rx-nm">'+esc(x)+(i<arr.length-1?'<i>/</i>':'')+'</span>').join('')+'</div>':'<span class="rx-none">–</span>';
     const row=l=>{
-      const bg=(n++%2===0)?P.tint:'#ffffff';
-      return '<tr data-rx-row="1" style="background:'+bg+'"><td class="rx-d" style="color:'+P.ink+';background:'+bg+'"><i class="rx-bar"></i>'+esc(recName(l.name))+'</td>'+
+      const odd=(n++%2===1), bg=odd?K.RW:K.RT, dbg=odd?K.DW:K.DTn;
+      return '<tr data-rx-row="1" style="background:'+bg+'"><td class="rx-d" style="color:'+K.DU+';background:'+dbg+'"><i class="rx-bar"></i>'+esc(recName(l.name))+'</td>'+
              '<td class="rx-n'+(l.male.length?'':' none')+'" style="background:'+bg+'">'+nms(l.male)+'</td><td class="rx-n'+(l.female.length?'':' none')+'" style="background:'+bg+'">'+nms(l.female)+'</td></tr>';
     };
     const youthDay=rec.length>0;
     let h='<div class="rx" id="expCard">'+
-      '<div class="rx-title">'+barSvg+'<div class="rx-ghost" aria-hidden="true">'+tm+'</div>'+
+      '<div class="rx-title">'+barSvg+'<div class="rx-ghost" aria-hidden="true" style="color:'+K.GH+';opacity:'+K.GHO+'">'+tm+'</div>'+
       '<div class="rx-bt"><div class="rx-eye">'+spaced('IV - AUCKLAND CENTRE')+'</div>'+
-      '<div class="rx-t1">'+esc((evTeamName(ev)+' ').toUpperCase())+'<span style="color:'+BP.tint+'">· '+esc(String(ev.name).toUpperCase())+'</span></div>'+
-      '<div class="rx-tags">'+shape('rx-tag',spaced(bnDateLine(ev).toUpperCase()),20,BP.dark,'#fff')+shape('rx-tag',spaced((ev.uniform||'Casual').toUpperCase()+' UNIFORM'),20,'#fff',NAVY)+'</div></div>'+
+      '<div class="rx-t1">'+esc((evTeamName(ev)+' ').toUpperCase())+'<span style="color:'+K.EV+'">· '+esc(String(ev.name).toUpperCase())+'</span></div>'+
+      '<div class="rx-tags">'+shape('rx-tag',spaced(bnDateLine(ev).toUpperCase()),20,BP.dark,'#fff')+shape('rx-tag',spaced((ev.uniform||'Casual').toUpperCase()+' UNIFORM'),20,K.UB,K.UF)+'</div></div>'+
       '<img class="rx-blogo" style="left:1850px;top:83px;border-color:'+BP.acc+'" src="'+esc(window.IV_LOGO||'logo.png')+'" alt=""></div>'+huddleExportOpen(ev)+
       '<div class="rx-tw"><table class="rx-t rx-th" style="border-bottom-color:'+BP.acc+'"><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup>'+
       '<thead><tr><th>DUTY</th><th>MALE</th><th>FEMALE</th></tr></thead></table>'+
@@ -6840,7 +6872,12 @@ async function exportPNG(){
     if(youthDay){ n=0; h+=secBar('YOUTH CONGREGATION (REC)')+rec.map(row).join(''); }
     h+='</tbody></table></div>'+huddleExportClose(ev)+
        '<div class="rx-ft"><span>'+esc(exportFooterText())+'</span></div></div>';
-    stage.innerHTML=h;
+    /* the style sheet for this image's colours; it sits after the page's own rules so it wins at equal weight */
+    const css='.rx{background:'+K.PG+';color:'+K.NM+';}.rx-eye{color:'+K.EY+';}.rx-t1{color:'+K.TT+';}'+
+      '.rx-tw{border-color:'+K.TB+';background:'+K.TBG+';}.rx-th{background:'+K.HBG+';}.rx-th th{color:'+K.HFG+';}'+
+      '.rx-tb td.rx-n{color:'+K.NM+';}.rx-nm i{color:'+K.SL+';}.rx-none{color:'+K.DASH+';}.rx-bar{background:'+K.BAR+';}'+
+      '.rx-ft{color:'+K.FT+';}.rx-vfi{background:'+K.PG+';}';
+    stage.innerHTML='<style>'+css+'</style>'+h;
     const card=document.getElementById('expCard');
     /* Fonts and the logo must be in before anything is measured or drawn: the end caps take the title's measured height. */
     await fontsSettled();
@@ -6852,9 +6889,9 @@ async function exportPNG(){
     /* 2x keeps the text sharp after WhatsApp recompresses it; a canvas over about 16.7 million pixels fails on iPhones and iPads, so a
        tall roster steps down (a regular day stays at 1.6x or better, 3800px wide), never below 1.25x (3000px wide). */
     const scale=Math.max(1.25,Math.min(2,Math.sqrt(16700000/(W*H))));
-    const canvas=await window.html2canvas(card,{backgroundColor:'#ffffff',scale:scale,useCORS:true,logging:false,width:Math.round(W),height:Math.round(H)});
+    const canvas=await window.html2canvas(card,{backgroundColor:K.PG,scale:scale,useCORS:true,logging:false,width:Math.round(W),height:Math.round(H)});
     const a=document.createElement('a');
-    a.download='Team'+PAGE_TEAM+'-'+String(ev.name).replace(/[^A-Za-z0-9]/g,'')+'-'+ev.date+'.png';
+    a.download='Team'+PAGE_TEAM+'-'+String(ev.name).replace(/[^A-Za-z0-9]/g,'')+'-'+ev.date+'-'+mode+'.png';
     a.href=canvas.toDataURL('image/png'); a.click();
     stage.innerHTML=''; auditLog('export','roster',ev.name+' '+ev.date); toast('Image downloaded');
   }catch(e){ console.warn('export failed',e); toast('Export failed - check connection','err'); }
