@@ -1470,11 +1470,6 @@ html[data-theme="light"]{
 @media(hover:none){#body-roster .btn,#body-roster .pill{min-height:44px;}}
 #body-roster .btn-ol,#body-roster .pill{background:var(--rs-chip)!important;color:var(--dt)!important;}
 #body-roster .btn-ol:hover,#body-roster .pill:hover{background:var(--rs-chip2)!important;color:var(--dt)!important;}
-#body-roster .rx-seg{display:inline-flex;align-items:stretch;gap:0;border:2px solid #1d4f9a;border-radius:3px;overflow:hidden;}
-#body-roster .rx-seg-l{display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:700;color:var(--dm);background:var(--rs-chip);}
-#body-roster .rx-seg button{clip-path:none!important;border:0!important;border-radius:0!important;background:var(--rs-chip)!important;color:var(--dt)!important;font-size:15px!important;font-weight:600!important;min-height:38px;padding:0 16px;cursor:pointer;}
-#body-roster .rx-seg button.on{background:#1d4f9a!important;color:#fff!important;}
-@media(hover:none){#body-roster .rx-seg button,#body-roster .rx-seg-l{min-height:44px;}}
 #body-roster .btn-bl{background:var(--rs-bar)!important;background-image:none!important;color:var(--rs-bart)!important;}
 #body-roster .btn-bl:hover{filter:brightness(1.07);}
 #body-roster .btn-da{background:var(--rs-bad-bg)!important;color:var(--rs-bad)!important;}
@@ -4460,7 +4455,7 @@ function renderEventView(ev){
     h+='<button class="btn btn-ol" onclick="askRegenerateDay('+ev.id+')">↻ Regenerate</button>';
     h+='<button class="btn btn-gd'+(ev.confirmed?' on':'')+'" onclick="toggleConfirm()">'+(ev.confirmed?'On the calendar ✓ (Hide)':'Put on the calendar')+'</button>';
   }
-  h+='<button class="btn btn-ol" onclick="exportPNG()">📷 Export PNG</button>'+exportModeHTML()+(CAN_ASSIGN_COVER()&&ev&&!ro?'<button class="btn btn-ol btn-sm" onclick="openCoverDialog('+ev.id+')" title="Hand this event to someone else">\u{1F91D} '+(ev.cover_name?('Cover: '+esc(ev.cover_name)):'Assign cover')+'</button>':'')+'';
+  h+='<button class="btn btn-ol" onclick="exportPNG()">📷 Export PNG</button>'+(CAN_ASSIGN_COVER()&&ev&&!ro?'<button class="btn btn-ol btn-sm" onclick="openCoverDialog('+ev.id+')" title="Hand this event to someone else">\u{1F91D} '+(ev.cover_name?('Cover: '+esc(ev.cover_name)):'Assign cover')+'</button>':'')+'';
   h+='<button class="btn btn-ol" onclick="copyRoster()">⧉ Copy (WhatsApp)</button>';
   if(IS_EDIT) h+='<button class="btn btn-ol btn-sm" title="Chandraat overrides" onclick="openCycleSettings()">⚙</button>';
   if(IS_EDIT&&!hist&&!isSatada(ev)) h+='<button class="btn btn-da btn-sm" title="Delete event" onclick="confirmDeleteEvent()">🗑</button>';
@@ -6778,33 +6773,13 @@ function sheetTitle(prefix,ev){
 }
 /* A satada night carries its owner's name, which is not always this page's team. */
 const evTeamName=ev=>ev&&ev.team?'Team '+ev.team:TEAM_NAME;
-/* The exported image comes in a Light and a Dark style (the Light | Dark choice beside Export PNG; default Light). Tokens are per style and
-   per team; mint is Team A, coral Team B, as on screen. */
+/* The exported image is always in the Light style (a light page, banner and table, so it reads well pasted into WhatsApp). Tokens are per
+   team; mint is Team A, coral Team B, as on screen. */
 const RX_NAVY='#16327f', RX_IV='#1d4f9a';
-const RX_THEMES={
-  light:{PG:'#f1f5fc',B0:'#a9c4ec',B1:'#d4e3f8',B2:RX_IV,B3:RX_NAVY,B4:RX_IV,B5:RX_IV,GH:RX_NAVY,GHO:.07,EY:RX_NAVY,TT:RX_NAVY,UF:'#ffffff',UB:RX_NAVY,
-    TB:RX_IV,TBG:'#ffffff',HBG:'#d4e3f8',HFG:RX_NAVY,NM:'#0c1b33',SL:RX_IV,FT:'#4a6591',DASH:'#8aa0c8',BAR:RX_IV,SEC:null,
-    t:{A:{EV:'#1b6e40',DU:'#14502b',RT:'#e6f2ea',RW:'#ffffff',DTn:'#d6eadc',DW:'#eef3fb'},B:{EV:'#a93b27',DU:'#6b2a21',RT:'#fbe9e4',RW:'#ffffff',DTn:'#f7d9d1',DW:'#eef3fb'}}},
-  dark:{PG:'#081533',B0:RX_NAVY,B1:RX_IV,B2:RX_NAVY,B3:'#ffffff',B4:RX_IV,B5:RX_NAVY,GH:'#ffffff',GHO:.08,EY:'#ffffff',TT:'#ffffff',UF:RX_NAVY,UB:'#ffffff',
-    TB:'#4a86e0',TBG:'#0e2152',HBG:RX_IV,HFG:'#ffffff',NM:'#ffffff',SL:'#8fb6f5',FT:'#bcd3f5',DASH:'#6f86b8',BAR:'#4a86e0',SEC:RX_IV,
-    t:{A:{EV:'#8fe0ae',DU:'#8fe0ae',RT:'#16316b',RW:'#0e2152',DTn:'#112a5c',DW:'#0a1a42'},B:{EV:'#ffb3a3',DU:'#ffb3a3',RT:'#16316b',RW:'#0e2152',DTn:'#112a5c',DW:'#0a1a42'}}}
+const RX_LIGHT={PG:'#f1f5fc',B0:'#a9c4ec',B1:'#d4e3f8',B2:RX_IV,B3:RX_NAVY,B4:RX_IV,B5:RX_IV,GH:RX_NAVY,GHO:.07,EY:RX_NAVY,TT:RX_NAVY,UF:'#ffffff',UB:RX_NAVY,
+    TB:RX_IV,TBG:'#ffffff',HBG:'#d4e3f8',HFG:RX_NAVY,NM:'#0c1b33',SL:RX_IV,FT:'#4a6591',DASH:'#8aa0c8',BAR:RX_IV,
+    t:{A:{EV:'#1b6e40',DU:'#14502b',RT:'#e6f2ea',RW:'#ffffff',DTn:'#d6eadc',DW:'#eef3fb'},B:{EV:'#a93b27',DU:'#6b2a21',RT:'#fbe9e4',RW:'#ffffff',DTn:'#f7d9d1',DW:'#eef3fb'}}
 };
-/* The choice is remembered on this device; if storage is blocked it still holds for the session. */
-const RX_MODE_KEY='iv_export_theme'; let _rxMode=null;
-function exportMode(){
-  if(_rxMode) return _rxMode;
-  try{ const v=localStorage.getItem(RX_MODE_KEY); if(v==='dark'||v==='light') return v; }catch(e){}
-  return 'light';
-}
-function setExportMode(m){
-  m=(m==='dark')?'dark':'light'; _rxMode=m;
-  try{ localStorage.setItem(RX_MODE_KEY,m); }catch(e){}
-  [].forEach.call(document.querySelectorAll('.rx-seg button'),b=>{ const on=b.getAttribute('data-mode')===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
-}
-function exportModeHTML(){
-  const m=exportMode(), b=(k,t)=>'<button type="button" class="'+(m===k?'on':'')+'" data-mode="'+k+'" aria-pressed="'+(m===k?'true':'false')+'" onclick="setExportMode(\''+k+'\')">'+t+'</button>';
-  return '<span class="rx-seg" role="group" aria-label="PNG export style"><span class="rx-seg-l" aria-hidden="true">Image</span>'+b('light','Light')+b('dark','Dark')+'</span>';
-}
 /* html2canvas draws a stretched SVG at the wrong height, so once the card is laid out each shape's end caps get its measured pixel
    height and real polygon coordinates. The slant stays a fixed number of pixels, exactly like the clip-path on screen. */
 function rxFitCaps(root){
@@ -6835,12 +6810,11 @@ async function exportPNG(){
     /* One image for WhatsApp, 2400px wide, in the old printed roster's format: one row per duty, the people on it on one line
        joined with " / ", an unfilled slot a dash. html2canvas cannot clip-path, so the title bar (the only slanted shape) is a flat block
        between two inline SVG end caps; everything else is a plain rectangle. Team colours are the light-theme ones: mint A, coral B. */
-    const mode=exportMode(), TH=RX_THEMES[mode];
     const shape=(cls,txt,sl,fill,ink)=>'<div class="rx-sh '+cls+'" data-slant="'+sl+'">'+
       '<svg viewBox="0 0 '+sl+' 100" preserveAspectRatio="none" style="width:'+sl+'px;height:1px" aria-hidden="true"><polygon points="'+sl+',0 '+sl+',100 0,100" fill="'+fill+'"/></svg>'+
       '<div class="rx-sh-t" style="background:'+fill+';color:'+ink+'">'+txt+'</div>'+
       '<svg viewBox="0 0 '+sl+' 100" preserveAspectRatio="none" style="width:'+sl+'px;height:1px" aria-hidden="true"><polygon points="0,0 '+sl+',0 0,100" fill="'+fill+'"/></svg></div>';
-    const tm=bnTeam(ev), BP=BN_PAL[tm], K=Object.assign({},TH,TH.t[tm]);
+    const tm=bnTeam(ev), BP=BN_PAL[tm], K=Object.assign({},RX_LIGHT,RX_LIGHT.t[tm]);
     const poly=(pts,f)=>'<polygon points="'+pts+'" fill="'+f+'"/>';
     const barSvg='<svg width="2312" height="300" viewBox="0 0 2312 300" aria-hidden="true">'+
       poly('60,0 2312,0 2252,300 0,300',K.B0)+poly('60,0 1820,0 1760,300 0,300',K.B1)+
@@ -6849,7 +6823,7 @@ async function exportPNG(){
       poly('2.8,286 2254.8,286 2252,300 0,300',K.B5)+'</svg>';
     /* letter-spacing makes html2canvas drop the spaces, so a spaced line is drawn word by word: inline blocks with a plain space between */
     const spaced=t=>'<div>'+String(t).split(' ').map(w=>'<span>'+esc(w)+'</span>').join(' ')+'</div>';
-    const secBg=K.SEC||BP.dark;   // dark: IV blue bar; light: the team's dark shade; white text on both
+    const secBg=BP.dark;   // section bars: the team's dark shade with white text
     const secBar=t=>'<tr style="background:'+secBg+'"><td class="rx-secr" colspan="3">'+esc(t)+'</td></tr>';
     let n=0;
     const nms=arr=>arr.length?'<div class="rx-nms">'+arr.map((x,i)=>'<span class="rx-nm">'+esc(x)+(i<arr.length-1?'<i>/</i>':'')+'</span>').join('')+'</div>':'<span class="rx-none">–</span>';
@@ -6891,7 +6865,7 @@ async function exportPNG(){
     const scale=Math.max(1.25,Math.min(2,Math.sqrt(16700000/(W*H))));
     const canvas=await window.html2canvas(card,{backgroundColor:K.PG,scale:scale,useCORS:true,logging:false,width:Math.round(W),height:Math.round(H)});
     const a=document.createElement('a');
-    a.download='Team'+PAGE_TEAM+'-'+String(ev.name).replace(/[^A-Za-z0-9]/g,'')+'-'+ev.date+'-'+mode+'.png';
+    a.download='Team'+PAGE_TEAM+'-'+String(ev.name).replace(/[^A-Za-z0-9]/g,'')+'-'+ev.date+'.png';
     a.href=canvas.toDataURL('image/png'); a.click();
     stage.innerHTML=''; auditLog('export','roster',ev.name+' '+ev.date); toast('Image downloaded');
   }catch(e){ console.warn('export failed',e); toast('Export failed - check connection','err'); }
