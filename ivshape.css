@@ -98,6 +98,13 @@ html[data-team] .hero{--ivp-sl:14px;clip-path:var(--ivp-poly);border-radius:0!im
 .att-seg-excused{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .att-seg-late{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .att-seg-present{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
+.avx{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
+.avx-cell{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
+.avx-cell.k-both{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
+.avx-cell.k-mj{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
+.avx-cell.k-tr{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
+.avx-cell.other{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
+.avx-ft img{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .away-chip button{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .bc{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .bell-fab{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
@@ -285,10 +292,6 @@ html[data-team] .hero{--ivp-sl:14px;clip-path:var(--ivp-poly);border-radius:0!im
 .rp{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .rp-dot{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .rp-mph{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
-.rx{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
-.rx-vb{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
-.rx-vf{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
-.rx-vfi{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .sa-own{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .sa-own.t-a{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}
 .sa-own.t-b{--ivp-sl:8.5px;clip-path:var(--ivp-poly);border-radius:0!important;border-color:transparent!important;box-shadow:none!important}

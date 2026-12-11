@@ -269,3 +269,17 @@ The Team A and B roster pages have a calm, polished slanted design in the team c
 
 ## Update: AV Monthly Roster calendar matches the new roster design
 The AV Team Monthly Roster calendar now shares the Team A and B roster look: slanted headers and Monday to Sunday bars in the AV colour, calm plain day cells with slanted event-type markers, compact slanted name chips with clear states (filled, locked by hand, away, empty), and the same staggered reveal and change highlight (off for reduced motion). On a phone the month becomes a vertical list of slanted day cards. The Hi-Res JPG export matches the on-screen shapes. Two tests that failed whenever the current cycle had no Friday left were fixed to look ahead to the next cycle.
+
+## Update: AV ROSTER top banner
+The AV ROSTER banner now matches the rest of the site: a deep navy slanted panel with a soft AV-colour glow, a letter-spaced eyebrow line with a diamond and thin rule, a title with "ROSTER" in the AV accent colour (the rainbow gradient is gone), the month as a slanted tag, and the Staff Rotation badge as a slanted block with the logo in an AV-colour ring. It fades in, works on phones, and its motion switches off for reduced motion.
+
+## Update: new roster pages and WhatsApp image
+- **No "Adults & Youth" bar on a normal day.** Adults and youth are listed together. Only on a day with the MPH Youth Congregation (REC) switched on does the roster split into two plain labelled sections: ADULTS, then YOUTH CONGREGATION (REC). This applies on screen, in the saved image and in "Copy (WhatsApp)".
+- **Plain roster pages.** On the Team A and B roster pages everything is a plain rectangle with larger, easier text (names 18px, duty names 17px bold). The only slanted shapes are the top banner (team, event, date, uniform) and the Volunteer Huddle frame.
+- **New top banner.** IV Hub blue with a navy badge patch, the real IV logo in a team-colour ring, "IV - AUCKLAND CENTRE", the team and event, and date and uniform tags. A large faint team letter sits behind the logo. The team colour is the accent (green for Team A, coral for Team B).
+- **New WhatsApp image.** One wide image about 2400 px across (sharp, 3600 px or more in the file), one row per duty, large semi-bold names joined with a blue slash, rows alternating team tint and white, a blue border around the table and blue duty bars on the left. The footer reads "Generated using IV Hub Roster Development System on" and the day it was made. On a very long roster the image drops its sharpness a little so iPhones can still open it.
+
+## Update: Light roster image, no thin lines in the table
+- **Export is Light only.** Export PNG always makes the Light image: a pale blue page, a light blue top banner with navy text and team-colour tags, a light header row, and rows alternating the team tint and white. The downloaded file keeps the normal name.
+- **No thin lines inside the table.** Columns and rows are separated by fill only, and the DUTY column is a slightly deeper tone. The only lines are the thick table border, the team-colour line under the header and the blue bars on the left of each duty. The on-screen roster table follows the same rule.
+- **Youth days and Huddle.** The ADULTS and YOUTH CONGREGATION (REC) bars and the Volunteer Huddle band work in the Light image.

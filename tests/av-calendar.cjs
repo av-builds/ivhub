@@ -169,6 +169,45 @@ for(const theme of ['dark','light']){
   chk(bx.clip===false&&bx.w===1820&&!r.left&&!r.btn&&r.csv,'AV export  no clip-path in the capture (html2canvas-safe), clean-up done, CSV export still present',JSON.stringify({clip:bx.clip,w:bx.w,left:r.left,btn:r.btn}));
   chk(p.errs.length===0,'AV export  no page errors',JSON.stringify(p.errs)); await p.context().close(); }
 
+
+// AV ROSTER banner: the Team hero family in AV cobalt (slanted deep panel, accent word, month tag, ring logo, calm motion)
+for(const theme of ['dark','light']){
+  const tag='AV banner '+theme; const p=await open({width:1440,height:1000},{theme});
+  const r=await p.evaluate(`(()=>{ const P=${PARSE}, cs=e=>getComputedStyle(e), q=s=>document.querySelector('#page-calendar '+s), o={};
+    const h=q('.r-hdr'); o.clip=cs(h).clipPath; o.bgImg=cs(h).backgroundImage.slice(0,20); o.bw=cs(h).borderTopWidth;
+    const t=q('.r-title .big'); o.fill=cs(t).webkitTextFillColor; o.tbg=cs(t).backgroundImage; o.clipText=cs(t).webkitBackgroundClip||cs(t).backgroundClip;
+    o.roFill=cs(q('.r-ro')).webkitTextFillColor; o.avCol=cs(q('.r-av')).color; o.roCol=cs(q('.r-ro')).color; o.titleText=t.textContent.replace(/\s+/g,' ').trim();
+    o.eyebrow=q('.r-title .sub').textContent.trim(); o.tag=q('.r-tag').textContent.trim(); o.tagClip=cs(q('.r-tag')).clipPath.slice(0,8); o.sub=document.getElementById('rMonthSub').textContent;
+    o.badgeClip=cs(q('.r-badge')).clipPath.slice(0,8); o.ring=cs(q('.r-badge-logo')).boxShadow; o.pl=parseFloat(cs(h).paddingLeft); o.foot=getComputedStyle(h,'::after').content!=='none';
+    o.anim=cs(h).animationName; o.footAnim=getComputedStyle(h,'::after').animationName;
+    const pr=document.createElement('div'); pr.style.cssText='position:absolute;background:color-mix(in srgb,var(--iv-sec) 24%,var(--bn2,#000))'; h.appendChild(pr); o.panel=P(cs(pr).backgroundColor); pr.remove();
+    o.pairs={title:[P(cs(q('.r-av')).color),o.panel],accent:[P(cs(q('.r-ro')).color),o.panel],eyebrow:[P(cs(q('.r-title .sub')).color),o.panel],badge1:[P(cs(q('.r-badge-txt .b1')).color),o.panel],badge2:[P(cs(q('.r-badge-txt .b2')).color),o.panel],tag:[P(cs(q('.r-tag')).color),P(cs(q('.r-tag')).backgroundColor)]};
+    return o; })()`);
+  chk(/^polygon/.test(r.clip)&&/^polygon/.test(r.tagClip)&&/^polygon/.test(r.badgeClip)&&r.pl>=40,tag+'  banner, month tag and badge are slanted by clip-path; text is padded off the slant',r.clip+' '+r.pl);
+  chk(r.bw==='0px'&&/gradient/.test(r.bgImg)&&r.foot,tag+'  banner has no border (layered shapes), a soft glow wash and a foot line',r.bw+' '+r.bgImg);
+  chk(r.tbg==='none'&&r.fill!=='rgba(0, 0, 0, 0)'&&r.roFill!=='rgba(0, 0, 0, 0)'&&r.avCol!==r.roCol,tag+'  title has no gradient text fill; AV is ink, ROSTER the AV accent',r.fill+' '+r.avCol+' '+r.roCol);
+  chk(/^AV ROSTER$/.test(r.titleText)&&/^OFFICIAL VOLUNTEER AV DEPARTMENT/.test(r.eyebrow),tag+'  title and eyebrow text',r.titleText+' | '+r.eyebrow);
+  chk(r.sub==='DECEMBER 2026'&&r.tag==='DECEMBER 2026',tag+'  month tag shows the current month (rMonthSub)',r.sub+' | '+r.tag);
+  chk(/(\d+px.*){3,}/.test(r.ring)||r.ring.split('rgb').length>=3,tag+'  logo sits in an AV colour ring',r.ring);
+  const bad=Object.entries(r.pairs).map(([k,[f,g]])=>[k,ratio(f,g)]).filter(([k,v])=>v<4.5);
+  chk(!bad.length,tag+'  banner title, accent, eyebrow, badge and month tag contrast >= 4.5:1',JSON.stringify(bad));
+  chk(r.anim==='avBanIn'&&r.footAnim==='avFoot',tag+'  entrance and foot shimmer are on',r.anim+' '+r.footAnim);
+  chk(p.errs.length===0,tag+'  no page errors',JSON.stringify(p.errs)); await p.context().close();
+}
+for(const w of [768,390]){ const p=await open({width:w,height:900},{touch:w<500});
+  const r=await p.evaluate(()=>{ const q=s=>document.querySelector('#page-calendar '+s), cs=e=>getComputedStyle(e), h=q('.r-hdr').getBoundingClientRect(), t=q('.r-title .big').getBoundingClientRect(), g=q('.r-badge-logo').getBoundingClientRect();
+    return {sw:document.documentElement.scrollWidth,iw:innerWidth,tIn:t.left>=h.left&&t.right<=h.right-10,logo:g.width>0&&g.right<=h.right,txt:cs(q('.r-badge-txt')).display,tag:q('.r-tag').getBoundingClientRect().right<=h.right}; });
+  chk(r.sw<=r.iw&&r.tIn&&r.logo&&r.tag,'AV banner '+w+'px  no horizontal scroll, title, month tag and logo inside the banner',JSON.stringify(r));
+  if(w===390) chk(r.txt==='none','AV banner 390px  the right text badge is hidden, the logo stays',r.txt);
+  await p.context().close(); }
+{ const p=await open({width:1440,height:1000},{reduce:true});
+  const r=await p.evaluate(()=>{ const h=document.querySelector('#page-calendar .r-hdr'), cs=getComputedStyle; return {a:cs(h).animationName,f:cs(h,'::after').animationName,l:cs(document.querySelector('#page-calendar .r-badge-logo')).transitionDuration,t:cs(document.querySelector('#page-calendar .r-title')).animationName}; });
+  chk(r.a==='none'&&r.f==='none'&&r.t==='none'&&parseFloat(r.l)===0,'AV banner  reduced motion switches the entrance, shimmer and logo spin off',JSON.stringify(r)); await p.context().close(); }
+{ const p=await open({width:1440,height:1000},{});
+  const r=await p.evaluate(async()=>{ let html=''; window.html2canvas=async el=>{ html=el.outerHTML; const c=document.createElement('canvas'); c.width=1820; c.height=1500; return c; };
+    await downloadRosterPNG(); await new Promise(x=>setTimeout(x,300)); return {hdr:/r-hdr|r-tag|r-badge|r-ro/.test(html),title:/AV ROSTER/i.test(html),len:html.length}; });
+  chk(!r.hdr&&r.title&&r.len>5000,'AV banner  the Hi-Res JPG export has its own markup and does not carry the banner classes',JSON.stringify(r)); await p.context().close(); }
+
 await b.close(); srv.close();
 console.log(bad?('\n'+bad+' FAILED'):'\nall passed'); process.exit(bad?1:0);
 })();

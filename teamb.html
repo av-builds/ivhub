@@ -414,26 +414,13 @@ tbody tr{transition:background .12s;}tbody tr:hover td{background:rgba(75,163,22
 }
 @media (prefers-reduced-motion:reduce){.vh-frame{animation:none;}}
 @media print{.vh-frame{animation:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
-.rx-vf{border:5px solid #D62839;padding:4px;background:#0C2461;margin-top:2px;}
-.rx-vb{display:flex;align-items:center;gap:18px;background:#0C2461;color:#fff;padding:12px 18px;}
-.rx-vb svg{flex:none;width:92px;height:68px;}
-.rx-vb .vh-h{font-size:34px;letter-spacing:.06em;}
-.rx-vb .vh-s{font-size:18px;}
-.rx-vb .vh-dots{margin:0 0 8px;}.rx-vb .vh-dots.b{margin:8px 0 0;}
-.rx-vb .vh-recx{flex:none;display:flex;align-items:stretch;}
-.rx-vb .vh-recx svg{flex:none;width:18px;height:auto;display:block;}
-.rx-vb .vh-recx svg:first-child{margin-right:-1px;}.rx-vb .vh-recx svg:last-child{margin-left:-1px;}
-.rx-vb .vh-recx-t{background:#2B7BD6;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;text-align:center;white-space:nowrap;font-size:12px;font-weight:900;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;color:#fff;}
-.rx-vb .vh-recx-t b{display:block;font-size:34px;letter-spacing:.06em;text-indent:.06em;line-height:1.05;}
-.rx-vfi{background:#fff;padding:10px;}
 /* ivshape.css and ivtype.css are generated from every filled box, and would reshape these layers (one slant for all, a transparent
    border, a lighter heading). The frame sets its own geometry, so these win by specificity. */
 html .vh-frame,html .vh-ring,html .vh-in{clip-path:var(--vh-poly);}
 html .vh-band{clip-path:none;}
 html .vh-rec{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);}
 html .vh-h{line-height:1.05!important;}
-html .rx .rx-vf{border-color:#D62839!important;clip-path:none;}
-html .rx .rx-vb,html .rx .rx-vfi{clip-path:none;}
+html .rx .rx-vf{border-color:#D62839!important;}
 table.duty{min-width:560px;}
 table.duty td{padding:9px 14px;}
 tr.sec td{background:rgba(0,85,139,.14);font-size:12px;font-weight:900;letter-spacing:0.06em;color:var(--blue-lt);padding:7px 14px;}
@@ -688,31 +675,59 @@ table.sheet-t td.none{color:#3F627A;}
    built for light text on a dark ground, so the roles are inverted rather
    than reused directly: navy carries the weight that the pale blue carries
    on screen, and the light blues drop to tints and rules. */
-.rx,.rx *{letter-spacing:normal!important;font-stretch:normal!important;clip-path:none!important;}
-.rx{width:1180px;background:#fff;color:#17263F;font-family:'Archivo',sans-serif;
-  font-variant-numeric:tabular-nums;padding:26px 26px 20px;}
-.rx-head{display:flex;align-items:center;gap:13px;padding:0 2px 15px;}
-.rx-logo{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;}
-.rx-org{font-size:14px;font-weight:700;color:#5A7FA6;}
-.rx-org b{display:block;font-size:19px;font-weight:900;color:#0C2461;}
+.rx,.rx *{letter-spacing:normal!important;font-stretch:normal!important;clip-path:none!important;box-sizing:border-box;}
+/* One image, 2400px wide (drawn at 1.5 to 2x), landscape like the old printed roster: one row per duty, people on a duty on one line
+   joined with " / ". Built for WhatsApp, so type is large (nothing under 26px) and every text is at least 7:1 on its ground.
+   Only the title bar is slanted (SVG end caps); the table, header row and section bars are plain rectangles. */
+.rx{width:2400px;background:#fff;color:#0C1B33;font-family:'Archivo',sans-serif;font-variant-numeric:tabular-nums;padding:60px 44px 28px;}
 .rx-sh{display:flex;align-items:stretch;}
 .rx-sh>svg{flex:none;display:block;}
 .rx-sh>svg:first-child{margin-right:-1px;}.rx-sh>svg:last-child{margin-left:-1px;}
-.rx-sh-t{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;}
-.rx-title{margin:0 0 6px;}
-.rx-title .rx-sh-t{padding:14px 8px;text-align:center;font-size:23px;font-weight:800;color:#fff;line-height:1.25;}
-.rx-t{width:calc(100% + 12px);margin:0 -6px;border-collapse:separate;border-spacing:6px;table-layout:fixed;}
-.rx-t th,.rx-t td{border:0;padding:0;vertical-align:middle;background:none;}
-.rx-t thead th .rx-sh-t{padding:11px 8px;font-size:15px;font-weight:800;text-transform:uppercase;}
-.rx-t thead th:first-child .rx-sh-t{justify-content:flex-start;}
-.rx-d{width:31%;}
-.rx-d .rx-sh-t{justify-content:flex-start;padding:10px 6px;font-size:19px;font-weight:800;line-height:1.25;}
-.rx-t td.rx-n{padding:8px 13px!important;background:#F3F6FA;font-size:18px;font-weight:700;color:#17263F;text-align:center;line-height:1.45;}
-.rx-t td.rx-n.none{color:#8DA0B5;}
-.rx-sec{padding:0!important;}
-.rx-sec .rx-sh-t{padding:10px 8px;font-size:19px;font-weight:800;color:#fff;text-transform:uppercase;}
-.rx-ft{display:flex;justify-content:space-between;padding:13px 3px 0;
-  font-size:13px;font-weight:700;color:#5A7FA6;}
+.rx-sh-t{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;}
+/* title bar: the roster top bar drawn at 2x (2312 x 300), flat colours, no outline; every shape is an inline SVG polygon */
+.rx-title{position:relative;width:2312px;height:300px;margin:0 0 20px;overflow:hidden;}
+.rx-title>svg{position:absolute;left:0;top:0;display:block;}
+.rx-ghost{position:absolute;right:600px;top:-70px;font-size:430px;font-weight:800;font-style:italic;line-height:1;color:#fff;opacity:.08;}
+.rx-bt{position:absolute;left:0;top:0;right:0;bottom:14px;display:flex;flex-direction:column;justify-content:center;padding-left:196px;color:#fff;}
+.rx-eye{font-size:26px;font-weight:700;color:#fff;margin-bottom:10px;padding-left:68px;line-height:1.2;white-space:nowrap;}
+.rx-t1{font-size:80px;font-weight:800;line-height:1.04;white-space:nowrap;color:#fff;align-self:flex-start;}
+.rx-tags{display:flex;gap:18px;margin-top:16px;}
+.rx-tags .rx-sh-t{padding:9px 28px;font-size:34px;font-weight:800;line-height:1.2;}
+.rx-blogo{position:absolute;width:104px;height:104px;border-radius:50%;background:#fff;object-fit:cover;border:8px solid #2c8a53;box-sizing:content-box;}
+/* the table: an 8px border round header and rows only; no lines inside, rows and columns are told apart by fill alone; each duty cell carries a 12px bar inset 12px top and bottom. Colours come from the light or dark theme (RX_THEMES) */
+.rx-tw{border:8px solid #1d4f9a;background:#fff;}
+.rx-t{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;}
+.rx-th{background:#d4e3f8;border-bottom:12px solid #2c8a53;}
+.rx-th th{border:0;padding:26px 0;font-size:38px!important;font-weight:800!important;color:#16327f;text-align:center;letter-spacing:.14em!important;}
+.rx-th th:first-child{text-align:left;padding-left:48px;}
+.rx-tb{border-spacing:0;}
+.rx-tb td{padding:0;vertical-align:middle;border:0;}
+.rx-tb td.rx-d{position:relative;padding:24px 40px 24px 52px!important;font-size:44px!important;font-weight:800!important;line-height:1.1;}
+.rx-bar{position:absolute;left:0;top:12px;bottom:12px;width:12px;background:#1d4f9a;}
+.rx-tb td.rx-n{padding:24px 20px;font-size:46px!important;font-weight:600!important;line-height:1.28;text-align:center;color:#0C1B33;}
+.rx-tb td.rx-secr{border:0;padding:16px 48px;font-size:40px!important;font-weight:700!important;color:#fff;text-align:left;}
+.rx-nms{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .32em;}
+.rx-nm{display:inline-block;max-width:100%;}
+.rx-nm i{font-style:normal;color:#1d4f9a;font-weight:700;margin-left:.22em;}
+.rx-none{color:#64779A;font-weight:700;}
+.rx-eye span,.rx-tags .rx-sh-t span{display:inline-block;letter-spacing:.24em!important;}
+.rx-eye>div,.rx-tags .rx-sh-t>div{white-space:nowrap;}
+.rx-tags .rx-sh-t span{letter-spacing:.12em!important;}
+.rx-ft{display:flex;justify-content:flex-end;align-items:center;margin-top:22px;padding:0 4px;font-size:28px;font-weight:600;color:#3B4F6B;}
+/* the Volunteer Huddle band, same colours as on screen, at this width */
+.rx-vf{border:7px solid #D62839;padding:5px;background:#0C2461;margin:0;}
+.rx-vb{display:flex;align-items:center;gap:26px;background:#0C2461;color:#fff;padding:14px 26px;}
+.rx-vb svg{flex:none;width:120px;height:88px;}
+.rx-vb .vh-txt{flex:1;min-width:0;}
+.rx-vb .vh-h{display:block;font-size:50px;line-height:1.05;font-weight:700;color:#FFB4BA;text-transform:uppercase;}
+.rx-vb .vh-s{display:block;font-size:30px;line-height:1.3;font-weight:600;color:#BBDCFA;margin-top:6px;}
+.rx-vb .vh-dots{border-top:4px dotted #E23A48;height:0;margin:0 0 12px;}.rx-vb .vh-dots.b{border-top-color:#4BA3DC;margin:12px 0 0;}
+.rx-vb .vh-recx{flex:none;display:flex;align-items:stretch;}
+.rx-vb .vh-recx svg{flex:none;width:30px;height:auto;display:block;}
+.rx-vb .vh-recx svg:first-child{margin-right:-1px;}.rx-vb .vh-recx svg:last-child{margin-left:-1px;}
+.rx-vb .vh-recx-t{background:#19549C;display:flex;flex-direction:column;justify-content:center;padding:10px 24px;text-align:center;white-space:nowrap;font-size:28px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.2;}
+.rx-vb .vh-recx-t b{display:block;font-size:56px;font-weight:700;line-height:1.05;}
+.rx-vfi{background:#fff;padding:12px;}
 .exp-card{width:760px;background:#020B18;color:#E8F4FD;font-family:'Archivo',sans-serif;padding:34px 38px;border:1px solid rgba(75,163,220,.25);}
 .exp-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
 .exp-logo{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;}
@@ -1324,14 +1339,14 @@ span.chip.blank{cursor:default;}
 <link rel="stylesheet" href="ivfix.css?v=20261119a">
 <style id="rosterDesign">
 /* ═══ ROSTER DESIGN: clean and calm ═══════════════════════════════════
-   The roster pages (cycles, a cycle, one night, the Satada group) and the exported image. Built on the site's slanted
-   parallelogram: bold slants on headers, section bars and duty names, light slants on chips and tags, plain rectangles for
-   the Male and Female name cells so names stay easy to read. Team colour (the page's own --iv-sec: mint on Team A, coral
+   The roster pages (cycles, a cycle, one night, the Satada group). Everything inside the page is a plain rectangle (3px
+   rounding at most, no clip-path) so names read easily and large; the only slanted shapes are the event banner at the top
+   and the Volunteer Huddle frame, which was asked for by name. Team colour (the page's own --iv-sec: mint on Team A, coral
    on Team B) leads on headers and duty names; names stay neutral.
-   Shapes use clip-path, so an outline is a second, inset layer (see .chip.blank and the phone cards), never a border.
-   --s is each shape's slant in px. Written after ivshape.css and ivtype.css and sized to the type scale, so it needs no
+   Written after ivshape.css and ivtype.css and sized to the type scale, so it needs no
    generator pass. All motion is CSS and is switched off by prefers-reduced-motion. */
 :root{
+  --rs-r:3px;--rs-div:rgba(120,160,230,.26);--rs-track:color-mix(in srgb,#1d4f9a 30%,#08111f);
   --rs-ink:color-mix(in srgb,var(--iv-sec) 66%,#fff);
   --rs-hd:color-mix(in srgb,var(--iv-sec) 20%,var(--ds));
   --rs-dn:color-mix(in srgb,var(--iv-sec) 11%,var(--ds));
@@ -1345,6 +1360,7 @@ span.chip.blank{cursor:default;}
   --rs-saved:color-mix(in srgb,#34D399 30%,var(--ds));--rs-man:#E8B94F;
 }
 html[data-theme="light"]{
+  --rs-div:#d3e1f6;--rs-track:#d6e4f7;
   --rs-ink:color-mix(in srgb,var(--iv-sec) 50%,#000);
   --rs-hd:color-mix(in srgb,var(--iv-sec) 20%,#fff);
   --rs-dn:color-mix(in srgb,var(--iv-sec) 9%,#fff);
@@ -1357,87 +1373,101 @@ html[data-theme="light"]{
   --rs-saved:color-mix(in srgb,#10B981 34%,#fff);--rs-man:#8A5A00;
 }
 
-/* ── the roster table: header, section bars and duty names lean hard; name cells stay square ── */
+/* ── the roster table: plain rectangles (--rs-r is the only rounding), larger type ── */
 #body-roster .tw{background:none!important;background-image:none!important;clip-path:none!important;box-shadow:none!important;padding:0!important;overflow:visible;border:0!important;}
-#body-roster .tw-scroll{overflow-x:auto;padding:2px;}
-#body-roster table.duty{background:none!important;clip-path:none!important;border:0!important;border-collapse:separate;border-spacing:6px;width:100%;min-width:600px;}
-#body-roster table.duty tr{clip-path:none!important;background:none!important;box-shadow:none!important;border:0!important;}
-#body-roster table.duty :is(th,td){border:0!important;}
-#body-roster table.duty thead th{--s:20px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);
-  background:var(--rs-hd);color:var(--rs-ink);box-shadow:inset 0 -3px 0 var(--iv-sec);
-  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:12px calc(var(--s) + 12px)!important;}
-#body-roster table.duty tr.sec td{--s:20px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);
-  background:var(--rs-bar);color:var(--rs-bart);font-size:13px;font-weight:700;letter-spacing:.06em;
-  padding:10px calc(var(--s) + 14px)!important;}
-#body-roster table.duty td.dn2{--s:16px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);
-  background:var(--rs-dn);color:var(--rs-ink);font-size:15px;font-weight:700;width:236px;vertical-align:middle;
-  padding:12px calc(var(--s) + 12px)!important;}
-#body-roster table.duty td[data-col]{clip-path:none!important;background:var(--rs-cell);padding:8px 10px!important;vertical-align:middle;}
-#body-roster table.duty tbody tr:not(.sec):hover td[data-col]{background:color-mix(in srgb,var(--dt) 7%,var(--ds));}
-#body-roster .cellwrap{gap:6px;min-height:36px;}
+#body-roster .tw-scroll{overflow-x:auto;padding:0;border:4px solid #1d4f9a;border-radius:3px;background:var(--ds);}
+/* rows touch and alternate fills; the duty cell's blue bar is a separate block inset 6px top and bottom */
+#body-roster table.duty{background:none!important;clip-path:none!important;border:0!important;border-collapse:separate;border-spacing:0;width:100%;min-width:780px;margin:0;}
+#body-roster table.duty tr{clip-path:none!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:3px!important;overflow:visible;}
+#body-roster table.duty :is(th,td){border:0!important;border-radius:0!important;}
+#body-roster table.duty thead th{background:#1d4f9a;color:#fff;box-shadow:inset 0 -5px 0 var(--iv-sec)!important;
+  font-size:15px!important;font-weight:800!important;letter-spacing:.14em!important;text-transform:uppercase;padding:14px 16px 17px!important;text-align:left;}
+#body-roster table.duty thead th+th{text-align:center;}
+#body-roster table.duty tr.sec td{background:var(--rs-bar);color:var(--rs-bart);font-size:16px!important;font-weight:700!important;letter-spacing:.06em!important;
+  padding:12px 16px!important;}
+#body-roster table.duty td.dn2{position:relative;color:var(--rs-ink);font-size:17px!important;font-weight:700!important;line-height:1.3;width:270px;vertical-align:middle;
+  padding:14px 16px 14px 26px!important;}
+#body-roster table.duty td.dn2::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:6px;background:#1d4f9a;}
+#body-roster table.duty td[data-col]{padding:10px 12px!important;vertical-align:middle;}
+/* every cell in a row takes the row fill: team tint on odd rows, plain on even rows */
+#body-roster table.duty tbody tr:not(.sec)>td{background:var(--rs-dn);}
+#body-roster table.duty tbody tr:not(.sec):nth-child(even)>td{background:var(--rs-cell);}
+/* the duty cell is a slightly deeper tone of its row, so the columns read without a divider line */
+#body-roster table.duty tbody tr:not(.sec)>td.dn2{background:color-mix(in srgb,var(--iv-sec) 20%,var(--rs-dn));}
+#body-roster table.duty tbody tr:not(.sec):nth-child(even)>td.dn2{background:var(--rs-dn);}
+#body-roster table.duty tbody tr:not(.sec):hover>td{background:color-mix(in srgb,var(--dt) 9%,var(--ds));}
+#body-roster .cellwrap{gap:8px;min-height:44px;}
 #body-roster td.dn2 .warns{margin-top:6px;gap:4px;}
-#body-roster .lock-badge,#body-roster .warn-chip{--s:5px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;
-  border-radius:0!important;background:var(--rs-warn-bg)!important;color:var(--rs-warn)!important;font-size:13px;font-weight:600;
-  padding:3px calc(var(--s) + 8px)!important;margin:6px 0 0;display:inline-flex;width:fit-content;max-width:100%;}
+#body-roster .lock-badge,#body-roster .warn-chip{border:0!important;border-radius:3px!important;background:var(--rs-warn-bg)!important;color:var(--rs-warn)!important;
+  font-size:14px!important;font-weight:600!important;padding:3px 9px!important;margin:6px 0 0;display:inline-flex;width:fit-content;max-width:100%;}
 #body-roster .lock-badge{background:color-mix(in srgb,var(--dt) 10%,transparent)!important;color:var(--dt)!important;}
 
-/* ── name chips and blank slots: compact slanted tags ── */
-#body-roster .chip{--s:7px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);position:relative;isolation:isolate;
-  border:0!important;border-radius:0!important;box-shadow:none!important;background-color:var(--rs-chip)!important;color:var(--dt);
-  font-size:14px;font-weight:600;line-height:1.25;min-height:36px;gap:6px;
-  padding:5px calc(var(--s) + 11px)!important;transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s,color .18s;}
+/* ── name chips and blank slots: plain rectangles ── */
+#body-roster .chip{position:relative;border:0!important;border-radius:3px!important;box-shadow:none;outline:0 solid transparent;
+  background-color:var(--rs-chip);color:var(--dt);
+  font-size:18px!important;font-weight:600!important;line-height:1.3;min-height:42px;gap:8px;padding:6px 14px!important;
+  transition:background-color .18s,color .18s;}
 @media(hover:none){#body-roster .chip{min-height:44px;}}
-@media(hover:hover){
-  #body-roster button.chip:hover{background-color:var(--rs-chip2)!important;transform:translateY(-2px);}
-}
-#body-roster button.chip:active{transform:translateY(0) scale(.97);}
-#body-roster .chip .chip-more{color:var(--dm);}
-#body-roster .chip .chip-note{--s:4px;font-size:13px;font-weight:600;border:0!important;background:transparent!important;color:inherit!important;
-  padding:0 0 0 6px!important;margin:0 0 0 2px;clip-path:none!important;text-transform:uppercase;letter-spacing:.04em;opacity:1;position:static;}
-/* hand-set: a quiet marker along the foot */
+@media(hover:hover){#body-roster button.chip:hover{background-color:var(--rs-chip2);}}
+#body-roster button.chip:active{background-color:var(--rs-chip2);}
+#body-roster .chip .chip-more{color:var(--dm);font-size:18px!important;}
+#body-roster .chip .chip-note{font-size:14px!important;font-weight:700!important;border:0!important;background:transparent!important;color:inherit!important;
+  padding:0 0 0 4px!important;margin:0;text-transform:uppercase;letter-spacing:.04em!important;opacity:1;position:static;}
+/* hand-set: a marker along the foot */
 #body-roster .chip.man{background-image:linear-gradient(0deg,var(--rs-man) 0 3px,transparent 3px);}
 /* conflicts: away and cannot-do each take a tint and say so in words */
-#body-roster .chip.away{opacity:1;text-decoration:none;background-color:var(--rs-warn-bg)!important;color:var(--rs-warn)!important;
+#body-roster .chip.away{opacity:1;text-decoration:none;background-color:var(--rs-warn-bg);color:var(--rs-warn)!important;
   background-image:linear-gradient(0deg,var(--rs-warn) 0 3px,transparent 3px);}
-#body-roster .chip.cannot{opacity:1;background-color:var(--rs-bad-bg)!important;color:var(--rs-bad)!important;
+#body-roster .chip.cannot{opacity:1;background-color:var(--rs-bad-bg);color:var(--rs-bad)!important;
   background-image:linear-gradient(0deg,var(--rs-bad) 0 3px,transparent 3px);}
 #body-roster .chip.away .chip-more,#body-roster .chip.cannot .chip-more{color:inherit;}
-/* blank slots and "+ Add": outline-only, drawn as two clipped layers so the edge follows the slant */
-#body-roster .chip.blank,#body-roster .chip.add{background-color:transparent!important;color:var(--dm);}
-#body-roster .chip.blank::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--rs-edge);clip-path:inherit;}
-#body-roster .chip.blank::after{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--rs-cell);
-  clip-path:polygon(calc(var(--s) - .7px) 0,100% 0,calc(100% - var(--s) + .7px) 100%,0 100%);}
-#body-roster .chip.blank{font-weight:600;}
-@media(hover:hover){#body-roster button.chip.blank:hover,#body-roster button.chip.add:hover{background-color:color-mix(in srgb,var(--iv-sec) 14%,transparent)!important;color:var(--rs-ink);transform:translateY(-2px);}
-  #body-roster button.chip.blank:hover::before{background:var(--iv-sec);}}
+/* blank slots and "+ Add": dashed outline, no fill */
+#body-roster .chip.blank,#body-roster .chip.add{background-color:transparent;color:var(--dm);border:1.5px dashed var(--rs-edge)!important;padding:5px 12px!important;}
+#body-roster .chip.add{border-color:transparent!important;color:var(--dt);}
+@media(hover:hover){#body-roster button.chip.blank:hover,#body-roster button.chip.add:hover{background-color:color-mix(in srgb,var(--iv-sec) 14%,transparent);color:var(--rs-ink);border-color:var(--iv-sec)!important;}}
 #body-roster span.chip.blank{opacity:1;}
-#body-roster .chip.add{font-weight:600;opacity:.9;}
-#body-roster .chip.flash{animation:rsChipSaved 1.3s cubic-bezier(.16,1,.3,1);}
-@keyframes rsChipSaved{0%{background-color:var(--rs-saved);transform:scale(1.07)}55%{transform:scale(1)}100%{transform:none}}
+#body-roster .chip.add{font-weight:600!important;opacity:1;}
+#body-roster .chip.flash{animation:rsChipSaved 1.4s ease-out;}
+@keyframes rsChipSaved{0%{background-color:var(--rs-saved);outline:3px solid var(--rs-saved);outline-offset:1px}60%{outline-color:var(--rs-saved)}100%{outline:3px solid transparent;outline-offset:1px}}
 /* a duty row that just stored glows once and settles */
 #body-roster table.duty tr.saved :is(td.dn2,td[data-col]){animation:rsRowSaved 1.7s ease-out both;animation-delay:calc(var(--rs-i,0) * 35ms);}
 @keyframes rsRowSaved{0%,20%{background-color:var(--rs-saved)}100%{}}
 
 /* swap / remove menu rows */
-.ivp-pop[role=menu]{--s:12px;gap:5px;padding:8px calc(var(--s) + 6px) 8px calc(var(--s) + 6px);background:var(--ds);clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);}
-.ivp-pop[role=menu] .ivp-opt{--s:9px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-chip)!important;color:var(--dt);
-  font-size:14px;font-weight:600;padding:9px calc(var(--s) + 14px)!important;border:0!important;}
+.ivp-pop[role=menu]{gap:5px;padding:8px;background:var(--ds);clip-path:none!important;border-radius:3px!important;border:1px solid var(--rs-edge);}
+.ivp-pop[role=menu] .ivp-opt{clip-path:none!important;border-radius:3px!important;background:var(--rs-chip)!important;color:var(--dt);
+  font-size:17px!important;font-weight:600!important;padding:11px 14px!important;border:0!important;min-height:44px;}
 .ivp-pop[role=menu] .ivp-opt:hover,.ivp-pop[role=menu] .ivp-opt:focus-visible{background:var(--rs-hd)!important;color:var(--rs-ink);}
 .ivp-pop[role=menu] .ivp-opt.danger{background:var(--rs-bad-bg)!important;color:var(--rs-bad);}
 .ivp-pop[role=menu] .ivp-opt.danger:hover,.ivp-pop[role=menu] .ivp-opt.danger:focus-visible{filter:brightness(1.12);}
 
-/* ── event banner, notes, and the action bar ── */
-#body-roster .ev-banner{--s:26px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-hd);
-  box-shadow:inset 0 -4px 0 var(--iv-sec)!important;padding:16px calc(var(--s) + 16px)!important;margin-bottom:16px;}
-#body-roster .ev-banner .t{color:var(--rs-ink);font-size:20px;font-weight:700;letter-spacing:.04em;}
-#body-roster .ev-banner .d{color:var(--dt);font-size:14px;font-weight:500;margin-top:3px;}
-#body-roster .ev-banner .u{--s:10px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-bar);color:var(--rs-bart);
-  border:0;font-size:13px;font-weight:700;letter-spacing:.05em;padding:7px calc(var(--s) + 12px)!important;}
-#body-roster .ev-actions{gap:8px;margin-bottom:16px;}
-#body-roster .btn,#body-roster .pill{--s:9px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;box-shadow:none!important;
-  font-size:14px;font-weight:600;transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s,color .18s;}
-@media(hover:hover){#body-roster .btn:hover,#body-roster .pill:hover{transform:translateY(-2px);}}
-#body-roster .btn:active,#body-roster .pill:active{transform:scale(.97);}
+/* ── event banner (the one slanted shape on these pages), notes, and the action bar ── */
+#body-roster .ev-banner{--s:30px;--bn-acc:#2c8a53;--bn-dark:#23753f;--bn-tint:#8fe0ae;position:relative;display:block;min-height:150px;overflow:hidden;
+  clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:#16327f;border:0;border-radius:0;box-shadow:none!important;
+  padding:22px 330px 29px 98px!important;margin-bottom:16px;color:#fff;}
+#body-roster .ev-banner>*{position:relative;z-index:1;}
+#body-roster .ev-banner .bn-blue{position:absolute;z-index:0;left:0;top:0;bottom:0;width:calc(100% - 246px);background:#1d4f9a;
+  clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);}
+#body-roster .ev-banner .bn-l,#body-roster .ev-banner .bn-r{position:absolute;z-index:0;top:0;height:100%;display:block;}
+#body-roster .ev-banner .bn-l{left:0;width:100px;}#body-roster .ev-banner .bn-r{right:0;width:122px;}
+#body-roster .ev-banner .bn-l polygon{fill:#16327f;}#body-roster .ev-banner .bn-l .x,#body-roster .ev-banner .bn-r .x{fill:#fff;}#body-roster .ev-banner .bn-r .e{fill:#1d4f9a;}
+#body-roster .ev-banner .bn-foot{position:absolute;z-index:0;left:0;right:0;bottom:0;height:7px;
+  background:#16327f;}
+#body-roster .ev-banner .bn-ghost{position:absolute;z-index:0;right:300px;top:-35px;font-size:215px;font-weight:800;font-style:italic;line-height:1;color:#fff;opacity:.08;pointer-events:none;}
+#body-roster .ev-banner .bn-eye{font-size:13px;text-transform:uppercase;font-weight:700;letter-spacing:.24em;color:#fff;margin-bottom:5px;padding-left:34px;}
+#body-roster .ev-banner .t{color:#fff;font-size:40px;font-weight:800;line-height:1.08;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;}
+#body-roster .ev-banner .t span{color:var(--bn-tint);}
+#body-roster .ev-banner .bn-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px;}
+#body-roster .ev-banner .bn-tags>span{--s:10px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);padding:5px 23px;font-size:17px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;margin:0;border:0;border-radius:0;}
+#body-roster .ev-banner .d{background:var(--bn-dark);color:#fff;}
+#body-roster .ev-banner .u{background:#fff;color:#16327f;margin:0;}
+#body-roster .ev-banner .bn-logo{position:absolute;z-index:1;right:175px;top:calc(50% - 30px);width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;
+  box-shadow:0 0 0 4px var(--bn-acc);}
+#body-roster .ev-actions{gap:10px;margin-bottom:16px;}
+#body-roster .btn,#body-roster .pill{clip-path:none!important;border-radius:3px!important;border:0!important;box-shadow:none!important;
+  font-size:16px!important;font-weight:600!important;min-height:42px;padding:8px 16px;transition:background-color .18s,color .18s;}
+@media(hover:none){#body-roster .btn,#body-roster .pill{min-height:44px;}}
 #body-roster .btn-ol,#body-roster .pill{background:var(--rs-chip)!important;color:var(--dt)!important;}
 #body-roster .btn-ol:hover,#body-roster .pill:hover{background:var(--rs-chip2)!important;color:var(--dt)!important;}
 #body-roster .btn-bl{background:var(--rs-bar)!important;background-image:none!important;color:var(--rs-bart)!important;}
@@ -1445,25 +1475,24 @@ html[data-theme="light"]{
 #body-roster .btn-da{background:var(--rs-bad-bg)!important;color:var(--rs-bad)!important;}
 #body-roster .btn-gd{background:var(--rs-bar)!important;color:var(--rs-bart)!important;}
 #body-roster .btn-gd.on{background:var(--rs-hd)!important;color:var(--rs-ink)!important;}
-/* on/off toggles: a small leaning marker, solid when on, hollow when off */
-#body-roster .pill::before,#body-roster .btn-gd::before{content:"";flex:none;width:9px;height:9px;background:currentColor;opacity:.4;
-  clip-path:polygon(35% 0,100% 0,65% 100%,0 100%);}
+/* on/off toggles: a small square marker, solid when on, hollow when off */
+#body-roster .pill::before,#body-roster .btn-gd::before{content:"";flex:none;width:9px;height:9px;background:currentColor;opacity:.4;border-radius:0;}
 #body-roster .pill.on,#body-roster .btn-gd.on{background:var(--rs-hd)!important;color:var(--rs-ink)!important;}
 #body-roster .pill.on::before,#body-roster .btn-gd.on::before{opacity:1;}
 #body-roster .btn-gd:not(.on)::before{display:none;}
-#body-roster .btn.btn-vh::before{border-radius:0;clip-path:polygon(35% 0,100% 0,65% 100%,0 100%);width:9px;opacity:.45;}
+#body-roster .btn.btn-vh::before{border-radius:0;width:9px;opacity:.45;}
 #body-roster .btn.btn-vh[aria-pressed="true"]::before{box-shadow:none;}
-#body-roster .ro-note{--s:10px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0;border-radius:0;background:var(--rs-dn);color:var(--dt);
-  font-size:14px;font-weight:600;padding:10px calc(var(--s) + 14px);}
-#body-roster .ib{--s:10px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)!important;border:0;background:var(--rs-dn);color:var(--dt);
-  padding:11px calc(var(--s) + 14px);}
+#body-roster .ro-note{clip-path:none!important;border:0;border-radius:3px;background:var(--rs-dn);color:var(--dt);
+  font-size:16px!important;font-weight:600!important;padding:12px 16px;}
+#body-roster .ib{clip-path:none!important;border:0;border-radius:3px;background:var(--rs-dn);color:var(--dt);font-size:16px!important;
+  padding:12px 16px;}
 #body-roster .ib.ib-warn{background:var(--rs-bad-bg);color:var(--rs-bad);}
 #body-roster .ib.ib-warn b{color:var(--rs-bad);}
 #body-roster .ro-crumbs .rc-here{color:var(--dm);font-weight:600;}
 
 /* ── tags: cycle status, day status, owner ── */
-#body-roster .cyc-tag,#body-roster .cv-pill{--s:6px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;
-  font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px calc(var(--s) + 8px)!important;
+#body-roster .cyc-tag,#body-roster .cv-pill{clip-path:none!important;border-radius:3px!important;border:0!important;
+  font-size:14px!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase;padding:4px 10px!important;
   background:var(--rs-chip)!important;color:var(--dt)!important;opacity:1;}
 #body-roster .cyc-tag.historic{background:var(--rs-chip)!important;color:var(--dm)!important;}
 #body-roster .cyc-tag.upcoming{background:var(--rs-hd)!important;color:var(--rs-ink)!important;}
@@ -1477,60 +1506,61 @@ html[data-theme="light"]{
 html[data-theme="light"] #body-roster .st-lv{color:var(--rs-ink);}
 
 /* ── cycle cards, Satada nights ── */
-#body-roster .cy-sec{--s:12px;display:inline-block;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-hd);
-  color:var(--rs-ink)!important;font-size:13px;font-weight:700;letter-spacing:.06em;padding:7px calc(var(--s) + 14px);margin:26px 0 12px;}
+#body-roster .cy-sec{display:inline-block;clip-path:none!important;border-radius:3px;background:var(--rs-hd);
+  color:var(--rs-ink)!important;font-size:15px!important;font-weight:700!important;letter-spacing:.06em!important;padding:8px 16px;margin:26px 0 12px;}
 #body-roster .cy-grid{gap:14px;}
-#body-roster .cy-card{--s:16px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-dn)!important;background-image:none!important;
-  border:0!important;box-shadow:none!important;padding:18px calc(var(--s) + 16px) 16px!important;gap:5px;opacity:1!important;
-  transition:transform .25s cubic-bezier(.16,1,.3,1),background-color .2s;}
+#body-roster .cy-card{clip-path:none!important;border-radius:3px!important;background:var(--rs-dn)!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;padding:20px 20px 18px!important;gap:5px;opacity:1!important;overflow:hidden;
+  transition:background-color .2s;}
 #body-roster .cy-card::before{height:4px;background:color-mix(in srgb,var(--iv-sec) 40%,transparent);opacity:1;}
 #body-roster .cy-card.st-current::before{background:var(--iv-sec);}
-@media(hover:hover){#body-roster .cy-card:hover{transform:translateY(-3px);background:var(--rs-hd)!important;}
-  #body-roster .cy-card.ro:hover{transform:none;background:var(--rs-cell)!important;}}
+@media(hover:hover){#body-roster .cy-card:hover{background:var(--rs-hd)!important;}
+  #body-roster .cy-card.ro:hover{background:var(--rs-cell)!important;}}
 #body-roster .cy-card.ro{background:var(--rs-cell)!important;cursor:default;}
 #body-roster .cy-card.ro .cy-name{color:var(--dm);}
 #body-roster .cy-grid.past .cy-card,#body-roster .cy-grid.sat .cy-card.st-historic{background:var(--rs-cell)!important;}
-#body-roster .cy-name{font-size:19px;font-weight:700;letter-spacing:0;}
+#body-roster .cy-name{font-size:19px!important;font-weight:700!important;letter-spacing:0!important;}
 #body-roster .cy-prog{height:8px;gap:3px;margin:9px 0 3px;}
 #body-roster .cy-prog i{border:0!important;}
 #body-roster .cy-prog i.lv{background:var(--iv-sec);}
 #body-roster .cy-prog i.dr{background:color-mix(in srgb,var(--iv-sec) 42%,var(--ds));}
 #body-roster .cy-prog i.nb{background:var(--rs-chip);}
 #body-roster .cy-line b{color:var(--rs-warn);}
-#body-roster .cy-legend .cal-legend i{clip-path:polygon(35% 0,100% 0,65% 100%,0 100%);border-radius:0;border:0;width:12px;}
+#body-roster .cy-legend .cal-legend i{clip-path:none!important;border-radius:0;border:0;width:12px;}
 #body-roster .cy-legend .cal-legend i.st-nb{background:var(--rs-chip2)!important;}#body-roster .cy-legend .cal-legend i.st-dr{background:color-mix(in srgb,var(--iv-sec) 42%,var(--ds))!important;}#body-roster .cy-legend .cal-legend i.st-lv{background:var(--iv-sec)!important;}
 
 /* the side column of one cycle */
-#body-roster .cv-card{--s:18px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-hd)!important;background-image:none!important;
-  border:0!important;box-shadow:inset 0 -4px 0 var(--iv-sec)!important;padding:18px calc(var(--s) + 14px) 20px!important;}
+#body-roster .cv-card{clip-path:none!important;border-radius:3px!important;background:var(--rs-hd)!important;background-image:none!important;
+  border:0!important;box-shadow:inset 0 -4px 0 var(--iv-sec)!important;padding:20px 18px 22px!important;}
 #body-roster .cv-name{color:var(--rs-ink);font-size:22px;font-weight:700;}
 #body-roster .cv-dates,#body-roster .cv-stat{color:var(--dt);font-weight:500;}
 #body-roster .cv-stat b{color:var(--rs-ink);font-weight:700;}
 #body-roster .cv-card .btn-ol{background:var(--rs-chip)!important;color:var(--dt)!important;}
 #body-roster .cv-card .btn-ol:hover{background:var(--rs-chip2)!important;color:var(--dt)!important;}
 #body-roster .cv-evs{background:none!important;clip-path:none!important;border:0!important;padding:0!important;gap:6px;}
-#body-roster .cv-ev{--s:11px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--rs-cell)!important;border:0!important;
-  padding:9px calc(var(--s) + 12px)!important;}
+#body-roster .cv-ev{clip-path:none!important;border-radius:3px!important;background:var(--rs-cell)!important;border:0!important;padding:10px 12px!important;}
 @media(hover:hover){#body-roster .cv-ev:hover{background:var(--rs-chip)!important;}}
 #body-roster .cv-ev.on{background:var(--rs-hd)!important;box-shadow:inset 0 -3px 0 var(--iv-sec)!important;}
 #body-roster .cv-ev.on .nm{color:var(--rs-ink);}
 #body-roster .cv-d span,#body-roster .ce-date span{color:var(--rs-ink);}
-#body-roster .cv-t .nm{font-size:14px;font-weight:600;}
-#body-roster .cv-t .st{font-size:13px;font-weight:500;}
+#body-roster .cv-t .nm{font-size:16px!important;font-weight:600!important;}
+#body-roster .cv-t .st{font-size:14px!important;font-weight:500!important;}
 
 /* the day cards */
 #body-roster .cv-days{gap:12px;}
-#body-roster .cv-day{--s:16px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);background:var(--ds)!important;border:0!important;box-shadow:none!important;}
+#body-roster .cv-day{clip-path:none!important;border-radius:3px!important;background:var(--ds)!important;border:1px solid var(--rs-edge)!important;box-shadow:none!important;}
 #body-roster .cv-day.open{box-shadow:inset 0 3px 0 var(--iv-sec)!important;}
-#body-roster .cv-dh{padding:14px calc(var(--s) + 14px)!important;}
-#body-roster .cv-db{border-top:0;padding:6px calc(var(--s) + 6px) 20px;}
+#body-roster .cv-dh{padding:14px 16px!important;}
+#body-roster .cv-db{border-top:0;padding:6px 12px 20px;}
 #body-roster .cv-sub{font-weight:500;}
 #body-roster .cv-sub b{color:var(--rs-warn);}
 #body-roster .cv-car{color:var(--dm);}
 #body-roster .cv-day.open .cv-car{color:var(--rs-ink);}
-#body-roster .cv-empty{--s:12px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;background:var(--rs-cell);padding:20px calc(var(--s) + 18px);}
-#body-roster .gen-cta{--s:16px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);border:0!important;background:var(--rs-dn);padding:20px calc(var(--s) + 20px);}
-#body-roster .cy-evs-h h2{color:var(--rs-ink);font-size:13px;}
+#body-roster .cv-empty{clip-path:none!important;border-radius:3px;border:0!important;background:var(--rs-cell);padding:20px 22px;}
+#body-roster .gen-cta{clip-path:none!important;border-radius:3px;border:0!important;background:var(--rs-dn);padding:22px 24px;}
+#body-roster .cy-evs-h h2{color:var(--rs-ink);font-size:15px;}
+/* belt and braces: nothing on these pages is slanted except the event banner and the Volunteer Huddle frame */
+#body-roster *:not(.ev-banner):not(.ev-banner *):not(.vh-frame):not(.vh-ring):not(.vh-in):not(.vh-rec){clip-path:none!important;}
 
 /* ── reveal: rows and cards rise in, staggered 35ms and capped ── */
 @keyframes rsRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -1552,31 +1582,38 @@ html[data-theme="light"] #body-roster .st-lv{color:var(--rs-ink);}
 
 /* ── phone: one duty per card, the Male and Female names as two rows inside. Same table markup, reflowed by CSS. ── */
 @media(max-width:760px){
-  #body-roster .tw-scroll{overflow-x:visible;padding:0;}
-  #body-roster table.duty{display:block;min-width:0;border-spacing:0;}
+  #body-roster .tw-scroll{overflow-x:visible;padding:0;border:0;background:none;}
+  #body-roster table.duty{display:block;min-width:0;border-spacing:0;margin:0;}
   #body-roster table.duty thead{display:none;}
-  #body-roster table.duty tbody{display:flex;flex-direction:column;gap:12px;}
-  #body-roster table.duty tr{display:block;position:relative;isolation:isolate;}
-  #body-roster table.duty tr[data-duty],#body-roster table.duty tbody tr:not(.sec){--s:12px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)!important;
-    background:var(--rs-edge)!important;padding:0 0 2px!important;margin:0;}
-  #body-roster table.duty tbody tr:not(.sec)::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--ds);
-    clip-path:polygon(calc(var(--s) - .7px) 0,100% 0,calc(100% - var(--s) + .7px) 100%,0 100%);}
-  #body-roster table.duty tbody tr:not(.sec)>td{position:relative;}
-  #body-roster table.duty tr.sec{margin:8px 0 0;}
+  #body-roster table.duty tbody{display:flex;flex-direction:column;gap:14px;}
+  #body-roster table.duty tr{display:block;position:relative;}
+  #body-roster table.duty tr[data-duty]{border:1.5px solid var(--rs-edge)!important;border-radius:3px;background:var(--ds)!important;padding:0 0 4px!important;margin:0;}
+  #body-roster table.duty tr.sec{margin:6px 0 -2px;}
   #body-roster table.duty tr.sec td{display:block;}
-  #body-roster table.duty td.dn2{display:block;width:auto;margin:6px 8px 0 calc(var(--s) + 2px);--s:14px;padding:11px calc(var(--s) + 10px)!important;font-size:16px;}
-  #body-roster table.duty tr:not(.sec)>td[data-col]{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:6px 8px;
-    background:none!important;padding:6px 14px 0 calc(12px + 8px)!important;}
-  #body-roster table.duty td[data-col]::before{content:attr(data-col);display:block;margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;
+  #body-roster table.duty td.dn2{display:block;width:auto;margin:0;padding:13px 14px!important;font-size:17px!important;border-bottom:0!important;}
+  #body-roster table.duty tr[data-duty]>td[data-col]{border-bottom:0!important;}
+  #body-roster table.duty tr:not(.sec)>td[data-col]{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:6px 10px;
+    background:none!important;padding:10px 12px 4px 14px!important;border-left:0!important;}
+  #body-roster table.duty tr[data-duty]>td[data-col="Female"]{border-top:1px solid var(--rs-edge)!important;border-radius:0!important;}
+  #body-roster table.duty td[data-col]::before{content:attr(data-col);display:block;margin:0;font-size:14px;font-weight:700;letter-spacing:.06em;
     text-transform:uppercase;color:var(--dm);}
-  #body-roster table.duty td[data-col="Female"]{border-top:0;}
-  #body-roster .cellwrap{gap:6px;min-height:44px;}
+  #body-roster .chip{white-space:normal;text-align:left;overflow-wrap:anywhere;min-height:44px;}
+  #body-roster .cellwrap{gap:8px;min-height:44px;}
   #body-roster table.duty tbody tr:not(.sec):hover td[data-col]{background:none;}
-  #body-roster .cv-dh{padding:12px calc(var(--s) + 6px)!important;}
-  #body-roster .cv-db{padding:4px 10px 16px calc(var(--s) + 2px);}
-  #body-roster .ev-banner{--s:18px;padding:14px calc(var(--s) + 10px)!important;flex-wrap:wrap;gap:8px 12px;}
-  #body-roster .ev-banner .u{margin-left:0;}
-  #body-roster .ev-banner .d{white-space:nowrap;}
+  #body-roster .cv-dh{padding:12px 12px!important;}
+  #body-roster .cv-db{padding:4px 8px 16px;}
+  #body-roster .ev-banner{--s:18px;min-height:0;padding:16px 16px 22px 62px!important;}
+  #body-roster .ev-banner .bn-blue{width:100%;}
+  #body-roster .ev-banner .bn-r,#body-roster .ev-banner .bn-ghost,#body-roster .ev-banner .bn-logo,#body-roster .ev-banner .bn-l .x{display:none;}
+  #body-roster .ev-banner .bn-l{width:62px;}
+  #body-roster .ev-banner .bn-eye{padding-left:0;font-size:13px;letter-spacing:.16em;}
+  #body-roster .ev-banner .t{font-size:24px;white-space:normal;}
+  #body-roster .ev-banner .bn-tags>span{font-size:14px;padding:5px 16px;white-space:normal;}
+}
+@media(min-width:761px) and (max-width:1100px){
+  #body-roster .ev-banner{padding-right:300px!important;}
+  #body-roster .ev-banner .t{font-size:30px;}
+  #body-roster .ev-banner .bn-ghost{display:none;}
 }
 
 /* ── motion off ── */
@@ -4381,12 +4418,30 @@ function flashSaved(keys){
 function satOwnerNote(ev){
   return '<div class="ib" style="margin-bottom:10px"><b>Owned by Team '+esc(ev.team)+'</b> - their lead builds this roster and marks attendance, so it is read only on '+esc(TEAM_NAME)+'\u2019s page.</div>';
 }
+/* The top bar of a roster: IV Hub blue carries the shape, the team colour is the accent. The same design is drawn into the PNG export. */
+const BN_PAL={A:{acc:'#2c8a53',dark:'#23753f',tint:'#8fe0ae'},B:{acc:'#d9533d',dark:'#b8432e',tint:'#ffb3a3'}};
+function bnTeam(ev){ return (ev&&ev.team&&BN_PAL[ev.team])?ev.team:(BN_PAL[PAGE_TEAM]?PAGE_TEAM:'A'); }
+function bnDateLine(ev){ const d=new Date(ev.date+'T12:00:00'); return d.toLocaleDateString('en-NZ',{weekday:'short'}).replace(/\W/g,'')+' '+d.getDate()+' '+d.toLocaleDateString('en-NZ',{month:'short'}).replace(/\W/g,'')+' '+d.getFullYear(); }
+function eventBannerHTML(ev){
+  const tm=bnTeam(ev), pal=BN_PAL[tm];
+  return '<div class="ev-banner" style="--bn-acc:'+pal.acc+';--bn-dark:'+pal.dark+';--bn-tint:'+pal.tint+'">'+
+    '<i class="bn-blue"></i>'+
+    '<svg class="bn-l" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><polygon points="30,0 62,0 32,150 0,150"/>'+
+      '<polygon class="x" points="75,0 81,0 51,150 45,150"/></svg>'+
+    '<svg class="bn-r" viewBox="0 0 122 150" preserveAspectRatio="none" aria-hidden="true"><polygon class="x" points="30,0 36,0 6,150 0,150"/>'+
+      '<polygon class="e" points="96,0 122,0 92,150 66,150"/></svg>'+
+    '<i class="bn-foot"></i><b class="bn-ghost" aria-hidden="true">'+tm+'</b>'+
+    '<div class="bn-eye">IV - AUCKLAND CENTRE</div>'+
+    '<div class="t">'+esc(evTeamName(ev))+' <span>· '+esc(ev.name)+'</span></div>'+
+    '<div class="bn-tags"><span class="d">'+esc(bnDateLine(ev))+'</span><span class="u">'+esc(ev.uniform||'Casual')+' Uniform</span></div>'+
+    '<img class="bn-logo" src="'+esc(window.IV_LOGO||'logo.png')+'" alt="" onerror="this.style.display=\'none\'">'+
+    '</div>';
+}
 function renderEventView(ev){
   const hist=isHistoricEvent(ev), locked=evLocked(ev), ro=satRO(ev), canEd=IS_EDIT&&!hist&&!ro;
   const data=ROSTERS[ev.id];
   const hasRoster=data&&data.assign&&dutiesForEvent(ev).some(d=>people(data.assign[d.key]).length)||(data&&data.gen_at);
-  let h='<div class="ev-banner"><div><div class="t">'+esc(ev.name)+'</div><div class="d">'+esc(fmtDowLong(ev.date))+', '+esc(ev.date)+'</div></div>'+
-    '<div class="u">'+esc(ev.uniform||'Casual')+' Uniform</div></div>';
+  let h=eventBannerHTML(ev);
   // action bar
   h+='<div class="ev-actions">';
   if(isSatNight(ev)) h+=ownerChip(ev);
@@ -4439,12 +4494,14 @@ function dutyTableHTML(ev){
   let h='';
   const core=duties.filter(d=>d.section!=='mph'),mph=duties.filter(d=>d.section==='mph');
   h+='<div class="tw"><div class="tw-scroll"><table class="duty"><thead><tr><th style="width:230px">Duty</th><th>Male</th><th>Female</th></tr></thead><tbody>';
-  if(core.length) h+='<tr class="sec"><td colspan="3">ADULTS &amp; YOUTH</td></tr>';
+  /* A regular day has no section bar: adults and youth are listed together. Only when the Youth Congregation (REC) is on do
+     the two plain labels appear, ADULTS above the main duties and YOUTH CONGREGATION (REC) above the congregation duties. */
+  if(core.length&&mph.length) h+='<tr class="sec"><td colspan="3">ADULTS</td></tr>';
   for(const d of core) h+=renderDutyRow(ev,d,data,locked);
   const knownKeys=new Set(duties.map(d=>d.key));
   const extras=Object.keys(data.assign||{}).filter(key=>!knownKeys.has(key)&&people(data.assign[key]).length);
   if(extras.length){ h+='<tr class="sec"><td colspan="3">OTHER (SAVED EARLIER)</td></tr>'; for(const key of extras) h+=renderLegacyRow(legacyLabel(key),data.assign[key]); }
-  if(mph.length) h+='<tr class="sec"><td colspan="3">REC CONGREGATION</td></tr>';
+  if(mph.length) h+='<tr class="sec"><td colspan="3">YOUTH CONGREGATION (REC)</td></tr>';
   for(const d of mph) h+=renderDutyRow(ev,d,data,locked);
   h+='</tbody></table></div></div>';
   return huddleWrap(ev,h);
@@ -4486,9 +4543,9 @@ function huddleExportOpen(ev){
     '<span class="vh-s">'+esc(huddleMsg(ev))+'</span><div class="vh-dots b"></div></div>'+
     /* html2canvas cannot clip-path, so the chip is a parallelogram built from two inline SVG end caps (fixed 18px slant, stretched to the
        chip height) either side of a plain block that holds the text: the text never sits under a slanted edge. */
-    '<div class="vh-recx"><svg viewBox="0 0 18 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="18,0 18,100 0,100" fill="#2B7BD6"/></svg>'+
+    '<div class="vh-recx"><svg viewBox="0 0 18 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="18,0 18,100 0,100" fill="#19549C"/></svg>'+
     '<div class="vh-recx-t">Conducted in<b>REC</b></div>'+
-    '<svg viewBox="0 0 18 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 18,0 0,100" fill="#2B7BD6"/></svg></div></div><div class="rx-vfi">';
+    '<svg viewBox="0 0 18 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 18,0 0,100" fill="#19549C"/></svg></div></div><div class="rx-vfi">';
 }
 function huddleExportClose(ev){ return huddleOn(ev)?'</div></div>':''; }
 let _huddleBusy=false;
@@ -6714,19 +6771,15 @@ function sheetTitle(prefix,ev){
   return prefix+' - '+d.toLocaleDateString('en-NZ',{weekday:'long'})+', '+ordN(d.getDate())+' '+
          d.toLocaleDateString('en-NZ',{month:'long'})+' '+d.getFullYear()+': '+TEAM_NAME;
 }
-/* Title across the top of the exported sheet, matching the printed roster:
-   "Team A - Friday Majlis - 11th September 2026 (Casual Uniform)" */
 /* A satada night carries its owner's name, which is not always this page's team. */
 const evTeamName=ev=>ev&&ev.team?'Team '+ev.team:TEAM_NAME;
-function rxTitle(ev){
-  const d=new Date(ev.date+'T12:00:00');
-  return evTeamName(ev)+' - '+ev.name+' - '+ordN(d.getDate())+' '+
-         d.toLocaleDateString('en-NZ',{month:'long'})+' '+d.getFullYear()+
-         ' ('+(ev.uniform||'Casual')+' Uniform)';
-}
-/* The exported image is always on white, so these are the light-theme team colours: hd (header), dn (duty name), bar (title and
-   section bars), ink (text on hd and dn). Mint is Team A, coral Team B, as on screen. */
-const RX_PAL={A:{hd:'#D3E9DC',dn:'#E9F4EE',bar:'#196537',ink:'#124928'},B:{hd:'#F6DDD9',dn:'#FBEEEC',bar:'#943A2C',ink:'#6A2A20'}};
+/* The exported image is always in the Light style (a light page, banner and table, so it reads well pasted into WhatsApp). Tokens are per
+   team; mint is Team A, coral Team B, as on screen. */
+const RX_NAVY='#16327f', RX_IV='#1d4f9a';
+const RX_LIGHT={PG:'#f1f5fc',B0:'#a9c4ec',B1:'#d4e3f8',B2:RX_IV,B3:RX_NAVY,B4:RX_IV,B5:RX_IV,GH:RX_NAVY,GHO:.07,EY:RX_NAVY,TT:RX_NAVY,UF:'#ffffff',UB:RX_NAVY,
+    TB:RX_IV,TBG:'#ffffff',HBG:'#d4e3f8',HFG:RX_NAVY,NM:'#0c1b33',SL:RX_IV,FT:'#4a6591',DASH:'#8aa0c8',BAR:RX_IV,
+    t:{A:{EV:'#1b6e40',DU:'#14502b',RT:'#e6f2ea',RW:'#ffffff',DTn:'#d6eadc',DW:'#eef3fb'},B:{EV:'#a93b27',DU:'#6b2a21',RT:'#fbe9e4',RW:'#ffffff',DTn:'#f7d9d1',DW:'#eef3fb'}}
+};
 /* html2canvas draws a stretched SVG at the wrong height, so once the card is laid out each shape's end caps get its measured pixel
    height and real polygon coordinates. The slant stays a fixed number of pixels, exactly like the clip-path on screen. */
 function rxFitCaps(root){
@@ -6742,49 +6795,75 @@ function rxFitCaps(root){
     });
   });
 }
+/* Footer line of the exported image, dated with the day it is generated: "... on Tuesday 8 Dec 2026". */
+function exportFooterText(){
+  const d=new Date(nzTodayISO()+'T12:00:00'), M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return 'Generated using IV Hub Roster Development System on '+d.toLocaleDateString('en-NZ',{weekday:'long'})+' '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
+}
 async function exportPNG(){
-  const ev=selEvent(); if(!ev) return; toast('Rendering image\u2026');
+  const ev=selEvent(); if(!ev) return; toast('Rendering image…');
   try{
     await ensureH2C();
     const stage=document.getElementById('exportStage');
     const lines=rosterLines(ev);
     const core=lines.filter(l=>l.sec!=='mph'), rec=lines.filter(l=>l.sec==='mph');
-    // Names read as "A / B / C", and an unfilled slot as a dash, exactly as
-    // the printed roster does.
-    /* html2canvas cannot clip-path, so every slanted shape is a flat block between two inline SVG end caps (fixed slant in px, stretched
-       to the shape's height, the technique the huddle's REC chip uses). The text sits in the flat block, so it never touches a slant.
-       Colours are the page's team colours in their light-theme form: mint on Team A, coral on Team B. */
-    const P=RX_PAL[PAGE_TEAM]||RX_PAL.A;
+    /* One image for WhatsApp, 2400px wide, in the old printed roster's format: one row per duty, the people on it on one line
+       joined with " / ", an unfilled slot a dash. html2canvas cannot clip-path, so the title bar (the only slanted shape) is a flat block
+       between two inline SVG end caps; everything else is a plain rectangle. Team colours are the light-theme ones: mint A, coral B. */
     const shape=(cls,txt,sl,fill,ink)=>'<div class="rx-sh '+cls+'" data-slant="'+sl+'">'+
       '<svg viewBox="0 0 '+sl+' 100" preserveAspectRatio="none" style="width:'+sl+'px;height:1px" aria-hidden="true"><polygon points="'+sl+',0 '+sl+',100 0,100" fill="'+fill+'"/></svg>'+
       '<div class="rx-sh-t" style="background:'+fill+';color:'+ink+'">'+txt+'</div>'+
       '<svg viewBox="0 0 '+sl+' 100" preserveAspectRatio="none" style="width:'+sl+'px;height:1px" aria-hidden="true"><polygon points="0,0 '+sl+',0 0,100" fill="'+fill+'"/></svg></div>';
-    const bar=t=>'<tr><td class="rx-sec rx-sub" colspan="3">'+shape('rx-bar',esc(t),22,P.bar,'#fff')+'</td></tr>';
+    const tm=bnTeam(ev), BP=BN_PAL[tm], K=Object.assign({},RX_LIGHT,RX_LIGHT.t[tm]);
+    const poly=(pts,f)=>'<polygon points="'+pts+'" fill="'+f+'"/>';
+    const barSvg='<svg width="2312" height="300" viewBox="0 0 2312 300" aria-hidden="true">'+
+      poly('60,0 2312,0 2252,300 0,300',K.B0)+poly('60,0 1820,0 1760,300 0,300',K.B1)+
+      poly('60,0 124,0 64,300 0,300',K.B2)+poly('150,0 162,0 102,300 90,300',K.B3)+
+      poly('2128,0 2140,0 2080,300 2068,300',K.B3)+poly('2260,0 2312,0 2252,300 2200,300',K.B4)+
+      poly('2.8,286 2254.8,286 2252,300 0,300',K.B5)+'</svg>';
+    /* letter-spacing makes html2canvas drop the spaces, so a spaced line is drawn word by word: inline blocks with a plain space between */
+    const spaced=t=>'<div>'+String(t).split(' ').map(w=>'<span>'+esc(w)+'</span>').join(' ')+'</div>';
+    const secBg=BP.dark;   // section bars: the team's dark shade with white text
+    const secBar=t=>'<tr style="background:'+secBg+'"><td class="rx-secr" colspan="3">'+esc(t)+'</td></tr>';
+    let n=0;
+    const nms=arr=>arr.length?'<div class="rx-nms">'+arr.map((x,i)=>'<span class="rx-nm">'+esc(x)+(i<arr.length-1?'<i>/</i>':'')+'</span>').join('')+'</div>':'<span class="rx-none">–</span>';
     const row=l=>{
-      const m=l.male.join(' / '), f=l.female.join(' / ');
-      return '<tr><td class="rx-d">'+shape('rx-dn',esc(recName(l.name)),16,P.dn,P.ink)+'</td>'+
-             '<td class="rx-n'+(m?'':' none')+'">'+(m?esc(m):'-')+'</td>'+
-             '<td class="rx-n'+(f?'':' none')+'">'+(f?esc(f):'-')+'</td></tr>';
+      const odd=(n++%2===1), bg=odd?K.RW:K.RT, dbg=odd?K.DW:K.DTn;
+      return '<tr data-rx-row="1" style="background:'+bg+'"><td class="rx-d" style="color:'+K.DU+';background:'+dbg+'"><i class="rx-bar"></i>'+esc(recName(l.name))+'</td>'+
+             '<td class="rx-n'+(l.male.length?'':' none')+'" style="background:'+bg+'">'+nms(l.male)+'</td><td class="rx-n'+(l.female.length?'':' none')+'" style="background:'+bg+'">'+nms(l.female)+'</td></tr>';
     };
+    const youthDay=rec.length>0;
     let h='<div class="rx" id="expCard">'+
-      '<div class="rx-head"><img class="rx-logo" src="'+(window.IV_LOGO||'logo.png')+'" alt="">'+
-      '<div class="rx-org">Ismaili Volunteers<b>Auckland Jamatkhana</b></div></div>'+
-      huddleExportOpen(ev)+'<div class="rx-title">'+shape('rx-bar',esc(rxTitle(ev)),28,P.bar,'#fff')+'</div>'+
-      '<table class="rx-t"><thead><tr>'+['Duty','Male','Female'].map(t=>'<th>'+shape('rx-hd',t,20,P.hd,P.ink)+'</th>').join('')+'</tr></thead><tbody>'+
-      bar('Adults & Youth')+core.map(row).join('');
-    // REC (MPH) Congregation continues the same table under its own banner,
-    // so the two never drift apart in width the way separate tables would.
-    if(rec.length){
-      h+=bar('REC Congregation')+rec.map(row).join('');
-    }
-    h+='</tbody></table>'+huddleExportClose(ev)+
-       '<div class="rx-ft"><span>'+esc(evTeamName(ev))+' \u00b7 '+(ev.confirmed?'Confirmed':'Draft')+'</span>'+
-       '<span>IV Hub \u00b7 '+esc(fmtNice(nzTodayISO()))+'</span></div></div>';
-    stage.innerHTML=h;
+      '<div class="rx-title">'+barSvg+'<div class="rx-ghost" aria-hidden="true" style="color:'+K.GH+';opacity:'+K.GHO+'">'+tm+'</div>'+
+      '<div class="rx-bt"><div class="rx-eye">'+spaced('IV - AUCKLAND CENTRE')+'</div>'+
+      '<div class="rx-t1">'+esc((evTeamName(ev)+' ').toUpperCase())+'<span style="color:'+K.EV+'">· '+esc(String(ev.name).toUpperCase())+'</span></div>'+
+      '<div class="rx-tags">'+shape('rx-tag',spaced(bnDateLine(ev).toUpperCase()),20,BP.dark,'#fff')+shape('rx-tag',spaced((ev.uniform||'Casual').toUpperCase()+' UNIFORM'),20,K.UB,K.UF)+'</div></div>'+
+      '<img class="rx-blogo" style="left:1850px;top:83px;border-color:'+BP.acc+'" src="'+esc(window.IV_LOGO||'logo.png')+'" alt=""></div>'+huddleExportOpen(ev)+
+      '<div class="rx-tw"><table class="rx-t rx-th" style="border-bottom-color:'+BP.acc+'"><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup>'+
+      '<thead><tr><th>DUTY</th><th>MALE</th><th>FEMALE</th></tr></thead></table>'+
+      '<table class="rx-t rx-tb"><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup><tbody>'+
+      (youthDay?secBar('ADULTS'):'')+core.map(row).join('');
+    if(youthDay){ n=0; h+=secBar('YOUTH CONGREGATION (REC)')+rec.map(row).join(''); }
+    h+='</tbody></table></div>'+huddleExportClose(ev)+
+       '<div class="rx-ft"><span>'+esc(exportFooterText())+'</span></div></div>';
+    /* the style sheet for this image's colours; it sits after the page's own rules so it wins at equal weight */
+    const css='.rx{background:'+K.PG+';color:'+K.NM+';}.rx-eye{color:'+K.EY+';}.rx-t1{color:'+K.TT+';}'+
+      '.rx-tw{border-color:'+K.TB+';background:'+K.TBG+';}.rx-th{background:'+K.HBG+';}.rx-th th{color:'+K.HFG+';}'+
+      '.rx-tb td.rx-n{color:'+K.NM+';}.rx-nm i{color:'+K.SL+';}.rx-none{color:'+K.DASH+';}.rx-bar{background:'+K.BAR+';}'+
+      '.rx-ft{color:'+K.FT+';}.rx-vfi{background:'+K.PG+';}';
+    stage.innerHTML='<style>'+css+'</style>'+h;
     const card=document.getElementById('expCard');
-    rxFitCaps(card);
+    /* Fonts and the logo must be in before anything is measured or drawn: the end caps take the title's measured height. */
     await fontsSettled();
-    const canvas=await window.html2canvas(card,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false});
+    await Promise.race([Promise.all([].map.call(card.querySelectorAll('img'),im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r;}))),new Promise(r=>setTimeout(r,2500))]);
+    /* a long event name steps the title down (never under 52px) so it stays left of the badge patch */
+    { const t1=card.querySelector('.rx-t1'); let fs=80; while(t1.offsetWidth>1560&&fs>52){ fs-=4; t1.style.fontSize=fs+'px'; } }
+    rxFitCaps(card);
+    const W=card.getBoundingClientRect().width, H=card.getBoundingClientRect().height;
+    /* 2x keeps the text sharp after WhatsApp recompresses it; a canvas over about 16.7 million pixels fails on iPhones and iPads, so a
+       tall roster steps down (a regular day stays at 1.6x or better, 3800px wide), never below 1.25x (3000px wide). */
+    const scale=Math.max(1.25,Math.min(2,Math.sqrt(16700000/(W*H))));
+    const canvas=await window.html2canvas(card,{backgroundColor:K.PG,scale:scale,useCORS:true,logging:false,width:Math.round(W),height:Math.round(H)});
     const a=document.createElement('a');
     a.download='Team'+PAGE_TEAM+'-'+String(ev.name).replace(/[^A-Za-z0-9]/g,'')+'-'+ev.date+'.png';
     a.href=canvas.toDataURL('image/png'); a.click();
@@ -6796,7 +6875,8 @@ async function copyRoster(){
   const ev=selEvent()||EVENTS.find(e=>e.id===selEventId); if(!ev) return;
   const lines=rosterLines(ev);
   let out='*'+ev.name+' - '+fmtNice(ev.date)+'* ('+(ev.uniform||'Casual')+' Uniform)\n'; let mph=false;
-  for(const l of lines){ if(l.sec==='mph'&&!mph){ out+='- REC Congregation -\n'; mph=true; } const names=l.male.concat(l.female); out+=l.name+': '+(names.length?names.join(', '):'-')+'\n'; }
+  const youthDay=lines.some(l=>l.sec==='mph'); if(youthDay) out+='\n*ADULTS*\n';
+  for(const l of lines){ if(l.sec==='mph'&&!mph){ out+='\n*YOUTH CONGREGATION (REC)*\n'; mph=true; } const names=l.male.concat(l.female); out+=l.name+': '+(names.length?names.join(', '):'-')+'\n'; }
   const ok=await clip(out); toast(ok?'Copied - ready for WhatsApp':'Copy failed',ok?'ok':'err');
 }
 async function copyMemberDuties(id){
