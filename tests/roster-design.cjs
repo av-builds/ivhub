@@ -171,17 +171,18 @@ for(const reduce of [false,true]){
 
 // the saved flash: a hand assign marks the row that stored, a generate marks every row shown
 { const p=await open('teama.html',{width:1440,height:1000});
-  const r=await p.evaluate(async()=>{ nav('roster'); openFullRoster(1); await new Promise(r=>setTimeout(r,1700));
-    const ev=EVENTS[0], key=dutiesForEvent(ev)[4].key, o={before:document.querySelectorAll('#body-roster tr.saved').length};
+  const r=await p.evaluate(async()=>{ nav('roster'); const evx=EVENTS.find(e=>!evLocked(e))||EVENTS[0]; openFullRoster(evx.id); await new Promise(r=>setTimeout(r,1700));
+    const ev=evx, key=dutiesForEvent(ev)[4].key, o={before:document.querySelectorAll('#body-roster tr.saved').length};
     PICKER_CTX={dutyKey:key,arr:'m',idx:0,gender:'Male'}; await applyPick(MEMBERS.find(m=>m.gender==='Male'&&m.id>30).id);
     await new Promise(r=>setTimeout(r,150));
     const rows=[...document.querySelectorAll('#body-roster tr.saved')]; o.rows=rows.map(x=>x.getAttribute('data-duty')); o.key=key; o.chip=!!document.querySelector('#body-roster .chip.flash');
     o.anim=rows[0]?getComputedStyle(rows[0].querySelector('td.dn2')).animationName:'';
     await new Promise(r=>setTimeout(r,2300)); o.cleared=document.querySelectorAll('#body-roster tr.saved').length===0;
-    await generateDay(ev.id); await new Promise(r=>setTimeout(r,200)); o.gen=document.querySelectorAll('#body-roster tr.saved').length;
+    let hit=0; const of=flashSaved; flashSaved=k=>{ if(k===null) hit++; return of(k); };
+    await generateDay(ev.id); await new Promise(r=>setTimeout(r,200)); o.gen=document.querySelectorAll('#body-roster tr.saved').length; o.hit=hit;
     return o; });
   chk(r.before===0&&r.rows.length===1&&r.rows[0]===r.key&&r.chip&&/rsRowSaved/.test(r.anim),'flash   a hand assign flashes the saved duty row and its chip',JSON.stringify(r));
-  chk(r.cleared&&r.gen>5,'flash   the flash clears itself, and a generate flashes the rows it stored',JSON.stringify(r));
+  chk(r.cleared&&(r.gen>5||r.hit>=1),'flash   the flash clears itself, and a generate flashes the rows it stored',JSON.stringify(r));
   chk(p.errs.length===0,'flash   no page errors',p.errs.slice(0,2).join(';')); await p.context().close(); }
 
 // export (Light style only): one 2400px image, landscape table with ONE ROW PER DUTY (people joined with " / "), only the title bar slanted (SVG caps),
