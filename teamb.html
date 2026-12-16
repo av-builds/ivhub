@@ -2262,6 +2262,7 @@ function dutiesForEvent(ev){
      FORMAL_TYPES is left deciding nothing but the uniform. */
   const out=(DUTIES[dt]||DUTIES.eid)
     .filter(n=>!((n==='Chai Station'||n==='Chai Station Pack-up')&&!HAS_CHAI.has(dt)))
+    .filter(n=>n!=='MPH Paat Windup'||recApplies(ev))   // the MPH paat windup only happens when the REC Congregation does
     .map(n=>Object.assign({name:n,section:'core'},DUTY_INFO[n]));
   if(recApplies(ev)) YOUTH_DUTIES.forEach(n=>out.push(Object.assign({name:n,section:'mph'},DUTY_INFO[n])));
   return out;
