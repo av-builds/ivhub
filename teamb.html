@@ -2195,14 +2195,14 @@ const ownerChip=ev=>isSatNight(ev)?'<span class="cv-pill own'+(ev.team===PAGE_TE
 const HAS_CHAI=new Set(['friday','chandraat']); // Chai: Friday & Chandraat ONLY
 // Children (<12) may ONLY hold these duties (generator + manual picker both enforce):
 const CHILD_ALLOWED=new Set(['Prayer Hall Entrance','MPH Hall Entrance','Nandi Passing','Shoe Entrance']);
-const REPEAT_ALLOWED_DUTIES=new Set(['Nandi Line','Nandi Passing','Nandi Set-up','Nandi Centre','Nandi Trolley','Nandi Distribution']);
+const REPEAT_ALLOWED_DUTIES=new Set(['Nandi Line','Nandi Passing','Nandi Set-up','Juro Setup','Nandi Centre','Nandi Trolley','Nandi Distribution']);
 const HARD_REQUIRED_DUTIES=new Set(['Nandi']); // relax the no-repeat filter rather than leave unfilled
 // Per-event-type duty lists. Order matters; Nandi Line & Nandi Passing ALWAYS last (they absorb).
 const DUTIES={
   friday:       ['Nandi Labelling','Number 1','Prayer Hall Entrance','Shoe Entrance','Seating & Discipline','Sukreet','Ghatpaat Closing','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Nandi Centre','Nandi Trolley','Nandi Distribution','Chai Station','Chai Station Pack-up','Nandi Line','Nandi Passing','MPH Paat Windup'],
   chandraat:    ['Nandi Labelling','Number 1','Prayer Hall Entrance','Shoe Entrance','Seating & Discipline','Sukreet','Ghatpaat Closing','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Nandi Centre','Nandi Trolley','Nandi Distribution','Water Station','Chai Station','Chai Station Pack-up','Nandi Line','Nandi Passing'],
-  baithulkhayal:['Nandi Labelling','Number 1','Prayer Hall Entrance','Shoe Entrance','Seating & Discipline','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Nandi Centre','Nandi Trolley','Nandi Distribution','Nandi Line','Nandi Passing'],
-  paanch:       ['Nandi Labelling','Number 1','Shoe Entrance','Prayer Hall Entrance','Seating & Discipline','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Nandi Centre','Nandi Trolley','Nandi Distribution','Nandi Line','Nandi Passing'],
+  baithulkhayal:['Nandi Labelling','Number 1','Prayer Hall Entrance','Shoe Entrance','Seating & Discipline','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Juro Setup','Nandi Centre','Nandi Trolley','Nandi Distribution','Nandi Line','Nandi Passing'],
+  paanch:       ['Nandi Labelling','Number 1','Shoe Entrance','Prayer Hall Entrance','Seating & Discipline','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Juro Setup','Nandi Centre','Nandi Trolley','Nandi Distribution','Nandi Line','Nandi Passing'],
   student:      ['Nandi Labelling','Number 1','Shoe Entrance','Prayer Hall Entrance','Seating & Discipline','Sukreet','Ghatpaat Closing','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Nandi Centre','Nandi Trolley','Nandi Distribution','Nandi Line','Nandi Passing'],
   eid:          ['Nandi Labelling','Number 1','Shoe Entrance','Prayer Hall Entrance','Seating & Discipline','Sukreet','Ghatpaat Closing','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Nandi Centre','Nandi Trolley','Nandi Distribution','Nandi Line','Nandi Passing'],
   navroz:       ['Nandi Labelling','Number 1','Prayer Hall Entrance','Shoe Entrance','Seating & Discipline','Sukreet','Ghatpaat Closing','Safety Exit Door/Discipline','Nandi','Nandi Set-up','Nandi Centre','Nandi Trolley','Nandi Distribution','Water Station','Nandi Line','Nandi Passing'],
@@ -2233,6 +2233,7 @@ const DUTY_INFO={
   'Safety Exit Door/Discipline':      {key:'safety_exit',reqF:1},
   'Nandi':                            {key:'nandi',reqAny:2},
   'Nandi Set-up':                     {key:'nandi_setup',reqM:1,reqF:1},
+  'Juro Setup':                       {key:'juro_setup',reqM:1,reqF:1},
   'Nandi Centre':                     {key:'nandi_centre',reqAny:1},
   'Nandi Trolley':                    {key:'nandi_trolley',reqAny:1},
   'Nandi Distribution':               {key:'nandi_distribution',reqM:1,reqF:1},
@@ -2344,6 +2345,9 @@ const DUTY_ASSIGNMENT_CONFIG={
   'Nandi Set-up':(type,g,pick)=>({
     male:pick([...g.mA,...g.mY],1,'Nandi Set-up'),
     female:pick([...g.fA,...g.fY],1,'Nandi Set-up')}),
+  'Juro Setup':(type,g,pick)=>({
+    male:pick([...g.mA,...g.mY],1,'Juro Setup'),
+    female:pick([...g.fA,...g.fY],1,'Juro Setup')}),
   'Nandi Centre':(type,g,pick)=>Math.random()<0.5
     ?{male:pick([...g.mA,...g.mY],1,'Nandi Centre'),female:[]}
     :{male:[],female:pick([...g.fA,...g.fY],1,'Nandi Centre')},
